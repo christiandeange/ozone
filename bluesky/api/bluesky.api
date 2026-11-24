@@ -4429,12 +4429,16 @@ public final class app/bsky/embed/ExternalViewArticlePublicationTheme$Companion 
 public final class app/bsky/embed/ExternalViewArticlePublicationViewerState {
 	public static final field Companion Lapp/bsky/embed/ExternalViewArticlePublicationViewerState$Companion;
 	public fun <init> ()V
-	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-W3xQKsw ()Ljava/lang/String;
-	public final fun copy-s_JSDxM (Ljava/lang/String;)Lapp/bsky/embed/ExternalViewArticlePublicationViewerState;
-	public static synthetic fun copy-s_JSDxM$default (Lapp/bsky/embed/ExternalViewArticlePublicationViewerState;Ljava/lang/String;ILjava/lang/Object;)Lapp/bsky/embed/ExternalViewArticlePublicationViewerState;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun copy-C-8gy4Y (Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;)Lapp/bsky/embed/ExternalViewArticlePublicationViewerState;
+	public static synthetic fun copy-C-8gy4Y$default (Lapp/bsky/embed/ExternalViewArticlePublicationViewerState;Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;ILjava/lang/Object;)Lapp/bsky/embed/ExternalViewArticlePublicationViewerState;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKnownSubscriberCount ()Ljava/lang/Long;
+	public final fun getKnownSubscribers ()Ljava/util/List;
 	public final fun getSubscription-W3xQKsw ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -4447,12 +4451,16 @@ public final class app/bsky/embed/ExternalViewArticlePublicationViewerState$Comp
 public final class app/bsky/embed/ExternalViewArticleViewerState {
 	public static final field Companion Lapp/bsky/embed/ExternalViewArticleViewerState$Companion;
 	public fun <init> ()V
-	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-W3xQKsw ()Ljava/lang/String;
-	public final fun copy-s_JSDxM (Ljava/lang/String;)Lapp/bsky/embed/ExternalViewArticleViewerState;
-	public static synthetic fun copy-s_JSDxM$default (Lapp/bsky/embed/ExternalViewArticleViewerState;Ljava/lang/String;ILjava/lang/Object;)Lapp/bsky/embed/ExternalViewArticleViewerState;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun copy-C-8gy4Y (Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;)Lapp/bsky/embed/ExternalViewArticleViewerState;
+	public static synthetic fun copy-C-8gy4Y$default (Lapp/bsky/embed/ExternalViewArticleViewerState;Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;ILjava/lang/Object;)Lapp/bsky/embed/ExternalViewArticleViewerState;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKnownLikerCount ()Ljava/lang/Long;
+	public final fun getKnownLikers ()Ljava/util/List;
 	public final fun getLike-W3xQKsw ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -4766,12 +4774,16 @@ public final class app/bsky/embed/ExternalViewGalleryItemUnion$ViewGalleryImage$
 public final class app/bsky/embed/ExternalViewGalleryViewerState {
 	public static final field Companion Lapp/bsky/embed/ExternalViewGalleryViewerState$Companion;
 	public fun <init> ()V
-	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-W3xQKsw ()Ljava/lang/String;
-	public final fun copy-s_JSDxM (Ljava/lang/String;)Lapp/bsky/embed/ExternalViewGalleryViewerState;
-	public static synthetic fun copy-s_JSDxM$default (Lapp/bsky/embed/ExternalViewGalleryViewerState;Ljava/lang/String;ILjava/lang/Object;)Lapp/bsky/embed/ExternalViewGalleryViewerState;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun copy-C-8gy4Y (Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;)Lapp/bsky/embed/ExternalViewGalleryViewerState;
+	public static synthetic fun copy-C-8gy4Y$default (Lapp/bsky/embed/ExternalViewGalleryViewerState;Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;ILjava/lang/Object;)Lapp/bsky/embed/ExternalViewGalleryViewerState;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKnownLikerCount ()Ljava/lang/Long;
+	public final fun getKnownLikers ()Ljava/util/List;
 	public final fun getLike-W3xQKsw ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
