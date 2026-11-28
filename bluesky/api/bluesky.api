@@ -28249,6 +28249,40 @@ public final class com/atproto/server/RequestPasswordResetRequest$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class com/atproto/server/ReserveKemKeyRequest {
+	public static final field Companion Lcom/atproto/server/ReserveKemKeyRequest$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-68yuAGA ()Ljava/lang/String;
+	public final fun copy-k9GcibE (Ljava/lang/String;)Lcom/atproto/server/ReserveKemKeyRequest;
+	public static synthetic fun copy-k9GcibE$default (Lcom/atproto/server/ReserveKemKeyRequest;Ljava/lang/String;ILjava/lang/Object;)Lcom/atproto/server/ReserveKemKeyRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDid-68yuAGA ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/atproto/server/ReserveKemKeyRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/atproto/server/ReserveKemKeyResponse {
+	public static final field Companion Lcom/atproto/server/ReserveKemKeyResponse$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/atproto/server/ReserveKemKeyResponse;
+	public static synthetic fun copy$default (Lcom/atproto/server/ReserveKemKeyResponse;Ljava/lang/String;ILjava/lang/Object;)Lcom/atproto/server/ReserveKemKeyResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKemKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/atproto/server/ReserveKemKeyResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class com/atproto/server/ReserveSigningKeyRequest {
 	public static final field Companion Lcom/atproto/server/ReserveSigningKeyRequest$Companion;
 	public fun <init> ()V
@@ -31267,6 +31301,7 @@ public abstract interface class sh/christian/ozone/BlueskyApi {
 	public abstract fun requestPasswordReset (Lcom/atproto/server/RequestPasswordResetRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun requestPhoneVerification (Lcom/atproto/temp/RequestPhoneVerificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun requestPlcOperationSignature (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun reserveKemKey (Lcom/atproto/server/ReserveKemKeyRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun reserveSigningKey (Lcom/atproto/server/ReserveSigningKeyRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun resetPassword (Lcom/atproto/server/ResetPasswordRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun resolveDid (Lcom/atproto/identity/ResolveDidQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -31628,6 +31663,7 @@ public final class sh/christian/ozone/XrpcBlueskyApi : sh/christian/ozone/Bluesk
 	public fun requestPasswordReset (Lcom/atproto/server/RequestPasswordResetRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun requestPhoneVerification (Lcom/atproto/temp/RequestPhoneVerificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun requestPlcOperationSignature (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun reserveKemKey (Lcom/atproto/server/ReserveKemKeyRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun reserveSigningKey (Lcom/atproto/server/ReserveSigningKeyRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resetPassword (Lcom/atproto/server/ResetPasswordRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resolveDid (Lcom/atproto/identity/ResolveDidQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -31992,6 +32028,7 @@ public final class sh/christian/ozone/api/AuthenticatedXrpcBlueskyApi : sh/chris
 	public fun requestPasswordReset (Lcom/atproto/server/RequestPasswordResetRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun requestPhoneVerification (Lcom/atproto/temp/RequestPhoneVerificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun requestPlcOperationSignature (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun reserveKemKey (Lcom/atproto/server/ReserveKemKeyRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun reserveSigningKey (Lcom/atproto/server/ReserveSigningKeyRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resetPassword (Lcom/atproto/server/ResetPasswordRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resolveDid (Lcom/atproto/identity/ResolveDidQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
