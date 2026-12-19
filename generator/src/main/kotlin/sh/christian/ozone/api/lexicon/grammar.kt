@@ -44,6 +44,7 @@ enum class LexiconStringFormat {
   @Json(name = "language") LANGUAGE,
   @Json(name = "tid") TID,
   @Json(name = "record-key") RECORD_KEY,
+  @Json(name = "space-ref") SPACE_REF,
 }
 
 @JsonClass(generateAdapter = true)

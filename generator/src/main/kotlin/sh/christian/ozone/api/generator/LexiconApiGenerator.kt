@@ -130,7 +130,8 @@ class LexiconApiGenerator(
         "video/mp4",
         "application/jsonl",
         "application/octet-stream",
-        "application/vnd.ipld.car" -> binaryDataType.className()
+        "application/vnd.ipld.car",
+        "application/vnd.dasl.star" -> binaryDataType.className()
         "text/plain" -> STRING
         "application/json" -> ClassName(context.authority, "${context.classPrefix}$suffix")
         else -> error("Unknown encoding: $encoding")

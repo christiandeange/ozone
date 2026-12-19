@@ -29,6 +29,7 @@ object TypeNames {
   val SerialName by classOfPackage("kotlinx.serialization")
   val Serializable by classOfPackage("kotlinx.serialization")
   val SerializersModule by classOfPackage("kotlinx.serialization.modules")
+  val SpaceRef by classOfPackage("sh.christian.ozone.api")
   val Suppress by classOfPackage("kotlin")
   val Tid by classOfPackage("sh.christian.ozone.api")
   val Timestamp by classOfPackage("sh.christian.ozone.api.model")

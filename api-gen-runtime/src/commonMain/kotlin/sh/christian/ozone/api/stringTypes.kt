@@ -171,3 +171,34 @@ value class RKey(
 ): CharSequence by rkey {
   override fun toString(): String = rkey
 }
+
+/**
+ * Space record URIs are constructed slightly differently from public records. They begin with at:space/ and include
+ * the space authority and space type:
+ */
+@Serializable
+@JvmInline
+value class SpaceRef(
+  val spaceRef: String,
+) : CharSequence by spaceRef {
+  init {
+    require(Regex.matches(spaceRef)) {
+      "'$spaceRef' is not a valid space record identifier."
+    }
+  }
+
+  val spaceDid: Did
+    get() = Did(Regex.matchEntire(spaceRef)!!.groups[1]!!.value)
+
+  val spaceType: Nsid
+    get() = Nsid(Regex.matchEntire(spaceRef)!!.groups[2]!!.value)
+
+  val skey: String
+    get() = Regex.matchEntire(spaceRef)!!.groups[3]!!.value
+
+  override fun toString(): String = spaceRef
+
+  companion object {
+    val Regex = Regex("at:space/(${Did.Regex.pattern})/(${Nsid.Regex.pattern})/(.*)")
+  }
+}

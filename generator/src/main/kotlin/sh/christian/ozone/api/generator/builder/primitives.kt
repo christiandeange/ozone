@@ -40,6 +40,7 @@ fun GeneratorContext.primitiveDefaultValue(
           LexiconStringFormat.LANGUAGE -> CodeBlock.of("%T(%S)", TypeNames.Language, default)
           LexiconStringFormat.TID -> CodeBlock.of("%T(%S)", TypeNames.Tid, default)
           LexiconStringFormat.RECORD_KEY -> CodeBlock.of("%T(%S)", TypeNames.RKey, default)
+          LexiconStringFormat.SPACE_REF -> CodeBlock.of("%T(%S)", TypeNames.SpaceRef, default)
           null -> CodeBlock.of("%S", default)
         }
       }
@@ -71,6 +72,7 @@ fun GeneratorContext.primitiveTypeName(
         LexiconStringFormat.LANGUAGE -> TypeNames.Language
         LexiconStringFormat.TID -> TypeNames.Tid
         LexiconStringFormat.RECORD_KEY -> TypeNames.RKey
+        LexiconStringFormat.SPACE_REF -> TypeNames.SpaceRef
         null -> STRING
       }
     }

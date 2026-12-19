@@ -200,6 +200,37 @@ public final class sh/christian/ozone/api/RKey$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class sh/christian/ozone/api/SpaceRef : java/lang/CharSequence {
+	public static final field Companion Lsh/christian/ozone/api/SpaceRef$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/christian/ozone/api/SpaceRef;
+	public final fun charAt (I)C
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public fun get (I)C
+	public static fun get-impl (Ljava/lang/String;I)C
+	public fun getLength ()I
+	public static fun getLength-impl (Ljava/lang/String;)I
+	public static final fun getSkey-impl (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun getSpaceDid-715Ygxc (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getSpaceRef ()Ljava/lang/String;
+	public static final fun getSpaceType-Ley70Jo (Ljava/lang/String;)Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public synthetic fun length ()I
+	public fun subSequence (II)Ljava/lang/CharSequence;
+	public static fun subSequence-impl (Ljava/lang/String;II)Ljava/lang/CharSequence;
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/christian/ozone/api/SpaceRef$Companion {
+	public final fun getRegex ()Lkotlin/text/Regex;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class sh/christian/ozone/api/Tid : java/lang/CharSequence {
 	public static final field Companion Lsh/christian/ozone/api/Tid$Companion;
 	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/christian/ozone/api/Tid;
