@@ -140,6 +140,14 @@ class LexiconDataClassesGenerator(
     context: GeneratorContext,
     obj: LexiconObject,
   ) {
+    generateTypes(context, obj, context.classPrefix + context.definitionName.capitalized())
+  }
+
+  private fun generateTypes(
+    context: GeneratorContext,
+    obj: LexiconObject,
+    className: String,
+  ) {
     val properties = obj.properties.map { (propertyName, property) ->
       val nullable = propertyName !in obj.required || propertyName in obj.nullable
 
@@ -210,7 +218,7 @@ class LexiconDataClassesGenerator(
 
     context.addType(
       createClassForProperties(
-        className = ClassName(context.authority, context.classPrefix + context.definitionName.capitalized()),
+        className = ClassName(context.authority, className),
         properties = properties,
         description = obj.description,
       )
@@ -243,7 +251,8 @@ class LexiconDataClassesGenerator(
     context: GeneratorContext,
     record: LexiconRecord,
   ) {
-    generateTypes(context, record.record)
+    val className = environment.recordNames.types[context.document.id] ?: context.classPrefix
+    generateTypes(context, record.record, className)
   }
 
   private fun generateTypes(

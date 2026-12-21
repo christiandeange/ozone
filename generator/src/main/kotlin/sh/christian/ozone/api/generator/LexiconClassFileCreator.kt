@@ -25,6 +25,8 @@ import sh.christian.ozone.api.generator.builder.addDescription
 import sh.christian.ozone.api.generator.builder.capitalized
 import sh.christian.ozone.api.generator.builder.createOpenEnumClass
 import sh.christian.ozone.api.lexicon.LexiconDocument
+import sh.christian.ozone.api.lexicon.LexiconRecord
+import sh.christian.ozone.api.lexicon.LexiconUserType
 
 class LexiconClassFileCreator(
   private val environment: LexiconProcessingEnvironment,
@@ -42,13 +44,28 @@ class LexiconClassFileCreator(
   val unionTypes: List<ClassName> get() = _unionTypes
 
   fun createClassForLexicon(document: LexiconDocument) {
+    forEachFile(document) { _, file ->
+      file.writeTo(environment.outputDirectory)
+    }
+  }
+
+  internal fun forEachFile(
+    document: LexiconDocument,
+    emit: (LexiconUserType?, FileSpec) -> Unit,
+  ) {
     val enums = mutableMapOf<EnumClass, MutableSet<EnumEntry>>()
 
     document.defs.forEach { (defKey, defValue) ->
       val definitionName = if (defKey == "main") "" else defKey
       val context = GeneratorContext(document, definitionName)
 
-      val codeFile = FileSpec.builder(context.authority, context.procedureName + definitionName.capitalized())
+      val isRecord = defValue is LexiconRecord
+      val fileName = if (isRecord) {
+        environment.recordNames.files[document.id] ?: context.procedureName
+      } else {
+        context.procedureName + definitionName.capitalized()
+      }
+      val codeFile = FileSpec.builder(context.authority, fileName)
         .apply {
           generators.forEach { builder -> builder.generateTypes(context, defValue) }
 
@@ -76,7 +93,7 @@ class LexiconClassFileCreator(
         .build()
 
       if (codeFile.members.isNotEmpty()) {
-        codeFile.writeTo(environment.outputDirectory)
+        emit(defValue, codeFile)
       }
     }
 
@@ -94,7 +111,7 @@ class LexiconClassFileCreator(
       .build()
 
     if (enumFile.members.isNotEmpty()) {
-      enumFile.writeTo(environment.outputDirectory)
+      emit(null, enumFile)
     }
   }
 

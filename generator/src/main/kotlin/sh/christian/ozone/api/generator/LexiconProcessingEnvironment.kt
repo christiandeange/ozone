@@ -16,8 +16,12 @@ class LexiconProcessingEnvironment(
   private val schemasById: Map<String, String>
   private val schemaCache = mutableMapOf<String, LexiconDocument>()
 
+  internal var recordNames: RecordNames = RecordNames()
+    private set
+
   init {
     schemasById = allLexiconSchemaJsons.associateBy { parseDocumentMetadata(it).id }
+    recordNames = resolveRecordNames(this)
   }
 
   fun loadDocument(schemaId: String): LexiconDocument {

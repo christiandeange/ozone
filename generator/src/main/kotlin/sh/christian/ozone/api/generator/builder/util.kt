@@ -386,6 +386,12 @@ fun LexiconSingleReference.typeName(
   }
 
   val (lexiconId, objectRef) = ref.parseLexiconRef(source)
+  if (lexiconRefType is LexiconRecord) {
+    val name = environment.recordNames.types[lexiconId]
+    if (name != null) {
+      return ClassName(lexiconId.substringBeforeLast('.'), name)
+    }
+  }
 
   val packageName = lexiconId.substringBeforeLast(".").removeSuffix(".defs")
   val className = lexiconId.substringAfterLast(".").removePrefix("defs").capitalized() +

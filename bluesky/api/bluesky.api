@@ -26363,6 +26363,24 @@ public final class com/atproto/memberspace/Member$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class com/atproto/memberspace/MemberRecord {
+	public static final field Companion Lcom/atproto/memberspace/MemberRecord$Companion;
+	public fun <init> (ZZ)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun copy (ZZ)Lcom/atproto/memberspace/MemberRecord;
+	public static synthetic fun copy$default (Lcom/atproto/memberspace/MemberRecord;ZZILjava/lang/Object;)Lcom/atproto/memberspace/MemberRecord;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRead ()Z
+	public final fun getWrite ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/atproto/memberspace/MemberRecord$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class com/atproto/memberspace/Policy {
 	public static final field Companion Lcom/atproto/memberspace/Policy$Companion;
 	public fun <init> ()V
