@@ -39,14 +39,16 @@ private fun Project.applyPlugin() {
 
     when (val kotlinExtension = project.kotlinExtension) {
       is KotlinSingleTargetExtension<*> -> {
+        kotlinExtension.sourceSets.getByName("main").kotlin.srcDir(generateLexicons)
         kotlinExtension.target.apply {
-          applyConfiguration(extension, "main", generateLexicons)
+          applyConfiguration("main", generateLexicons)
         }
       }
 
       is KotlinMultiplatformExtension -> {
+        kotlinExtension.sourceSets.getByName("commonMain").kotlin.srcDir(generateLexicons)
         kotlinExtension.targets.configureEach {
-          applyConfiguration(extension, "commonMain", generateLexicons)
+          applyConfiguration("commonMain", generateLexicons)
         }
       }
 
@@ -61,7 +63,6 @@ private fun Project.applyPlugin() {
 }
 
 private fun KotlinTarget.applyConfiguration(
-  extension: LexiconGeneratorExtension,
   sourceSetName: String,
   compileTaskDependency: TaskProvider<LexiconGeneratorTask>,
 ) {
@@ -80,7 +81,6 @@ private fun KotlinTarget.applyConfiguration(
   }
 
   project.kotlinExtension.sourceSets.getByName(sourceSetName).apply {
-    kotlin.srcDir(extension.outputDirectory)
     dependencies {
       api("io.ktor:ktor-client-core:${Dependencies.KTOR}")
       api("org.jetbrains.kotlinx:kotlinx-serialization-cbor:${Dependencies.KOTLINX_SERIALIZATION}")

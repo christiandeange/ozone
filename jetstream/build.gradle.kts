@@ -11,6 +11,10 @@ plugins {
 }
 
 ozone {
+  androidLibrary {
+    namespace = "sh.christian.ozone.jetstream"
+    withHostTest {}
+  }
   js()
   jvm()
 }
@@ -51,6 +55,11 @@ kotlin {
       dependencies {
         implementation(libs.kotlinx.coroutines.test)
         implementation(libs.ktor.test)
+      }
+    }
+    androidMain.configure {
+      dependencies {
+        implementation(dependencies.variantOf(libs.zstd) { artifactType("aar") })
       }
     }
     jvmMain.configure {
