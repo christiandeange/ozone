@@ -32173,25 +32173,24 @@ public final class com/germnetwork/DeclarationMessageMeShowButtonToSerializer : 
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 }
 
-public final class internal/bsky/actor/GetProfilesQueryParams {
-	public static final field Companion Linternal/bsky/actor/GetProfilesQueryParams$Companion;
-	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;)V
-	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun asList ()Ljava/util/List;
+public final class internal/bsky/actor/GetProfilesRequest {
+	public static final field Companion Linternal/bsky/actor/GetProfilesRequest$Companion;
+	public fun <init> (Ljava/util/List;Ljava/util/List;Linternal/bsky/moderation/ModerationOptions;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Linternal/bsky/moderation/ModerationOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/List;
 	public final fun component2 ()Ljava/util/List;
-	public final fun component3 ()Ljava/lang/Boolean;
-	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;)Linternal/bsky/actor/GetProfilesQueryParams;
-	public static synthetic fun copy$default (Linternal/bsky/actor/GetProfilesQueryParams;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;ILjava/lang/Object;)Linternal/bsky/actor/GetProfilesQueryParams;
+	public final fun component3 ()Linternal/bsky/moderation/ModerationOptions;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Linternal/bsky/moderation/ModerationOptions;)Linternal/bsky/actor/GetProfilesRequest;
+	public static synthetic fun copy$default (Linternal/bsky/actor/GetProfilesRequest;Ljava/util/List;Ljava/util/List;Linternal/bsky/moderation/ModerationOptions;ILjava/lang/Object;)Linternal/bsky/actor/GetProfilesRequest;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDids ()Ljava/util/List;
-	public final fun getIncludeTakedowns ()Ljava/lang/Boolean;
+	public final fun getModerationOptions ()Linternal/bsky/moderation/ModerationOptions;
 	public final fun getSocialProof ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class internal/bsky/actor/GetProfilesQueryParams$Companion {
+public final class internal/bsky/actor/GetProfilesRequest$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -32211,25 +32210,45 @@ public final class internal/bsky/actor/GetProfilesResponse$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class internal/bsky/feed/GetPostsQueryParams {
-	public static final field Companion Linternal/bsky/feed/GetPostsQueryParams$Companion;
-	public fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
-	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun asList ()Ljava/util/List;
-	public final fun component1 ()Ljava/util/List;
-	public final fun component2 ()Ljava/lang/Boolean;
-	public final fun component3 ()Ljava/lang/Boolean;
-	public final fun copy (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;)Linternal/bsky/feed/GetPostsQueryParams;
-	public static synthetic fun copy$default (Linternal/bsky/feed/GetPostsQueryParams;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;ILjava/lang/Object;)Linternal/bsky/feed/GetPostsQueryParams;
+public final class internal/bsky/contact/SendNotificationRequest {
+	public static final field Companion Linternal/bsky/contact/SendNotificationRequest$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-715Ygxc ()Ljava/lang/String;
+	public final fun component2-715Ygxc ()Ljava/lang/String;
+	public final fun copy-vjBnsU8 (Ljava/lang/String;Ljava/lang/String;)Linternal/bsky/contact/SendNotificationRequest;
+	public static synthetic fun copy-vjBnsU8$default (Linternal/bsky/contact/SendNotificationRequest;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Linternal/bsky/contact/SendNotificationRequest;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getInclude3pBlocks ()Ljava/lang/Boolean;
-	public final fun getIncludeTakedowns ()Ljava/lang/Boolean;
+	public final fun getFrom-715Ygxc ()Ljava/lang/String;
+	public final fun getTo-715Ygxc ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/contact/SendNotificationRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/contact/SendNotificationResponse {
+	public static final field INSTANCE Linternal/bsky/contact/SendNotificationResponse;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/feed/GetPostsRequest {
+	public static final field Companion Linternal/bsky/feed/GetPostsRequest$Companion;
+	public fun <init> (Ljava/util/List;Linternal/bsky/moderation/ModerationOptions;)V
+	public synthetic fun <init> (Ljava/util/List;Linternal/bsky/moderation/ModerationOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Linternal/bsky/moderation/ModerationOptions;
+	public final fun copy (Ljava/util/List;Linternal/bsky/moderation/ModerationOptions;)Linternal/bsky/feed/GetPostsRequest;
+	public static synthetic fun copy$default (Linternal/bsky/feed/GetPostsRequest;Ljava/util/List;Linternal/bsky/moderation/ModerationOptions;ILjava/lang/Object;)Linternal/bsky/feed/GetPostsRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getModerationOptions ()Linternal/bsky/moderation/ModerationOptions;
 	public final fun getUris ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class internal/bsky/feed/GetPostsQueryParams$Companion {
+public final class internal/bsky/feed/GetPostsRequest$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -32246,6 +32265,26 @@ public final class internal/bsky/feed/GetPostsResponse {
 }
 
 public final class internal/bsky/feed/GetPostsResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/moderation/ModerationOptions {
+	public static final field Companion Linternal/bsky/moderation/ModerationOptions$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Boolean;
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/Boolean;Ljava/lang/Boolean;)Linternal/bsky/moderation/ModerationOptions;
+	public static synthetic fun copy$default (Linternal/bsky/moderation/ModerationOptions;Ljava/lang/Boolean;Ljava/lang/Boolean;ILjava/lang/Object;)Linternal/bsky/moderation/ModerationOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInclude3pBlocks ()Ljava/lang/Boolean;
+	public final fun getIncludeTakedowns ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/moderation/ModerationOptions$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -33430,13 +33469,13 @@ public abstract interface class sh/christian/ozone/BlueskyApi {
 	public abstract fun getPostThreadV2Unspecced (Lapp/bsky/unspecced/GetPostThreadV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPostVersions (Lapp/bsky/feed/GetPostVersionsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPosts (Lapp/bsky/feed/GetPostsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public abstract fun getPosts (Linternal/bsky/feed/GetPostsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getPosts (Linternal/bsky/feed/GetPostsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPreferencesForAppBskyActor (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPreferencesForAppBskyNotification (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPreferencesForChatBskyNotification (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getProfile (Lapp/bsky/actor/GetProfileQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getProfiles (Lapp/bsky/actor/GetProfilesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public abstract fun getProfiles (Linternal/bsky/actor/GetProfilesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getProfiles (Linternal/bsky/actor/GetProfilesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPushPreference (Ltools/ozone/inbox/GetPushPreferenceQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getQuotes (Lapp/bsky/feed/GetQuotesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRecommendedDidCredentials (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33611,6 +33650,7 @@ public abstract interface class sh/christian/ozone/BlueskyApi {
 	public abstract fun sendMessage (Lchat/bsky/convo/SendMessageRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun sendMessageBatch (Lchat/bsky/convo/SendMessageBatchRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun sendNotification (Lapp/bsky/contact/SendNotificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun sendNotification (Linternal/bsky/contact/SendNotificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun signPlcOperation (Lcom/atproto/identity/SignPlcOperationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun startPhoneVerification (Lapp/bsky/contact/StartPhoneVerificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun startUpload (Lapp/bsky/video/StartUploadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33827,13 +33867,13 @@ public final class sh/christian/ozone/XrpcBlueskyApi : sh/christian/ozone/Bluesk
 	public fun getPostThreadV2Unspecced (Lapp/bsky/unspecced/GetPostThreadV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPostVersions (Lapp/bsky/feed/GetPostVersionsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPosts (Lapp/bsky/feed/GetPostsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun getPosts (Linternal/bsky/feed/GetPostsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getPosts (Linternal/bsky/feed/GetPostsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPreferencesForAppBskyActor (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPreferencesForAppBskyNotification (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPreferencesForChatBskyNotification (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getProfile (Lapp/bsky/actor/GetProfileQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getProfiles (Lapp/bsky/actor/GetProfilesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun getProfiles (Linternal/bsky/actor/GetProfilesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getProfiles (Linternal/bsky/actor/GetProfilesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPushPreference (Ltools/ozone/inbox/GetPushPreferenceQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getQuotes (Lapp/bsky/feed/GetQuotesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRecommendedDidCredentials (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -34008,6 +34048,7 @@ public final class sh/christian/ozone/XrpcBlueskyApi : sh/christian/ozone/Bluesk
 	public fun sendMessage (Lchat/bsky/convo/SendMessageRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun sendMessageBatch (Lchat/bsky/convo/SendMessageBatchRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun sendNotification (Lapp/bsky/contact/SendNotificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun sendNotification (Linternal/bsky/contact/SendNotificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun signPlcOperation (Lcom/atproto/identity/SignPlcOperationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun startPhoneVerification (Lapp/bsky/contact/StartPhoneVerificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun startUpload (Lapp/bsky/video/StartUploadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -34227,13 +34268,13 @@ public final class sh/christian/ozone/api/AuthenticatedXrpcBlueskyApi : sh/chris
 	public fun getPostThreadV2Unspecced (Lapp/bsky/unspecced/GetPostThreadV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPostVersions (Lapp/bsky/feed/GetPostVersionsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPosts (Lapp/bsky/feed/GetPostsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun getPosts (Linternal/bsky/feed/GetPostsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getPosts (Linternal/bsky/feed/GetPostsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPreferencesForAppBskyActor (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPreferencesForAppBskyNotification (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPreferencesForChatBskyNotification (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getProfile (Lapp/bsky/actor/GetProfileQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getProfiles (Lapp/bsky/actor/GetProfilesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun getProfiles (Linternal/bsky/actor/GetProfilesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getProfiles (Linternal/bsky/actor/GetProfilesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPushPreference (Ltools/ozone/inbox/GetPushPreferenceQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getQuotes (Lapp/bsky/feed/GetQuotesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRecommendedDidCredentials (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -34408,6 +34449,7 @@ public final class sh/christian/ozone/api/AuthenticatedXrpcBlueskyApi : sh/chris
 	public fun sendMessage (Lchat/bsky/convo/SendMessageRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun sendMessageBatch (Lchat/bsky/convo/SendMessageBatchRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun sendNotification (Lapp/bsky/contact/SendNotificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun sendNotification (Linternal/bsky/contact/SendNotificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun signPlcOperation (Lcom/atproto/identity/SignPlcOperationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun startPhoneVerification (Lapp/bsky/contact/StartPhoneVerificationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun startUpload (Lapp/bsky/video/StartUploadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
