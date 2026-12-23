@@ -197,6 +197,7 @@ public final class sh/christian/ozone/api/RKey : java/lang/CharSequence {
 }
 
 public final class sh/christian/ozone/api/RKey$Companion {
+	public final fun getRegex ()Lkotlin/text/Regex;
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -212,7 +213,7 @@ public final class sh/christian/ozone/api/SpaceRef : java/lang/CharSequence {
 	public static fun get-impl (Ljava/lang/String;I)C
 	public fun getLength ()I
 	public static fun getLength-impl (Ljava/lang/String;)I
-	public static final fun getSkey-impl (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun getSkey-I04nEKc (Ljava/lang/String;)Ljava/lang/String;
 	public static final fun getSpaceDid-715Ygxc (Ljava/lang/String;)Ljava/lang/String;
 	public final fun getSpaceRef ()Ljava/lang/String;
 	public static final fun getSpaceType-Ley70Jo (Ljava/lang/String;)Ljava/lang/String;

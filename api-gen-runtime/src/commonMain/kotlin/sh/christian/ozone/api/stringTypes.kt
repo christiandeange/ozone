@@ -169,7 +169,17 @@ value class Tid(
 value class RKey(
   val rkey: String,
 ): CharSequence by rkey {
+  init {
+    require(Regex.matches(rkey)) {
+      "'$rkey' is not a valid record key."
+    }
+  }
+
   override fun toString(): String = rkey
+
+  companion object {
+    val Regex = Regex("^(?!\\.{1,2}$)[A-Za-z0-9._~:-]{1,512}$")
+  }
 }
 
 /**
@@ -193,12 +203,15 @@ value class SpaceRef(
   val spaceType: Nsid
     get() = Nsid(Regex.matchEntire(spaceRef)!!.groups[2]!!.value)
 
-  val skey: String
-    get() = Regex.matchEntire(spaceRef)!!.groups[3]!!.value
+  val skey: RKey
+    get() = RKey(spaceRef.substringAfterLast('/'))
 
   override fun toString(): String = spaceRef
 
   companion object {
-    val Regex = Regex("at:space/(${Did.Regex.pattern})/(${Nsid.Regex.pattern})/(.*)")
+    val Regex = Regex("^at:space" +
+        "/(${Did.Regex.pattern.trim('^', '$')})" +
+        "/(${Nsid.Regex.pattern.trim('^', '$')})" +
+        "/(${RKey.Regex.pattern.trim('^', '$')})$")
   }
 }
