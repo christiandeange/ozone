@@ -32233,6 +32233,251 @@ public final class internal/bsky/contact/SendNotificationResponse {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public abstract class internal/bsky/feed/GetAuthorFeedFilter : sh/christian/ozone/api/model/AtpEnum {
+	public static final field Companion Linternal/bsky/feed/GetAuthorFeedFilter$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getValue ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedFilter$Companion {
+	public final fun safeValueOf (Ljava/lang/String;)Linternal/bsky/feed/GetAuthorFeedFilter;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedFilter$PostsAndAuthorThreads : internal/bsky/feed/GetAuthorFeedFilter {
+	public static final field INSTANCE Linternal/bsky/feed/GetAuthorFeedFilter$PostsAndAuthorThreads;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedFilter$PostsAndRepliesOnly : internal/bsky/feed/GetAuthorFeedFilter {
+	public static final field INSTANCE Linternal/bsky/feed/GetAuthorFeedFilter$PostsAndRepliesOnly;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedFilter$PostsNoReplies : internal/bsky/feed/GetAuthorFeedFilter {
+	public static final field INSTANCE Linternal/bsky/feed/GetAuthorFeedFilter$PostsNoReplies;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedFilter$PostsWithMedia : internal/bsky/feed/GetAuthorFeedFilter {
+	public static final field INSTANCE Linternal/bsky/feed/GetAuthorFeedFilter$PostsWithMedia;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedFilter$PostsWithReplies : internal/bsky/feed/GetAuthorFeedFilter {
+	public static final field INSTANCE Linternal/bsky/feed/GetAuthorFeedFilter$PostsWithReplies;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedFilter$PostsWithVideo : internal/bsky/feed/GetAuthorFeedFilter {
+	public static final field INSTANCE Linternal/bsky/feed/GetAuthorFeedFilter$PostsWithVideo;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedFilter$Unknown : internal/bsky/feed/GetAuthorFeedFilter {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Linternal/bsky/feed/GetAuthorFeedFilter$Unknown;
+	public static synthetic fun copy$default (Linternal/bsky/feed/GetAuthorFeedFilter$Unknown;Ljava/lang/String;ILjava/lang/Object;)Linternal/bsky/feed/GetAuthorFeedFilter$Unknown;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRawValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedFilterSerializer : kotlinx/serialization/KSerializer {
+	public fun <init> ()V
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Linternal/bsky/feed/GetAuthorFeedFilter;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Linternal/bsky/feed/GetAuthorFeedFilter;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class internal/bsky/feed/GetAuthorFeedRequest {
+	public static final field Companion Linternal/bsky/feed/GetAuthorFeedRequest$Companion;
+	public fun <init> (Lsh/christian/ozone/api/AtIdentifier;Ljava/lang/Long;Ljava/lang/String;Linternal/bsky/feed/GetAuthorFeedFilter;Ljava/lang/Boolean;Linternal/bsky/moderation/ModerationOptions;)V
+	public synthetic fun <init> (Lsh/christian/ozone/api/AtIdentifier;Ljava/lang/Long;Ljava/lang/String;Linternal/bsky/feed/GetAuthorFeedFilter;Ljava/lang/Boolean;Linternal/bsky/moderation/ModerationOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lsh/christian/ozone/api/AtIdentifier;
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Linternal/bsky/feed/GetAuthorFeedFilter;
+	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun component6 ()Linternal/bsky/moderation/ModerationOptions;
+	public final fun copy (Lsh/christian/ozone/api/AtIdentifier;Ljava/lang/Long;Ljava/lang/String;Linternal/bsky/feed/GetAuthorFeedFilter;Ljava/lang/Boolean;Linternal/bsky/moderation/ModerationOptions;)Linternal/bsky/feed/GetAuthorFeedRequest;
+	public static synthetic fun copy$default (Linternal/bsky/feed/GetAuthorFeedRequest;Lsh/christian/ozone/api/AtIdentifier;Ljava/lang/Long;Ljava/lang/String;Linternal/bsky/feed/GetAuthorFeedFilter;Ljava/lang/Boolean;Linternal/bsky/moderation/ModerationOptions;ILjava/lang/Object;)Linternal/bsky/feed/GetAuthorFeedRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActor ()Lsh/christian/ozone/api/AtIdentifier;
+	public final fun getCursor ()Ljava/lang/String;
+	public final fun getFilter ()Linternal/bsky/feed/GetAuthorFeedFilter;
+	public final fun getIncludePins ()Ljava/lang/Boolean;
+	public final fun getLimit ()Ljava/lang/Long;
+	public final fun getModerationOptions ()Linternal/bsky/moderation/ModerationOptions;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedResponse {
+	public static final field Companion Linternal/bsky/feed/GetAuthorFeedResponse$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Linternal/bsky/feed/GetAuthorFeedResponse;
+	public static synthetic fun copy$default (Linternal/bsky/feed/GetAuthorFeedResponse;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Linternal/bsky/feed/GetAuthorFeedResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCursor ()Ljava/lang/String;
+	public final fun getFeed ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetAuthorFeedResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/feed/GetPostThreadRequest {
+	public static final field Companion Linternal/bsky/feed/GetPostThreadRequest$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Linternal/bsky/moderation/ModerationOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Linternal/bsky/moderation/ModerationOptions;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-x27MrHI ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Linternal/bsky/moderation/ModerationOptions;
+	public final fun copy-M68XubM (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Linternal/bsky/moderation/ModerationOptions;)Linternal/bsky/feed/GetPostThreadRequest;
+	public static synthetic fun copy-M68XubM$default (Linternal/bsky/feed/GetPostThreadRequest;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Linternal/bsky/moderation/ModerationOptions;ILjava/lang/Object;)Linternal/bsky/feed/GetPostThreadRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDepth ()Ljava/lang/Long;
+	public final fun getModerationOptions ()Linternal/bsky/moderation/ModerationOptions;
+	public final fun getParentHeight ()Ljava/lang/Long;
+	public final fun getUri-x27MrHI ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetPostThreadRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/feed/GetPostThreadResponse {
+	public static final field Companion Linternal/bsky/feed/GetPostThreadResponse$Companion;
+	public fun <init> (Linternal/bsky/feed/GetPostThreadResponseThreadUnion;Lapp/bsky/feed/ThreadgateView;)V
+	public synthetic fun <init> (Linternal/bsky/feed/GetPostThreadResponseThreadUnion;Lapp/bsky/feed/ThreadgateView;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Linternal/bsky/feed/GetPostThreadResponseThreadUnion;
+	public final fun component2 ()Lapp/bsky/feed/ThreadgateView;
+	public final fun copy (Linternal/bsky/feed/GetPostThreadResponseThreadUnion;Lapp/bsky/feed/ThreadgateView;)Linternal/bsky/feed/GetPostThreadResponse;
+	public static synthetic fun copy$default (Linternal/bsky/feed/GetPostThreadResponse;Linternal/bsky/feed/GetPostThreadResponseThreadUnion;Lapp/bsky/feed/ThreadgateView;ILjava/lang/Object;)Linternal/bsky/feed/GetPostThreadResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getThread ()Linternal/bsky/feed/GetPostThreadResponseThreadUnion;
+	public final fun getThreadgate ()Lapp/bsky/feed/ThreadgateView;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetPostThreadResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class internal/bsky/feed/GetPostThreadResponseThreadUnion {
+	public static final field Companion Linternal/bsky/feed/GetPostThreadResponseThreadUnion$Companion;
+}
+
+public final class internal/bsky/feed/GetPostThreadResponseThreadUnion$BlockedPost : internal/bsky/feed/GetPostThreadResponseThreadUnion {
+	public static final field Companion Linternal/bsky/feed/GetPostThreadResponseThreadUnion$BlockedPost$Companion;
+	public static final synthetic fun box-impl (Lapp/bsky/feed/BlockedPost;)Linternal/bsky/feed/GetPostThreadResponseThreadUnion$BlockedPost;
+	public static fun constructor-impl (Lapp/bsky/feed/BlockedPost;)Lapp/bsky/feed/BlockedPost;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lapp/bsky/feed/BlockedPost;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lapp/bsky/feed/BlockedPost;Lapp/bsky/feed/BlockedPost;)Z
+	public final fun getValue ()Lapp/bsky/feed/BlockedPost;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lapp/bsky/feed/BlockedPost;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lapp/bsky/feed/BlockedPost;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lapp/bsky/feed/BlockedPost;
+}
+
+public final class internal/bsky/feed/GetPostThreadResponseThreadUnion$BlockedPost$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/feed/GetPostThreadResponseThreadUnion$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/feed/GetPostThreadResponseThreadUnion$NotFoundPost : internal/bsky/feed/GetPostThreadResponseThreadUnion {
+	public static final field Companion Linternal/bsky/feed/GetPostThreadResponseThreadUnion$NotFoundPost$Companion;
+	public static final synthetic fun box-impl (Lapp/bsky/feed/NotFoundPost;)Linternal/bsky/feed/GetPostThreadResponseThreadUnion$NotFoundPost;
+	public static fun constructor-impl (Lapp/bsky/feed/NotFoundPost;)Lapp/bsky/feed/NotFoundPost;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lapp/bsky/feed/NotFoundPost;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lapp/bsky/feed/NotFoundPost;Lapp/bsky/feed/NotFoundPost;)Z
+	public final fun getValue ()Lapp/bsky/feed/NotFoundPost;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lapp/bsky/feed/NotFoundPost;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lapp/bsky/feed/NotFoundPost;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lapp/bsky/feed/NotFoundPost;
+}
+
+public final class internal/bsky/feed/GetPostThreadResponseThreadUnion$NotFoundPost$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/feed/GetPostThreadResponseThreadUnion$ThreadViewPost : internal/bsky/feed/GetPostThreadResponseThreadUnion {
+	public static final field Companion Linternal/bsky/feed/GetPostThreadResponseThreadUnion$ThreadViewPost$Companion;
+	public static final synthetic fun box-impl (Lapp/bsky/feed/ThreadViewPost;)Linternal/bsky/feed/GetPostThreadResponseThreadUnion$ThreadViewPost;
+	public static fun constructor-impl (Lapp/bsky/feed/ThreadViewPost;)Lapp/bsky/feed/ThreadViewPost;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lapp/bsky/feed/ThreadViewPost;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lapp/bsky/feed/ThreadViewPost;Lapp/bsky/feed/ThreadViewPost;)Z
+	public final fun getValue ()Lapp/bsky/feed/ThreadViewPost;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lapp/bsky/feed/ThreadViewPost;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lapp/bsky/feed/ThreadViewPost;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lapp/bsky/feed/ThreadViewPost;
+}
+
+public final class internal/bsky/feed/GetPostThreadResponseThreadUnion$ThreadViewPost$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/feed/GetPostThreadResponseThreadUnion$Unknown : internal/bsky/feed/GetPostThreadResponseThreadUnion {
+	public static final field Companion Linternal/bsky/feed/GetPostThreadResponseThreadUnion$Unknown$Companion;
+	public static final synthetic fun box-impl (Lsh/christian/ozone/api/model/JsonContent;)Linternal/bsky/feed/GetPostThreadResponseThreadUnion$Unknown;
+	public static fun constructor-impl (Lsh/christian/ozone/api/model/JsonContent;)Lsh/christian/ozone/api/model/JsonContent;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lsh/christian/ozone/api/model/JsonContent;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lsh/christian/ozone/api/model/JsonContent;Lsh/christian/ozone/api/model/JsonContent;)Z
+	public final fun getValue ()Lsh/christian/ozone/api/model/JsonContent;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lsh/christian/ozone/api/model/JsonContent;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lsh/christian/ozone/api/model/JsonContent;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lsh/christian/ozone/api/model/JsonContent;
+}
+
+public final class internal/bsky/feed/GetPostThreadResponseThreadUnion$Unknown$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class internal/bsky/feed/GetPostsRequest {
 	public static final field Companion Linternal/bsky/feed/GetPostsRequest$Companion;
 	public fun <init> (Ljava/util/List;Linternal/bsky/moderation/ModerationOptions;)V
@@ -32268,6 +32513,236 @@ public final class internal/bsky/feed/GetPostsResponse$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class internal/bsky/feed/GetQuotesRequest {
+	public static final field Companion Linternal/bsky/feed/GetQuotesRequest$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Linternal/bsky/feed/GetQuotesSort;Linternal/bsky/moderation/ModerationOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Linternal/bsky/feed/GetQuotesSort;Linternal/bsky/moderation/ModerationOptions;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-x27MrHI ()Ljava/lang/String;
+	public final fun component2-OC6CE0s ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Linternal/bsky/feed/GetQuotesSort;
+	public final fun component6 ()Linternal/bsky/moderation/ModerationOptions;
+	public final fun copy-W7xmxO8 (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Linternal/bsky/feed/GetQuotesSort;Linternal/bsky/moderation/ModerationOptions;)Linternal/bsky/feed/GetQuotesRequest;
+	public static synthetic fun copy-W7xmxO8$default (Linternal/bsky/feed/GetQuotesRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Linternal/bsky/feed/GetQuotesSort;Linternal/bsky/moderation/ModerationOptions;ILjava/lang/Object;)Linternal/bsky/feed/GetQuotesRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCid-OC6CE0s ()Ljava/lang/String;
+	public final fun getCursor ()Ljava/lang/String;
+	public final fun getLimit ()Ljava/lang/Long;
+	public final fun getModerationOptions ()Linternal/bsky/moderation/ModerationOptions;
+	public final fun getSort ()Linternal/bsky/feed/GetQuotesSort;
+	public final fun getUri-x27MrHI ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetQuotesRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/feed/GetQuotesResponse {
+	public static final field Companion Linternal/bsky/feed/GetQuotesResponse$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-x27MrHI ()Ljava/lang/String;
+	public final fun component2-OC6CE0s ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy-lmWnT7w (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Linternal/bsky/feed/GetQuotesResponse;
+	public static synthetic fun copy-lmWnT7w$default (Linternal/bsky/feed/GetQuotesResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Linternal/bsky/feed/GetQuotesResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCid-OC6CE0s ()Ljava/lang/String;
+	public final fun getCursor ()Ljava/lang/String;
+	public final fun getPosts ()Ljava/util/List;
+	public final fun getUri-x27MrHI ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetQuotesResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class internal/bsky/feed/GetQuotesSort : sh/christian/ozone/api/model/AtpEnum {
+	public static final field Companion Linternal/bsky/feed/GetQuotesSort$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getValue ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetQuotesSort$Companion {
+	public final fun safeValueOf (Ljava/lang/String;)Linternal/bsky/feed/GetQuotesSort;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/feed/GetQuotesSort$Latest : internal/bsky/feed/GetQuotesSort {
+	public static final field INSTANCE Linternal/bsky/feed/GetQuotesSort$Latest;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetQuotesSort$Top : internal/bsky/feed/GetQuotesSort {
+	public static final field INSTANCE Linternal/bsky/feed/GetQuotesSort$Top;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetQuotesSort$Unknown : internal/bsky/feed/GetQuotesSort {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Linternal/bsky/feed/GetQuotesSort$Unknown;
+	public static synthetic fun copy$default (Linternal/bsky/feed/GetQuotesSort$Unknown;Ljava/lang/String;ILjava/lang/Object;)Linternal/bsky/feed/GetQuotesSort$Unknown;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRawValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/feed/GetQuotesSortSerializer : kotlinx/serialization/KSerializer {
+	public fun <init> ()V
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Linternal/bsky/feed/GetQuotesSort;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Linternal/bsky/feed/GetQuotesSort;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class internal/bsky/graph/GetRelationshipsRequest {
+	public static final field Companion Linternal/bsky/graph/GetRelationshipsRequest$Companion;
+	public fun <init> (Lsh/christian/ozone/api/AtIdentifier;Ljava/util/List;)V
+	public synthetic fun <init> (Lsh/christian/ozone/api/AtIdentifier;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lsh/christian/ozone/api/AtIdentifier;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Lsh/christian/ozone/api/AtIdentifier;Ljava/util/List;)Linternal/bsky/graph/GetRelationshipsRequest;
+	public static synthetic fun copy$default (Linternal/bsky/graph/GetRelationshipsRequest;Lsh/christian/ozone/api/AtIdentifier;Ljava/util/List;ILjava/lang/Object;)Linternal/bsky/graph/GetRelationshipsRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActor ()Lsh/christian/ozone/api/AtIdentifier;
+	public final fun getOthers ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/graph/GetRelationshipsRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/graph/GetRelationshipsResponse {
+	public static final field Companion Linternal/bsky/graph/GetRelationshipsResponse$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-68yuAGA ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy-zGeKB5I (Ljava/lang/String;Ljava/util/List;)Linternal/bsky/graph/GetRelationshipsResponse;
+	public static synthetic fun copy-zGeKB5I$default (Linternal/bsky/graph/GetRelationshipsResponse;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Linternal/bsky/graph/GetRelationshipsResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActor-68yuAGA ()Ljava/lang/String;
+	public final fun getRelationships ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/graph/GetRelationshipsResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class internal/bsky/graph/GetRelationshipsResponseRelationshipUnion {
+	public static final field Companion Linternal/bsky/graph/GetRelationshipsResponseRelationshipUnion$Companion;
+}
+
+public final class internal/bsky/graph/GetRelationshipsResponseRelationshipUnion$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/graph/GetRelationshipsResponseRelationshipUnion$NotFoundActor : internal/bsky/graph/GetRelationshipsResponseRelationshipUnion {
+	public static final field Companion Linternal/bsky/graph/GetRelationshipsResponseRelationshipUnion$NotFoundActor$Companion;
+	public static final synthetic fun box-impl (Lapp/bsky/graph/NotFoundActor;)Linternal/bsky/graph/GetRelationshipsResponseRelationshipUnion$NotFoundActor;
+	public static fun constructor-impl (Lapp/bsky/graph/NotFoundActor;)Lapp/bsky/graph/NotFoundActor;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lapp/bsky/graph/NotFoundActor;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lapp/bsky/graph/NotFoundActor;Lapp/bsky/graph/NotFoundActor;)Z
+	public final fun getValue ()Lapp/bsky/graph/NotFoundActor;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lapp/bsky/graph/NotFoundActor;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lapp/bsky/graph/NotFoundActor;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lapp/bsky/graph/NotFoundActor;
+}
+
+public final class internal/bsky/graph/GetRelationshipsResponseRelationshipUnion$NotFoundActor$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/graph/GetRelationshipsResponseRelationshipUnion$Relationship : internal/bsky/graph/GetRelationshipsResponseRelationshipUnion {
+	public static final field Companion Linternal/bsky/graph/GetRelationshipsResponseRelationshipUnion$Relationship$Companion;
+	public static final synthetic fun box-impl (Lapp/bsky/graph/Relationship;)Linternal/bsky/graph/GetRelationshipsResponseRelationshipUnion$Relationship;
+	public static fun constructor-impl (Lapp/bsky/graph/Relationship;)Lapp/bsky/graph/Relationship;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lapp/bsky/graph/Relationship;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lapp/bsky/graph/Relationship;Lapp/bsky/graph/Relationship;)Z
+	public final fun getValue ()Lapp/bsky/graph/Relationship;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lapp/bsky/graph/Relationship;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lapp/bsky/graph/Relationship;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lapp/bsky/graph/Relationship;
+}
+
+public final class internal/bsky/graph/GetRelationshipsResponseRelationshipUnion$Relationship$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/graph/GetRelationshipsResponseRelationshipUnion$Unknown : internal/bsky/graph/GetRelationshipsResponseRelationshipUnion {
+	public static final field Companion Linternal/bsky/graph/GetRelationshipsResponseRelationshipUnion$Unknown$Companion;
+	public static final synthetic fun box-impl (Lsh/christian/ozone/api/model/JsonContent;)Linternal/bsky/graph/GetRelationshipsResponseRelationshipUnion$Unknown;
+	public static fun constructor-impl (Lsh/christian/ozone/api/model/JsonContent;)Lsh/christian/ozone/api/model/JsonContent;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lsh/christian/ozone/api/model/JsonContent;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lsh/christian/ozone/api/model/JsonContent;Lsh/christian/ozone/api/model/JsonContent;)Z
+	public final fun getValue ()Lsh/christian/ozone/api/model/JsonContent;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lsh/christian/ozone/api/model/JsonContent;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lsh/christian/ozone/api/model/JsonContent;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lsh/christian/ozone/api/model/JsonContent;
+}
+
+public final class internal/bsky/graph/GetRelationshipsResponseRelationshipUnion$Unknown$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/identity/ResolveHandleRequest {
+	public static final field Companion Linternal/bsky/identity/ResolveHandleRequest$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-hDwCUG8 ()Ljava/lang/String;
+	public final fun copy-fOWag2k (Ljava/lang/String;)Linternal/bsky/identity/ResolveHandleRequest;
+	public static synthetic fun copy-fOWag2k$default (Linternal/bsky/identity/ResolveHandleRequest;Ljava/lang/String;ILjava/lang/Object;)Linternal/bsky/identity/ResolveHandleRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHandle-hDwCUG8 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/identity/ResolveHandleRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/identity/ResolveHandleResponse {
+	public static final field Companion Linternal/bsky/identity/ResolveHandleResponse$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-715Ygxc ()Ljava/lang/String;
+	public final fun copy-Kn78ayM (Ljava/lang/String;)Linternal/bsky/identity/ResolveHandleResponse;
+	public static synthetic fun copy-Kn78ayM$default (Linternal/bsky/identity/ResolveHandleResponse;Ljava/lang/String;ILjava/lang/Object;)Linternal/bsky/identity/ResolveHandleResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDid-715Ygxc ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/identity/ResolveHandleResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class internal/bsky/moderation/ModerationOptions {
 	public static final field Companion Linternal/bsky/moderation/ModerationOptions$Companion;
 	public fun <init> ()V
@@ -32285,6 +32760,43 @@ public final class internal/bsky/moderation/ModerationOptions {
 }
 
 public final class internal/bsky/moderation/ModerationOptions$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/unspecced/GetTrendsRequest {
+	public static final field Companion Linternal/bsky/unspecced/GetTrendsRequest$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/Long;)Linternal/bsky/unspecced/GetTrendsRequest;
+	public static synthetic fun copy$default (Linternal/bsky/unspecced/GetTrendsRequest;Ljava/lang/Long;ILjava/lang/Object;)Linternal/bsky/unspecced/GetTrendsRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLimit ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/unspecced/GetTrendsRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class internal/bsky/unspecced/GetTrendsResponse {
+	public static final field Companion Linternal/bsky/unspecced/GetTrendsResponse$Companion;
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/lang/String;)Linternal/bsky/unspecced/GetTrendsResponse;
+	public static synthetic fun copy$default (Linternal/bsky/unspecced/GetTrendsResponse;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Linternal/bsky/unspecced/GetTrendsResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRecIdStr ()Ljava/lang/String;
+	public final fun getTrends ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class internal/bsky/unspecced/GetTrendsResponse$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -33410,6 +33922,7 @@ public abstract interface class sh/christian/ozone/BlueskyApi {
 	public abstract fun getAtmosphereRecordViewsUnspecced (Lapp/bsky/unspecced/GetAtmosphereRecordViewsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getAtmosphereTimelineV2Unspecced (Lapp/bsky/unspecced/GetAtmosphereTimelineV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getAuthorFeed (Lapp/bsky/feed/GetAuthorFeedQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getAuthorFeed (Linternal/bsky/feed/GetAuthorFeedRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getBlob (Lcom/atproto/space/GetBlobQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getBlob (Lcom/atproto/sync/GetBlobQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getBlocks (Lapp/bsky/graph/GetBlocksQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33465,6 +33978,7 @@ public abstract interface class sh/christian/ozone/BlueskyApi {
 	public abstract fun getOnboardingSuggestedUsersSkeletonUnspecced (Lapp/bsky/unspecced/GetOnboardingSuggestedUsersSkeletonQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPopularFeedGeneratorsUnspecced (Lapp/bsky/unspecced/GetPopularFeedGeneratorsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPostThread (Lapp/bsky/feed/GetPostThreadQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getPostThread (Linternal/bsky/feed/GetPostThreadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPostThreadOtherV2Unspecced (Lapp/bsky/unspecced/GetPostThreadOtherV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPostThreadV2Unspecced (Lapp/bsky/unspecced/GetPostThreadV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPostVersions (Lapp/bsky/feed/GetPostVersionsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33478,6 +33992,7 @@ public abstract interface class sh/christian/ozone/BlueskyApi {
 	public abstract fun getProfiles (Linternal/bsky/actor/GetProfilesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPushPreference (Ltools/ozone/inbox/GetPushPreferenceQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getQuotes (Lapp/bsky/feed/GetQuotesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getQuotes (Linternal/bsky/feed/GetQuotesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRecommendedDidCredentials (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRecord (Lcom/atproto/repo/GetRecordQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRecord (Lcom/atproto/space/GetRecordQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33485,6 +34000,7 @@ public abstract interface class sh/christian/ozone/BlueskyApi {
 	public abstract fun getRecord (Ltools/ozone/moderation/GetRecordQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRecords (Ltools/ozone/moderation/GetRecordsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRelationships (Lapp/bsky/graph/GetRelationshipsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getRelationships (Linternal/bsky/graph/GetRelationshipsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRepo (Lcom/atproto/space/GetRepoQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRepo (Lcom/atproto/sync/GetRepoQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRepo (Ltools/ozone/moderation/GetRepoQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33527,6 +34043,7 @@ public abstract interface class sh/christian/ozone/BlueskyApi {
 	public abstract fun getTaggedSuggestionsUnspecced (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getTimeline (Lapp/bsky/feed/GetTimelineQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getTrendingTopicsUnspecced (Lapp/bsky/unspecced/GetTrendingTopicsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getTrends (Linternal/bsky/unspecced/GetTrendsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getTrendsSkeletonUnspecced (Lapp/bsky/unspecced/GetTrendsSkeletonQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getTrendsUnspecced (Lapp/bsky/unspecced/GetTrendsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getUnreadCount (Lapp/bsky/notification/GetUnreadCountQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33625,6 +34142,7 @@ public abstract interface class sh/christian/ozone/BlueskyApi {
 	public abstract fun resetPassword (Lcom/atproto/server/ResetPasswordRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun resolveDid (Lcom/atproto/identity/ResolveDidQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun resolveHandle (Lcom/atproto/identity/ResolveHandleQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun resolveHandle (Linternal/bsky/identity/ResolveHandleRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun resolveIdentity (Lcom/atproto/identity/ResolveIdentityQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun resolveLexicon (Lcom/atproto/lexicon/ResolveLexiconQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun revokeAccountCredentials (Lcom/atproto/temp/RevokeAccountCredentialsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33808,6 +34326,7 @@ public final class sh/christian/ozone/XrpcBlueskyApi : sh/christian/ozone/Bluesk
 	public fun getAtmosphereRecordViewsUnspecced (Lapp/bsky/unspecced/GetAtmosphereRecordViewsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getAtmosphereTimelineV2Unspecced (Lapp/bsky/unspecced/GetAtmosphereTimelineV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getAuthorFeed (Lapp/bsky/feed/GetAuthorFeedQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAuthorFeed (Linternal/bsky/feed/GetAuthorFeedRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getBlob (Lcom/atproto/space/GetBlobQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getBlob (Lcom/atproto/sync/GetBlobQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getBlocks (Lapp/bsky/graph/GetBlocksQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33863,6 +34382,7 @@ public final class sh/christian/ozone/XrpcBlueskyApi : sh/christian/ozone/Bluesk
 	public fun getOnboardingSuggestedUsersSkeletonUnspecced (Lapp/bsky/unspecced/GetOnboardingSuggestedUsersSkeletonQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPopularFeedGeneratorsUnspecced (Lapp/bsky/unspecced/GetPopularFeedGeneratorsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPostThread (Lapp/bsky/feed/GetPostThreadQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getPostThread (Linternal/bsky/feed/GetPostThreadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPostThreadOtherV2Unspecced (Lapp/bsky/unspecced/GetPostThreadOtherV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPostThreadV2Unspecced (Lapp/bsky/unspecced/GetPostThreadV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPostVersions (Lapp/bsky/feed/GetPostVersionsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33876,6 +34396,7 @@ public final class sh/christian/ozone/XrpcBlueskyApi : sh/christian/ozone/Bluesk
 	public fun getProfiles (Linternal/bsky/actor/GetProfilesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPushPreference (Ltools/ozone/inbox/GetPushPreferenceQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getQuotes (Lapp/bsky/feed/GetQuotesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getQuotes (Linternal/bsky/feed/GetQuotesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRecommendedDidCredentials (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRecord (Lcom/atproto/repo/GetRecordQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRecord (Lcom/atproto/space/GetRecordQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33883,6 +34404,7 @@ public final class sh/christian/ozone/XrpcBlueskyApi : sh/christian/ozone/Bluesk
 	public fun getRecord (Ltools/ozone/moderation/GetRecordQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRecords (Ltools/ozone/moderation/GetRecordsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRelationships (Lapp/bsky/graph/GetRelationshipsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getRelationships (Linternal/bsky/graph/GetRelationshipsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRepo (Lcom/atproto/space/GetRepoQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRepo (Lcom/atproto/sync/GetRepoQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRepo (Ltools/ozone/moderation/GetRepoQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -33925,6 +34447,7 @@ public final class sh/christian/ozone/XrpcBlueskyApi : sh/christian/ozone/Bluesk
 	public fun getTaggedSuggestionsUnspecced (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getTimeline (Lapp/bsky/feed/GetTimelineQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getTrendingTopicsUnspecced (Lapp/bsky/unspecced/GetTrendingTopicsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getTrends (Linternal/bsky/unspecced/GetTrendsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getTrendsSkeletonUnspecced (Lapp/bsky/unspecced/GetTrendsSkeletonQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getTrendsUnspecced (Lapp/bsky/unspecced/GetTrendsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getUnreadCount (Lapp/bsky/notification/GetUnreadCountQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -34023,6 +34546,7 @@ public final class sh/christian/ozone/XrpcBlueskyApi : sh/christian/ozone/Bluesk
 	public fun resetPassword (Lcom/atproto/server/ResetPasswordRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resolveDid (Lcom/atproto/identity/ResolveDidQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resolveHandle (Lcom/atproto/identity/ResolveHandleQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resolveHandle (Linternal/bsky/identity/ResolveHandleRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resolveIdentity (Lcom/atproto/identity/ResolveIdentityQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resolveLexicon (Lcom/atproto/lexicon/ResolveLexiconQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun revokeAccountCredentials (Lcom/atproto/temp/RevokeAccountCredentialsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -34209,6 +34733,7 @@ public final class sh/christian/ozone/api/AuthenticatedXrpcBlueskyApi : sh/chris
 	public fun getAtmosphereTimelineV2Unspecced (Lapp/bsky/unspecced/GetAtmosphereTimelineV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getAuthTokens ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getAuthorFeed (Lapp/bsky/feed/GetAuthorFeedQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAuthorFeed (Linternal/bsky/feed/GetAuthorFeedRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getBlob (Lcom/atproto/space/GetBlobQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getBlob (Lcom/atproto/sync/GetBlobQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getBlocks (Lapp/bsky/graph/GetBlocksQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -34264,6 +34789,7 @@ public final class sh/christian/ozone/api/AuthenticatedXrpcBlueskyApi : sh/chris
 	public fun getOnboardingSuggestedUsersSkeletonUnspecced (Lapp/bsky/unspecced/GetOnboardingSuggestedUsersSkeletonQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPopularFeedGeneratorsUnspecced (Lapp/bsky/unspecced/GetPopularFeedGeneratorsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPostThread (Lapp/bsky/feed/GetPostThreadQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getPostThread (Linternal/bsky/feed/GetPostThreadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPostThreadOtherV2Unspecced (Lapp/bsky/unspecced/GetPostThreadOtherV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPostThreadV2Unspecced (Lapp/bsky/unspecced/GetPostThreadV2QueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPostVersions (Lapp/bsky/feed/GetPostVersionsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -34277,6 +34803,7 @@ public final class sh/christian/ozone/api/AuthenticatedXrpcBlueskyApi : sh/chris
 	public fun getProfiles (Linternal/bsky/actor/GetProfilesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPushPreference (Ltools/ozone/inbox/GetPushPreferenceQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getQuotes (Lapp/bsky/feed/GetQuotesQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getQuotes (Linternal/bsky/feed/GetQuotesRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRecommendedDidCredentials (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRecord (Lcom/atproto/repo/GetRecordQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRecord (Lcom/atproto/space/GetRecordQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -34284,6 +34811,7 @@ public final class sh/christian/ozone/api/AuthenticatedXrpcBlueskyApi : sh/chris
 	public fun getRecord (Ltools/ozone/moderation/GetRecordQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRecords (Ltools/ozone/moderation/GetRecordsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRelationships (Lapp/bsky/graph/GetRelationshipsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getRelationships (Linternal/bsky/graph/GetRelationshipsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRepo (Lcom/atproto/space/GetRepoQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRepo (Lcom/atproto/sync/GetRepoQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getRepo (Ltools/ozone/moderation/GetRepoQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -34326,6 +34854,7 @@ public final class sh/christian/ozone/api/AuthenticatedXrpcBlueskyApi : sh/chris
 	public fun getTaggedSuggestionsUnspecced (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getTimeline (Lapp/bsky/feed/GetTimelineQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getTrendingTopicsUnspecced (Lapp/bsky/unspecced/GetTrendingTopicsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getTrends (Linternal/bsky/unspecced/GetTrendsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getTrendsSkeletonUnspecced (Lapp/bsky/unspecced/GetTrendsSkeletonQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getTrendsUnspecced (Lapp/bsky/unspecced/GetTrendsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getUnreadCount (Lapp/bsky/notification/GetUnreadCountQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -34424,6 +34953,7 @@ public final class sh/christian/ozone/api/AuthenticatedXrpcBlueskyApi : sh/chris
 	public fun resetPassword (Lcom/atproto/server/ResetPasswordRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resolveDid (Lcom/atproto/identity/ResolveDidQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resolveHandle (Lcom/atproto/identity/ResolveHandleQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resolveHandle (Linternal/bsky/identity/ResolveHandleRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resolveIdentity (Lcom/atproto/identity/ResolveIdentityQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resolveLexicon (Lcom/atproto/lexicon/ResolveLexiconQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun revokeAccountCredentials (Lcom/atproto/temp/RevokeAccountCredentialsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
