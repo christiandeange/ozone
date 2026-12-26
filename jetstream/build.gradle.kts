@@ -39,9 +39,6 @@ kotlin {
           useChromeHeadless()
         }
       }
-      commonWebpackConfig {
-        configDirectory = project.file("webpack.config.d")
-      }
     }
   }
 
