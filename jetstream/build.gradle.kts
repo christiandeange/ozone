@@ -62,6 +62,11 @@ kotlin {
         implementation(dependencies.variantOf(libs.zstd) { artifactType("aar") })
       }
     }
+    named("androidHostTest") {
+      dependencies {
+        runtimeOnly(libs.zstd)
+      }
+    }
     jvmMain.configure {
       dependencies {
         implementation(libs.zstd)

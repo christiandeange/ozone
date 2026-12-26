@@ -41,7 +41,7 @@ jobs:
           problem-matcher: true
 
       - name: Assemble Android
-        run: ./gradlew clean :app:android:assemble --no-daemon --stacktrace
+        run: ./gradlew clean testAndroidHostTest :app:android:assemble --no-daemon --stacktrace
 
   check-ios:
     runs-on: macos-latest
@@ -67,7 +67,7 @@ jobs:
           working-directory: app/iosApp/
 
       - name: Test iOS
-        run: ./gradlew clean :bluesky:iosSimulatorArm64Test --no-daemon --stacktrace
+        run: ./gradlew clean iosSimulatorArm64Test --no-daemon --stacktrace
 
   check-js:
     runs-on: ubuntu-26.04
@@ -84,7 +84,7 @@ jobs:
           problem-matcher: true
 
       - name: Test wasmJs
-        run: ./gradlew clean :bluesky:wasmJsTest :app:web:assemble --no-daemon --stacktrace
+        run: ./gradlew clean wasmJsTest :app:web:assemble --no-daemon --stacktrace
 
   check-jvm:
     runs-on: ubuntu-26.04
@@ -101,4 +101,4 @@ jobs:
           problem-matcher: true
 
       - name: Test JVM
-        run: ./gradlew clean :bluesky:jvmTest :app:desktop:assemble --no-daemon --stacktrace
+        run: ./gradlew clean jvmTest :app:desktop:assemble --no-daemon --stacktrace
