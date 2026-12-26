@@ -4,8 +4,10 @@ import com.atproto.server.CreateAccountRequest
 import com.atproto.server.CreateAccountResponse
 import com.atproto.server.CreateSessionRequest
 import com.atproto.server.CreateSessionResponse
+import com.atproto.server.GetSessionResponse
 import com.atproto.server.RefreshSessionResponse
 import io.ktor.client.HttpClient
+import io.ktor.http.HttpHeaders
 import kotlinx.coroutines.test.runTest
 import sh.christian.ozone.BlueskyJson
 import sh.christian.ozone.XrpcBlueskyApi
@@ -25,10 +27,23 @@ class AuthenticatedXrpcBlueskyApiTest {
   }
 
   @Test
-  fun testInitialTokensFromFactory() = runTest {
+  fun testFactoryUsesCurrentTokensForRequests() = runTest {
     val tokens = BlueskyAuthPlugin.Tokens.Bearer("accessJwt", "refreshJwt")
-    val api = XrpcBlueskyApi(HttpClient(mockEngine(""))).authenticated(tokens)
+    val engine = mockEngine(GetSessionResponse(handle = Handle("bob.bsky.social"), did = Did("did:plc:123")))
+    val baseApi = XrpcBlueskyApi(HttpClient(engine))
+    val api = baseApi.authenticated(tokens)
     assertEquals(tokens, api.authTokens.value)
+
+    baseApi.getSession().requireResponse()
+    api.getSession().requireResponse()
+    api.clearCredentials()
+    api.getSession().requireResponse()
+
+    val (base, authenticated, cleared) = engine.requestHistory
+    assertNull(base.headers[HttpHeaders.Authorization])
+    assertEquals("Bearer accessJwt", authenticated.headers[HttpHeaders.Authorization])
+    assertEquals(base.headers.getAll(HttpHeaders.Accept), authenticated.headers.getAll(HttpHeaders.Accept))
+    assertNull(cleared.headers[HttpHeaders.Authorization])
   }
 
   @Test

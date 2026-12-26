@@ -34621,7 +34621,6 @@ public final class sh/christian/ozone/api/AuthenticatedXrpcBlueskyApi : sh/chris
 	public static final field Companion Lsh/christian/ozone/api/AuthenticatedXrpcBlueskyApi$Companion;
 	public fun <init> (Lio/ktor/client/HttpClient;Lsh/christian/ozone/api/BlueskyAuthPlugin$Tokens;Lsh/christian/ozone/oauth/OAuthApi;)V
 	public synthetic fun <init> (Lio/ktor/client/HttpClient;Lsh/christian/ozone/api/BlueskyAuthPlugin$Tokens;Lsh/christian/ozone/oauth/OAuthApi;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lsh/christian/ozone/XrpcBlueskyApi;Lkotlinx/coroutines/flow/MutableStateFlow;Lsh/christian/ozone/oauth/OAuthApi;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun abortUpload (Lapp/bsky/video/AbortUploadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun acceptConvo (Lchat/bsky/convo/AcceptConvoRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun ackPushNotifications (Ltools/ozone/inbox/AckPushNotificationsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

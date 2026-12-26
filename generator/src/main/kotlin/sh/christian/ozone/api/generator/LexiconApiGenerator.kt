@@ -230,6 +230,11 @@ class LexiconApiGenerator(
           .build()
       )
       .addProperty(
+        PropertySpec.builder("httpClient", TypeNames.HttpClient, KModifier.INTERNAL)
+          .initializer("httpClient")
+          .build()
+      )
+      .addProperty(
         PropertySpec
           .builder("client", TypeNames.HttpClient)
           .addModifiers(KModifier.INTERNAL)

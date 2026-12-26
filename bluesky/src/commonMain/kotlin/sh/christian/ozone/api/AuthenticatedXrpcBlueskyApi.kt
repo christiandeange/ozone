@@ -169,7 +169,7 @@ private constructor(
       initialTokens: BlueskyAuthPlugin.Tokens? = null,
       oauthApi: OAuthApi = OAuthApi(client, { OAuthCodeChallengeMethod.S256 }),
     ): AuthenticatedXrpcBlueskyApi {
-      return AuthenticatedXrpcBlueskyApi(this, MutableStateFlow(initialTokens), oauthApi)
+      return AuthenticatedXrpcBlueskyApi(httpClient, initialTokens, oauthApi)
     }
 
     private fun HttpClient.withBlueskyAuth(
