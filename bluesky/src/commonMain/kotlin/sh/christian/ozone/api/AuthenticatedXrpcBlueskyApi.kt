@@ -9,6 +9,7 @@ import io.ktor.client.HttpClient
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import sh.christian.ozone.BlueskyApi
 import sh.christian.ozone.XrpcBlueskyApi
 import sh.christian.ozone.api.response.AtpResponse
@@ -81,16 +82,16 @@ private constructor(
   }
 
   override suspend fun refreshSession(): AtpResponse<RefreshSessionResponse> {
+    val tokensUsed = _authTokens.value
     return delegate.refreshSession().also {
-      it.saveBearerTokens({ accessJwt }, { refreshJwt })
+      it.saveBearerTokens(tokensUsed, { accessJwt }, { refreshJwt })
     }
   }
 
   override suspend fun deleteSession(): AtpResponse<Unit> {
+    val tokensUsed = _authTokens.value
     return delegate.deleteSession().also {
-      if (it is AtpResponse.Success) {
-        clearCredentials()
-      }
+      it.compareAndClearCredentials(tokensUsed)
     }
   }
 
@@ -149,14 +150,43 @@ private constructor(
     _authTokens.value = null
   }
 
+  private inline fun <reified T : Any> AtpResponse<T>.compareAndClearCredentials(
+    tokensUsed: BlueskyAuthPlugin.Tokens?,
+  ) {
+    if (this is AtpResponse.Success) {
+      _authTokens.compareAndSet(
+        expect = tokensUsed,
+        update = null,
+      )
+    }
+  }
+
   private inline fun <reified T : Any> AtpResponse<T>.saveBearerTokens(
     accessTokenProvider: T.() -> String,
     refreshTokenProvider: T.() -> String,
   ) {
     if (this is AtpResponse.Success) {
-      _authTokens.value = BlueskyAuthPlugin.Tokens.Bearer(
-        auth = accessTokenProvider(response),
-        refresh = refreshTokenProvider(response),
+      _authTokens.update {
+        BlueskyAuthPlugin.Tokens.Bearer(
+          auth = accessTokenProvider(response),
+          refresh = refreshTokenProvider(response),
+        )
+      }
+    }
+  }
+
+  private inline fun <reified T : Any> AtpResponse<T>.saveBearerTokens(
+    tokensUsed: BlueskyAuthPlugin.Tokens?,
+    accessTokenProvider: T.() -> String,
+    refreshTokenProvider: T.() -> String,
+  ) {
+    if (this is AtpResponse.Success) {
+      _authTokens.compareAndSet(
+        expect = tokensUsed,
+        update = BlueskyAuthPlugin.Tokens.Bearer(
+          auth = accessTokenProvider(response),
+          refresh = refreshTokenProvider(response),
+        ),
       )
     }
   }

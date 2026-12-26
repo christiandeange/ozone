@@ -212,15 +212,22 @@ class BlueskyAuthPlugin(
         // Another coroutine already refreshed the tokens! Use these without making another network call.
         current
       } else {
-        unsafeRefreshToken(plugin, scope)?.also { plugin.authTokens.value = it }
+        val refreshed = unsafeRefreshToken(plugin, scope, current) ?: return@withLock null
+        // Logout can clear the session while the refresh request is in flight.
+        if (plugin.authTokens.compareAndSet(current, refreshed)) {
+          refreshed
+        } else {
+          null
+        }
       }
     }
 
     private suspend fun unsafeRefreshToken(
       plugin: BlueskyAuthPlugin,
       scope: HttpClient,
+      tokens: Tokens?,
     ): Tokens? {
-      return when (val tokens = plugin.authTokens.value) {
+      return when (tokens) {
         is Tokens.Bearer -> {
           val refreshResponse = scope.post(REFRESH_SESSION_PATH) {
             refresh(plugin, tokens)
@@ -270,28 +277,19 @@ class BlueskyAuthPlugin(
       val current = plugin.authTokens.value
       if (current != tokensUsed) {
         // Tokens were refreshed concurrently; the current tokens already carry a fresh nonce, so reuse them.
-        current
-      } else {
-        refreshDpopNonce(plugin, callResponse)?.also { plugin.authTokens.value = it }
+        return@withLock current
       }
-    }
+      if (current !is Tokens.Dpop) {
+        return@withLock null
+      }
 
-    private fun refreshDpopNonce(
-      plugin: BlueskyAuthPlugin,
-      callResponse: HttpResponse,
-    ): Tokens? {
-      return when (val tokens = plugin.authTokens.value) {
-        is Tokens.Bearer -> {
-          // Bearer tokens do not use DPoP, unable to refresh
-          null
-        }
-        is Tokens.Dpop -> {
-          callResponse.headers["DPoP-Nonce"]?.let { tokens.copy(nonce = it) }
-        }
-        null -> {
-          // No tokens available, unable to refresh
-          null
-        }
+      val nonce = callResponse.headers["DPoP-Nonce"] ?: return@withLock null
+
+      val rotated = current.copy(nonce = nonce)
+      if (plugin.authTokens.compareAndSet(current, rotated)) {
+        rotated
+      } else {
+        null
       }
     }
 
