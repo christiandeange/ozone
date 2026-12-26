@@ -100,6 +100,7 @@ class LexiconApiGenerator(
       id = context.document.id,
       name = context.apiMethodName(),
       description = procedure.description,
+      propertiesType = procedure.parameters?.type(context),
       inputType = procedure.input?.type(binaryDataType, context, suffix = "Request"),
       outputType = procedure.output?.type(binaryDataType, context, suffix = "Response"),
     )
@@ -163,21 +164,16 @@ class LexiconApiGenerator(
   ): FunSpec {
     return FunSpec.builder(name)
       .apply {
-        val (name, inputType) = when (this@toFunctionSpec) {
-          is Query -> "params" to propertiesType
-          is Procedure -> "request" to inputType
-          is Subscription -> "params" to propertiesType
-        }
         val outputType = when (this@toFunctionSpec) {
           is Query -> returnType.wrap(outputType.typeName)
           is Procedure -> returnType.wrap(outputType?.typeName ?: UNIT)
           is Subscription -> Flow.parameterizedBy(returnType.wrap(outputType.typeName))
         }
 
-        if (inputType != null) {
+        this@toFunctionSpec.parameters.forEach { (name, type) ->
           addParameter(
-            ParameterSpec.builder(name, inputType.typeName)
-              .addDescription(inputType.description)
+            ParameterSpec.builder(name, type.typeName)
+              .addDescription(type.description)
               .build()
           )
         }
@@ -282,25 +278,12 @@ class LexiconApiGenerator(
               indent()
               add("path = %S,\n", path)
 
-              when (apiCall) {
-                is Query -> {
-                  if (apiCall.propertiesType != null) {
-                    add("queryParams = params.asList(),\n")
-                  }
-                }
-
-                is Procedure -> {
-                  if (apiCall.inputType != null) {
-                    add("body = request,\n")
-                    add("encoding = %S,\n", apiCall.inputType.encoding)
-                  }
-                }
-
-                is Subscription -> {
-                  if (apiCall.propertiesType != null) {
-                    add("queryParams = params.asList(),\n")
-                  }
-                }
+              if (apiCall.propertiesType != null) {
+                add("queryParams = params.asList(),\n")
+              }
+              apiCall.inputType?.let { input ->
+                add("body = request,\n")
+                add("encoding = %S,\n", input.encoding)
               }
 
               unindent()
@@ -376,44 +359,41 @@ class LexiconApiGenerator(
     val id: String
     val name: String
     val description: String?
+    val propertiesType: ApiType?
+    val inputType: ApiType? get() = null
 
-    fun signature(): String
+    val parameters: List<Pair<String, ApiType>>
+      get() = listOfNotNull(
+        propertiesType?.let { "params" to it },
+        inputType?.let { "request" to it },
+      )
+
+    fun signature(): String = "$name(${parameters.joinToString { (_, type) -> type.typeName.toString() }})"
 
     data class Query(
       override val id: String,
       override val name: String,
       override val description: String?,
-      val propertiesType: ApiType?,
+      override val propertiesType: ApiType?,
       val outputType: ApiType,
-    ) : ApiCall {
-      override fun signature(): String {
-        return "$name(${propertiesType?.typeName?.toString() ?: ""})"
-      }
-    }
+    ) : ApiCall
 
     data class Procedure(
       override val id: String,
       override val name: String,
       override val description: String?,
-      val inputType: ApiType?,
+      override val propertiesType: ApiType?,
+      override val inputType: ApiType?,
       val outputType: ApiType?,
-    ) : ApiCall {
-      override fun signature(): String {
-        return "$name(${inputType?.typeName?.toString() ?: ""})"
-      }
-    }
+    ) : ApiCall
 
     data class Subscription(
       override val id: String,
       override val name: String,
       override val description: String?,
-      val propertiesType: ApiType?,
+      override val propertiesType: ApiType?,
       val outputType: ApiType,
-    ) : ApiCall {
-      override fun signature(): String {
-        return "$name(${propertiesType?.typeName?.toString() ?: ""})"
-      }
-    }
+    ) : ApiCall
   }
 
   private data class ApiType(

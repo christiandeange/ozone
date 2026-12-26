@@ -268,6 +268,7 @@ class LexiconDataClassesGenerator(
     context: GeneratorContext,
     xrpcProcedure: LexiconXrpcProcedure,
   ) {
+    xrpcProcedure.parameters?.let { generateTypes(context, it) }
     xrpcProcedure.input?.let { generateTypes(context, "Request", it) }
     xrpcProcedure.output?.let { generateTypes(context, "Response", it) }
   }

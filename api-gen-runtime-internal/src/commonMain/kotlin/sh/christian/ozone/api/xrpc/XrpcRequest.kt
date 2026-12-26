@@ -31,16 +31,23 @@ suspend inline fun HttpClient.query(
   }
 }
 
-suspend inline fun HttpClient.procedure(path: String): HttpResponse {
-  return post(path)
+suspend inline fun HttpClient.procedure(
+  path: String,
+  queryParams: List<Pair<String, Any?>> = emptyList(),
+): HttpResponse {
+  return post(path) {
+    queryParams.forEach { (key, value) -> parameter(key, value) }
+  }
 }
 
 suspend inline fun <reified T : Any> HttpClient.procedure(
   path: String,
   body: T,
   encoding: String,
+  queryParams: List<Pair<String, Any?>> = emptyList(),
 ): HttpResponse {
   return post(path) {
+    queryParams.forEach { (key, value) -> parameter(key, value) }
     headers["Content-Type"] = encoding
     setBody(body)
   }
