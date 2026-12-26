@@ -8,12 +8,15 @@ import io.ktor.client.plugins.HttpClientPlugin
 import io.ktor.client.plugins.HttpSend
 import io.ktor.client.plugins.plugin
 import io.ktor.client.request.HttpRequestBuilder
+import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders.Authorization
+import io.ktor.http.HttpMethod
 import io.ktor.http.Url
+import io.ktor.http.encodedPath
 import io.ktor.http.isSuccess
 import io.ktor.util.AttributeKey
 import io.ktor.utils.io.KtorDsl
@@ -88,6 +91,11 @@ class BlueskyAuthPlugin(
   }
 
   companion object : HttpClientPlugin<Config, BlueskyAuthPlugin> {
+    private const val REFRESH_SESSION_PATH = "/xrpc/com.atproto.server.refreshSession"
+    private const val DELETE_SESSION_PATH = "/xrpc/com.atproto.server.deleteSession"
+
+    private val refreshJwtPaths = setOf(REFRESH_SESSION_PATH, DELETE_SESSION_PATH)
+
     override val key = AttributeKey<BlueskyAuthPlugin>("BlueskyAuthPlugin")
 
     override fun prepare(block: Config.() -> Unit): BlueskyAuthPlugin {
@@ -102,20 +110,26 @@ class BlueskyAuthPlugin(
       scope.plugin(HttpSend).intercept { context ->
         // If the http client already had an Authorization header, do not attempt to add our own Authorization header or
         // handle token-related errors. The assumption is that the caller is managing token authentication themselves.
-        val alreadyHasAuth = context.headers.contains(Authorization)
-        var retryable = !alreadyHasAuth
+        if (context.headers.contains(Authorization)) {
+          return@intercept execute(context)
+        }
 
         // Snapshot of the tokens used to authenticate the current attempt. Refreshes are keyed off this value so that
         // concurrent requests can detect when another coroutine has already refreshed and reuse its result.
         var tokensUsed = plugin.authTokens.value
 
-        if (!alreadyHasAuth) {
-          context.auth(plugin, tokensUsed)
+        // Use refresh token for endpoints used to refresh or delete the authenticated session.
+        val isUsingTokenAuth = tokensUsed is Tokens.Bearer
+        val isModifyingAuthSession = context.method == HttpMethod.Post && context.url.encodedPath in refreshJwtPaths
+        if (isUsingTokenAuth && isModifyingAuthSession) {
+          context.refresh(plugin, tokensUsed)
+          return@intercept execute(context)
         }
 
+        context.auth(plugin, tokensUsed)
         var result: HttpClientCall = execute(context)
 
-        while (!result.response.status.isSuccess() && retryable) {
+        while (!result.response.status.isSuccess()) {
           // Cache the response in memory since we will need to decode it potentially more than once.
           result = result.save()
 
@@ -132,25 +146,18 @@ class BlueskyAuthPlugin(
           }
 
           // Only retry if the refresh produced different tokens; otherwise we would loop on the same failing request.
-          retryable = newTokens != null && newTokens != tokensUsed
+          if (newTokens == null || newTokens == tokensUsed) break
 
-          if (retryable) {
-            tokensUsed = newTokens
+          tokensUsed = newTokens
 
-            // Apply the new authentication tokens to the request and retry.
-            context.headers.remove(Authorization)
-            context.headers.remove("DPoP")
-            context.auth(plugin, newTokens)
-            result = execute(context)
-          }
+          // Apply the new authentication tokens to the request and retry.
+          context.headers.remove(Authorization)
+          context.headers.remove("DPoP")
+          context.auth(plugin, newTokens)
+          result = execute(context)
         }
 
-        // Skip when the caller manages their own auth: not only is there nothing to rotate, but this also covers the
-        // nested refresh request (which carries its own Authorization header) that runs while the refresh mutex is held,
-        // avoiding a re-entrant lock acquisition on the non-reentrant mutex.
-        if (!alreadyHasAuth) {
-          onResponse(plugin, result.response, tokensUsed)
-        }
+        onResponse(plugin, result.response, tokensUsed)
         result
       }
     }
@@ -160,8 +167,8 @@ class BlueskyAuthPlugin(
       tokens: Tokens?,
     ) {
       when (tokens) {
-        is Tokens.Bearer -> header(Authorization, "Bearer ${tokens.auth}")
-        is Tokens.Dpop -> applyDpop(plugin, tokens, tokens.auth)
+        is Tokens.Bearer -> bearerAuth(tokens.auth)
+        is Tokens.Dpop -> applyDpop(plugin, tokens)
         null -> {
           // No tokens available, do not add Authorization header
         }
@@ -173,8 +180,8 @@ class BlueskyAuthPlugin(
       tokens: Tokens?,
     ) {
       when (tokens) {
-        is Tokens.Bearer -> header(Authorization, "Bearer ${tokens.refresh}")
-        is Tokens.Dpop -> applyDpop(plugin, tokens, tokens.refresh)
+        is Tokens.Bearer -> bearerAuth(tokens.refresh)
+        is Tokens.Dpop -> applyDpop(plugin, tokens)
         null -> {
           // No tokens available, do not add Authorization header
         }
@@ -215,7 +222,7 @@ class BlueskyAuthPlugin(
     ): Tokens? {
       return when (val tokens = plugin.authTokens.value) {
         is Tokens.Bearer -> {
-          val refreshResponse = scope.post("/xrpc/com.atproto.server.refreshSession") {
+          val refreshResponse = scope.post(REFRESH_SESSION_PATH) {
             refresh(plugin, tokens)
           }
 
@@ -291,7 +298,6 @@ class BlueskyAuthPlugin(
     private suspend fun HttpRequestBuilder.applyDpop(
       plugin: BlueskyAuthPlugin,
       tokens: Tokens.Dpop,
-      auth: String,
     ) {
       url.protocol = tokens.pdsUrl.protocol
       url.host = tokens.pdsUrl.host
@@ -301,10 +307,10 @@ class BlueskyAuthPlugin(
         method = method.value,
         endpoint = url.toString(),
         nonce = tokens.nonce,
-        accessToken = auth,
+        accessToken = tokens.auth,
       )
 
-      header(Authorization, "DPoP $auth")
+      header(Authorization, "DPoP ${tokens.auth}")
       header("DPoP", dpopHeader)
     }
   }

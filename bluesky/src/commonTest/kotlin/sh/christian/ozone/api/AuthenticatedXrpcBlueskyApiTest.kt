@@ -7,14 +7,20 @@ import com.atproto.server.CreateSessionResponse
 import com.atproto.server.GetSessionResponse
 import com.atproto.server.RefreshSessionResponse
 import io.ktor.client.HttpClient
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.headersOf
 import kotlinx.coroutines.test.runTest
 import sh.christian.ozone.BlueskyJson
 import sh.christian.ozone.XrpcBlueskyApi
 import sh.christian.ozone.api.AuthenticatedXrpcBlueskyApi.Companion.authenticated
 import sh.christian.ozone.api.response.AtpErrorDescription
+import sh.christian.ozone.api.response.AtpResponse
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 import kotlin.test.assertNull
 
 class AuthenticatedXrpcBlueskyApiTest {
@@ -118,20 +124,34 @@ class AuthenticatedXrpcBlueskyApiTest {
       handle = Handle("bob.bsky.social"),
       did = Did("did:plc:123"),
     )
+    val getResponse = GetSessionResponse(
+      handle = Handle("bob.bsky.social"),
+      did = Did("did:plc:123"),
+    )
 
-    val api = AuthenticatedXrpcBlueskyApi(HttpClient(mockEngine { request ->
+    val engine = mockEngine { request ->
       when (request.url.encodedPath) {
         "/xrpc/com.atproto.server.createSession" -> BlueskyJson.encodeToString(createResponse)
         "/xrpc/com.atproto.server.refreshSession" -> BlueskyJson.encodeToString(refreshResponse)
+        "/xrpc/com.atproto.server.getSession" -> BlueskyJson.encodeToString(getResponse)
         else -> error("Unexpected request: ${request.url}")
       }
-    }))
+    }
+    val api = AuthenticatedXrpcBlueskyApi(HttpClient(engine))
 
     assertNull(api.authTokens.value)
+
     api.createSession(createRequest)
     assertEquals(BlueskyAuthPlugin.Tokens.Bearer("accessJwt-1", "refreshJwt-1"), api.authTokens.value)
+
     api.refreshSession()
     assertEquals(BlueskyAuthPlugin.Tokens.Bearer("accessJwt-2", "refreshJwt-2"), api.authTokens.value)
+
+    api.getSession().requireResponse()
+    assertEquals(
+      listOf(null, "Bearer refreshJwt-1", "Bearer accessJwt-2"),
+      engine.requestHistory.map { it.headers[HttpHeaders.Authorization] },
+    )
   }
 
   @Test
@@ -147,19 +167,71 @@ class AuthenticatedXrpcBlueskyApiTest {
       did = Did("did:plc:123"),
     )
 
-    val api = AuthenticatedXrpcBlueskyApi(HttpClient(mockEngine { request ->
+    val engine = mockEngine { request ->
       when (request.url.encodedPath) {
         "/xrpc/com.atproto.server.createSession" -> BlueskyJson.encodeToString(createResponse)
         "/xrpc/com.atproto.server.deleteSession" -> ""
         else -> error("Unexpected request: ${request.url}")
       }
-    }))
+    }
+    val api = AuthenticatedXrpcBlueskyApi(HttpClient(engine))
 
     assertNull(api.authTokens.value)
     api.createSession(createRequest)
     assertEquals(BlueskyAuthPlugin.Tokens.Bearer("accessJwt", "refreshJwt"), api.authTokens.value)
     api.deleteSession()
     assertNull(api.authTokens.value)
+    assertEquals("Bearer refreshJwt", engine.requestHistory.last().headers[HttpHeaders.Authorization])
+  }
+
+  @Test
+  fun testRejectedRefreshJwtDoesNotRetryOrClearSession() = runTest {
+    val error = AtpErrorDescription(error = "ExpiredToken", message = "The refresh token expired")
+    val engine = mockEngine(error = error)
+    val tokens = BlueskyAuthPlugin.Tokens.Bearer("accessJwt", "refreshJwt")
+    val api = AuthenticatedXrpcBlueskyApi(HttpClient(engine), tokens)
+
+    assertEquals(error, assertIs<AtpResponse.Failure<*>>(api.refreshSession()).error)
+    assertEquals(error, assertIs<AtpResponse.Failure<*>>(api.deleteSession()).error)
+    assertEquals(tokens, api.authTokens.value)
+    assertEquals(
+      listOf("/xrpc/com.atproto.server.refreshSession", "/xrpc/com.atproto.server.deleteSession"),
+      engine.requestHistory.map { it.url.encodedPath },
+    )
+  }
+
+  @Test
+  fun testExpiredAccessJwtRefreshesAndRetriesGetSession() = runTest {
+    val session = GetSessionResponse(handle = Handle("bob.bsky.social"), did = Did("did:plc:123"))
+    val refresh = RefreshSessionResponse(
+      accessJwt = "accessJwt-2",
+      refreshJwt = "refreshJwt-2",
+      handle = session.handle,
+      did = session.did,
+    )
+    val expired = AtpErrorDescription(error = "ExpiredToken", message = "The access token expired")
+    val headers = headersOf(HttpHeaders.ContentType, "application/json")
+    val engine = MockEngine { request ->
+      when (request.headers[HttpHeaders.Authorization]) {
+        "Bearer accessJwt-1" -> respond(BlueskyJson.encodeToString(expired), HttpStatusCode.BadRequest, headers)
+        "Bearer refreshJwt-1" -> respond(BlueskyJson.encodeToString(refresh), headers = headers)
+        "Bearer accessJwt-2" -> respond(BlueskyJson.encodeToString(session), headers = headers)
+        else -> error("Unexpected Authorization header")
+      }
+    }
+    val initialTokens = BlueskyAuthPlugin.Tokens.Bearer("accessJwt-1", "refreshJwt-1")
+    val api = AuthenticatedXrpcBlueskyApi(HttpClient(engine), initialTokens)
+
+    assertEquals(session, api.getSession().requireResponse())
+    assertEquals(BlueskyAuthPlugin.Tokens.Bearer("accessJwt-2", "refreshJwt-2"), api.authTokens.value)
+    assertEquals(
+      listOf(
+        "/xrpc/com.atproto.server.getSession",
+        "/xrpc/com.atproto.server.refreshSession",
+        "/xrpc/com.atproto.server.getSession",
+      ),
+      engine.requestHistory.map { it.url.encodedPath },
+    )
   }
 
   @Test

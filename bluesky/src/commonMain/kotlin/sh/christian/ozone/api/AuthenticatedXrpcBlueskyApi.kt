@@ -20,9 +20,9 @@ import sh.christian.ozone.oauth.OAuthToken
 /**
  * Wrapper around [XrpcBlueskyApi] to transparently manage session tokens on the user's behalf.
  *
- * This class is responsible for saving and restoring session tokens from the server's responses. The session will also
- * automatically be refreshed and retried using the refresh token if any method call results in an `ExpiredToken` error.
- * Use of one of the following methods will automatically start a session and save the tokens:
+ * This class saves and restores session tokens from the server's responses. Requests rejected because their access
+ * token expired are retried after a successful refresh. For bearer sessions, [refreshSession] and [deleteSession]
+ * use the refresh JWT directly. Use of the following methods will automatically start a session and track tokens:
  * - [createAccount]
  * - [createSession]
  * - [refreshSession]
@@ -30,7 +30,7 @@ import sh.christian.ozone.oauth.OAuthToken
  * A session can also be manually activated by invoking the [activateBearerTokens] or [activateOAuth] methods.
  *
  * Use of [deleteSession] (for Bearer auth) or [deleteOAuthSession] (for OAuth) will clear the session. The session
- * can also be manually cleared by calling [clearCredentials] which will remove, but not invalidate, the current session
+ * can also be manually cleared by calling [clearCredentials] which will forget, but not invalidate, the current session
  * tokens.
  */
 class AuthenticatedXrpcBlueskyApi
