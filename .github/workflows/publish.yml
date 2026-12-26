@@ -11,6 +11,40 @@ permissions:
   id-token: write
 
 jobs:
+  publish-android:
+    runs-on: ubuntu-26.04
+    if: github.repository == 'christiandeange/ozone'
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: gradle/actions/wrapper-validation@v6
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          check-latest: true
+          problem-matcher: true
+
+      - name: Stage Android artifacts
+        env:
+          SONATYPE_CENTRAL_USERNAME: ${{ secrets.SONATYPE_CENTRAL_USERNAME }}
+          SONATYPE_CENTRAL_PASSWORD: ${{ secrets.SONATYPE_CENTRAL_PASSWORD }}
+          ARTIFACT_SIGNING_PRIVATE_KEY: ${{ secrets.ARTIFACT_SIGNING_PRIVATE_KEY }}
+          ARTIFACT_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.ARTIFACT_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          ORG_GRADLE_PROJECT_mavenCentralUsername="$SONATYPE_CENTRAL_USERNAME" \
+          ORG_GRADLE_PROJECT_mavenCentralPassword="$SONATYPE_CENTRAL_PASSWORD" \
+          ORG_GRADLE_PROJECT_signingInMemoryKey="$ARTIFACT_SIGNING_PRIVATE_KEY" \
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword="$ARTIFACT_SIGNING_PRIVATE_KEY_PASSWORD" \
+          ./gradlew clean publishAndroidPublicationToStagingRepository -Pozone.stagingDir="$GITHUB_WORKSPACE/staging-deploy" --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staging-android
+          path: staging-deploy
+          if-no-files-found: error
+
   publish-jvm:
     runs-on: ubuntu-26.04
     if: github.repository == 'christiandeange/ozone'
@@ -157,6 +191,7 @@ jobs:
     if: github.repository == 'christiandeange/ozone'
     timeout-minutes: 30
     needs:
+      - publish-android
       - publish-jvm
       - publish-js
       - publish-kotlin
