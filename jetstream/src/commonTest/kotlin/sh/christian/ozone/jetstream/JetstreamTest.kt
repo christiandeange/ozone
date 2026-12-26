@@ -42,7 +42,6 @@ import sh.christian.ozone.api.Did
 import sh.christian.ozone.api.response.AtpException
 import kotlin.coroutines.CoroutineContext
 import kotlin.io.encoding.Base64
-import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -64,9 +63,6 @@ class JetstreamTest {
         }
     }
     """.trimIndent()
-
-  @BeforeTest
-  fun setUp() = prepareJetstreamTestRuntime()
 
   @Test
   fun listSegmentsUsesPaginationAndDecodesLargeSequences() = runTest {
@@ -240,6 +236,17 @@ class JetstreamTest {
         }
         assertEquals(status.value, blockError.statusCode.code)
         assertEquals("DownloadFailed", blockError.error?.error)
+      }
+    }
+  }
+
+  @Test
+  fun defaultSubscriptionReceivesTextMessages() = runTest {
+    val socket = TestSocket(coroutineContext)
+    socket.incoming.send(Frame.Text(event))
+    HttpClient(websocketEngine(socket)).use { client ->
+      JetstreamApi(client).subscribe(SubscribeQueryParams()) {
+        assertEquals(BlueskyJson.decodeFromString<SubscribeMessage>(event), messages.first())
       }
     }
   }

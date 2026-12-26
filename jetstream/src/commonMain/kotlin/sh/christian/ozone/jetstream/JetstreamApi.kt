@@ -115,10 +115,8 @@ class JetstreamApi(httpClient: HttpClient) : JetstreamInterface {
     client.wss(
       path = "/subscribe",
       request = { params.asList().forEach { (key, value) -> parameter(key, value) } },
-    ) {
-      initZstd()
-      block()
-    }
+      block = block,
+    )
   }
 
   private fun ReceiveChannel<Frame>.messages(): Flow<SubscribeMessage> {

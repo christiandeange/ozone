@@ -1,13 +1,9 @@
-@file:OptIn(kotlin.js.ExperimentalWasmJsInterop::class)
+@file:OptIn(ExperimentalWasmJsInterop::class)
 
 package sh.christian.ozone.jetstream
 
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.await
-import kotlin.JsFun
-import kotlin.js.JsAny
-import kotlin.js.JsName
-import kotlin.js.Promise
+import kotlin.io.encoding.Base64
 
 @JsName("Uint8Array")
 internal external class Uint8Array(length: Int) : JsAny {
@@ -15,9 +11,6 @@ internal external class Uint8Array(length: Int) : JsAny {
   operator fun get(index: Int): Int
   operator fun set(index: Int, value: Int)
 }
-
-@JsFun("(url) => fetch(url).then((response) => response.arrayBuffer()).then((buffer) => new Uint8Array(buffer))")
-private external fun fetchBytes(url: String): Promise<Uint8Array>
 
 @JsFun("(zstd) => new zstd.Simple()")
 private external fun createDecompressor(zstd: Zstd): ZstdSimple
@@ -28,16 +21,12 @@ private external fun createDictionary(
   dictionaryBytes: Uint8Array,
 ): ZstdDecompressionDictionary
 
-private val decompressor = CompletableDeferred<Decompressor>()
-
-internal actual suspend fun initZstd() {
-  if (!decompressor.isCompleted) {
-    decompressor.complete(Decompressor(fetchBytes("/files/zstd_dictionary.bin").await()))
-  }
+private val decompressor by lazy {
+  Decompressor(Base64.decode(zstdDictionaryBase64).toUint8Array())
 }
 
 internal actual suspend fun decompressZstd(data: ByteArray): ByteArray? {
-  return decompressor.await().decompress(data)
+  return decompressor.decompress(data)
 }
 
 private class Decompressor(dictionaryBytes: Uint8Array) {

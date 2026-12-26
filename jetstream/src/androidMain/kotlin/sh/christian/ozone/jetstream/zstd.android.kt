@@ -3,12 +3,9 @@ package sh.christian.ozone.jetstream
 import com.github.luben.zstd.Zstd
 import com.github.luben.zstd.ZstdDictDecompress
 
-private lateinit var dictionary: ZstdDictDecompress
-
-internal actual suspend fun initZstd() {
-  if (!::dictionary.isInitialized) {
-    val dictionaryFile = JetstreamApi::class.java.getResourceAsStream("/files/zstd_dictionary.bin")!!
-    dictionary = ZstdDictDecompress(dictionaryFile.readBytes())
+private val dictionary by lazy {
+  JetstreamApi::class.java.getResourceAsStream("/files/zstd_dictionary.bin")!!.use {
+    ZstdDictDecompress(it.readBytes())
   }
 }
 
