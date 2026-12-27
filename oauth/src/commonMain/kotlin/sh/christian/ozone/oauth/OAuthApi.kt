@@ -5,7 +5,6 @@ import dev.whyoleg.cryptography.algorithms.SHA256
 import dev.whyoleg.cryptography.random.CryptographyRandom
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
-import io.ktor.client.call.save
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.pluginOrNull
 import io.ktor.client.request.forms.FormDataContent
@@ -17,13 +16,11 @@ import io.ktor.http.Parameters
 import io.ktor.http.ParametersBuilder
 import io.ktor.http.Url
 import io.ktor.http.buildUrl
-import io.ktor.http.headers
 import io.ktor.http.isSuccess
 import io.ktor.http.takeFrom
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import sh.christian.ozone.api.response.AtpErrorDescription
@@ -121,8 +118,8 @@ class OAuthApi(
       setBody(request)
     }
 
-    val response: OAuthParResponse = callResponse.decodeResponse(
-      onSuccess = { it },
+    val response = callResponse.decodeResponse(
+      onSuccess = { body<OAuthParResponse>() },
       onNewNonce = { error("Should not happen") },
       onFailure = {
         val errorMessage = it?.toString() ?: StatusCode.fromCode(callResponse.status.value).toString()
@@ -242,8 +239,9 @@ class OAuthApi(
       setBody(FormDataContent(requestParameters))
     }
 
-    return callResponse.mapResponse<OAuthTokenResponse, OAuthToken>(
-      onSuccess = { tokenResponse ->
+    return callResponse.decodeResponse(
+      onSuccess = {
+        val tokenResponse = body<OAuthTokenResponse>()
         OAuthToken(
           accessToken = tokenResponse.accessToken,
           refreshToken = tokenResponse.refreshToken,
@@ -322,8 +320,9 @@ class OAuthApi(
       )
     }
 
-    return callResponse.mapResponse<JsonObject, Unit>(
-      onSuccess = { _ -> },
+    return callResponse.decodeResponse(
+      // RFC 7009 §2.2 defines success by the HTTP status alone.
+      onSuccess = {},
       onNewNonce = { newNonce ->
         revokeToken(accessToken, clientId, newNonce, dpopKeyPair)
       },
@@ -388,7 +387,7 @@ class OAuthApi(
   private suspend fun resolveOAuthAuthorizationServer(): OAuthAuthorizationServer {
     if (!::oauthServer.isInitialized) {
       oauthServer = client.get("/.well-known/oauth-authorization-server").decodeResponse(
-        onSuccess = { it },
+        onSuccess = { body<OAuthAuthorizationServer>() },
         onNewNonce = { error("Should not happen") },
         onFailure = { errorDescription ->
           throw AtpException(StatusCode.fromCode(status.value), errorDescription)
@@ -405,29 +404,17 @@ class OAuthApi(
   }
 
   private suspend inline fun <reified T : Any> HttpResponse.decodeResponse(
-    onSuccess: suspend HttpResponse.(T) -> T,
+    onSuccess: suspend HttpResponse.() -> T,
     onNewNonce: suspend HttpResponse.(String) -> T,
     onFailure: suspend HttpResponse.(AtpErrorDescription?) -> T,
   ): T {
-    return mapResponse<T, T>(onSuccess, onNewNonce, onFailure)
-  }
+    if (status.isSuccess()) return onSuccess()
 
-  private suspend inline fun <reified T : Any, R> HttpResponse.mapResponse(
-    onSuccess: suspend HttpResponse.(T) -> R,
-    onNewNonce: suspend HttpResponse.(String) -> R,
-    onFailure: suspend HttpResponse.(AtpErrorDescription?) -> R,
-  ): R {
-    call.save()
-    return if (status.isSuccess()) {
-      onSuccess(body<T>())
+    val errorDescription = runCatching { body<AtpErrorDescription>() }.getOrNull()
+    return if (errorDescription?.error == "use_dpop_nonce") {
+      onNewNonce(responseDpopNonce)
     } else {
-      val maybeErrorDescription = runCatching { body<AtpErrorDescription>() }.getOrNull()
-      if (maybeErrorDescription?.error == "use_dpop_nonce") {
-        // If the error indicates we need to use a DPoP nonce, we can retry with the new nonce.
-        return onNewNonce(responseDpopNonce)
-      } else {
-        onFailure(maybeErrorDescription)
-      }
+      onFailure(errorDescription)
     }
   }
 

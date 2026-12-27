@@ -8,9 +8,11 @@ import com.atproto.server.GetSessionResponse
 import com.atproto.server.RefreshSessionResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.MockRequestHandler
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.Url
 import io.ktor.http.headersOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
@@ -19,9 +21,12 @@ import sh.christian.ozone.BlueskyJson
 import sh.christian.ozone.XrpcBlueskyApi
 import sh.christian.ozone.api.AuthenticatedXrpcBlueskyApi.Companion.authenticated
 import sh.christian.ozone.api.response.AtpErrorDescription
+import sh.christian.ozone.api.response.AtpException
 import sh.christian.ozone.api.response.AtpResponse
+import sh.christian.ozone.oauth.DpopKeyPair
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 
@@ -187,6 +192,53 @@ class AuthenticatedXrpcBlueskyApiTest {
   }
 
   @Test
+  fun testDeleteOAuthSessionClearsCredentialsOnEmptySuccess() = runTest {
+    val api = oauthSessionForRevocation { respond("", HttpStatusCode.OK) }
+
+    api.deleteOAuthSession()
+
+    assertNull(api.authTokens.value)
+  }
+
+  @Test
+  fun testDeleteOAuthSessionRetriesNonceChallenge() = runTest {
+    var attempts = 0
+    val api = oauthSessionForRevocation {
+      attempts++
+      when (attempts) {
+        1 -> respond(
+          """{"error":"use_dpop_nonce"}""",
+          HttpStatusCode.BadRequest,
+          headersOf(HttpHeaders.ContentType to listOf("application/json"), "DPoP-Nonce" to listOf("new-nonce")),
+        )
+        2 -> respond("revoked", HttpStatusCode.OK)
+        else -> error("Unexpected revocation attempt")
+      }
+    }
+
+    api.deleteOAuthSession()
+
+    assertEquals(2, attempts)
+    assertNull(api.authTokens.value)
+  }
+
+  @Test
+  fun testDeleteOAuthSessionRetainsCredentialsOnError() = runTest {
+    val error = AtpErrorDescription(error = "invalid_client", message = "Unknown client")
+    val api = oauthSessionForRevocation {
+      respond(
+        BlueskyJson.encodeToString(error),
+        HttpStatusCode.BadRequest,
+        headersOf(HttpHeaders.ContentType, "application/json"),
+      )
+    }
+    val tokens = api.authTokens.value
+
+    assertEquals(error, assertFailsWith<AtpException> { api.deleteOAuthSession() }.error)
+    assertEquals(tokens, api.authTokens.value)
+  }
+
+  @Test
   fun testRejectedRefreshJwtDoesNotRetryOrClearSession() = runTest {
     val error = AtpErrorDescription(error = "ExpiredToken", message = "The refresh token expired")
     val engine = mockEngine(error = error)
@@ -298,6 +350,37 @@ class AuthenticatedXrpcBlueskyApiTest {
     assertNull(api.authTokens.value)
     api.createSession(createRequest)
     assertNull(api.authTokens.value)
+  }
+
+  private suspend fun oauthSessionForRevocation(revoke: MockRequestHandler): AuthenticatedXrpcBlueskyApi {
+    val engine = MockEngine { request ->
+      when (request.url.encodedPath) {
+        "/.well-known/oauth-authorization-server" -> respond(
+          """
+          {
+            "issuer": "https://auth.example",
+            "authorization_endpoint": "https://auth.example/authorize",
+            "token_endpoint": "https://auth.example/token",
+            "revocation_endpoint": "https://auth.example/revoke"
+          }
+          """.trimIndent(),
+          headers = headersOf(HttpHeaders.ContentType, "application/json"),
+        )
+        "/revoke" -> revoke(request)
+        else -> error("Unexpected request: ${request.url}")
+      }
+    }
+    return AuthenticatedXrpcBlueskyApi(
+      httpClient = HttpClient(engine),
+      initialTokens = BlueskyAuthPlugin.Tokens.Dpop(
+        auth = "access-token",
+        refresh = "refresh-token",
+        pdsUrl = Url("https://pds.example"),
+        keyPair = DpopKeyPair.generateKeyPair(),
+        clientId = "https://client.example",
+        nonce = "nonce",
+      ),
+    )
   }
 
   private class SessionWithPendingRefresh {
