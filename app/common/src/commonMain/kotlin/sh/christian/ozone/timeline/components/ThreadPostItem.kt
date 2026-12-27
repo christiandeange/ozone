@@ -55,7 +55,7 @@ fun ThreadPostItem(
           verticalArrangement = spacedBy(8.dp),
         ) {
           CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.headlineSmall) {
-            PostText(post, {}, onOpenUser)
+            PostText(post, onOpenUser)
           }
           PostFeature(now, post.feature, onOpenImage, onOpenPost)
           PostDate(post.createdAt)

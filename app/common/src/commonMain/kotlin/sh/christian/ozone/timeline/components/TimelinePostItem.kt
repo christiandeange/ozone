@@ -53,7 +53,7 @@ fun TimelinePostItem(
         modifier = Modifier.padding(bottom = 8.dp),
         verticalArrangement = spacedBy(8.dp),
       ) {
-        PostText(post, { onOpenPost(ThreadProps.FromPost(post)) }, onOpenUser)
+        PostText(post, onOpenUser)
         PostFeature(now, post.feature, onOpenImage, onOpenPost)
       }
       PostActions(

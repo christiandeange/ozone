@@ -1,5 +1,6 @@
 package sh.christian.ozone.ui.compose
 
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -43,7 +44,7 @@ actual fun ZoomableImage(
 
   return remember(zoomableState) {
     ZoomableImageHandle(resetZoom = {
-      zoomableState.resetZoom(withAnimation = false)
+      zoomableState.resetZoom(animationSpec = snap())
     })
   }
 }

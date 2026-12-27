@@ -48,7 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.autofill.AutofillType
+import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalDensity
@@ -58,7 +58,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation.Companion.None
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import kotlinx.collections.immutable.persistentListOf
 import sh.christian.ozone.api.Handle
 import sh.christian.ozone.login.LoginScreenMode.SIGN_IN
 import sh.christian.ozone.login.LoginScreenMode.SIGN_UP
@@ -81,7 +80,6 @@ import sh.christian.ozone.ui.icons.Visibility
 import sh.christian.ozone.ui.icons.VisibilityOff
 import sh.christian.ozone.ui.renderer.ScreenModel
 import sh.christian.ozone.ui.renderer.screen
-import sh.christian.ozone.util.ReadOnlyList
 
 class LoginScreen(
   private val mode: LoginScreenMode,
@@ -135,7 +133,7 @@ class LoginScreen(
           )
         }
       },
-      colors = TopAppBarDefaults.mediumTopAppBarColors(
+      colors = TopAppBarDefaults.topAppBarColors(
         containerColor = Color.Transparent,
         scrolledContainerColor = Color.Transparent,
       ),
@@ -189,7 +187,7 @@ class LoginScreen(
             label = "Email Address",
             icon = rememberVectorPainter(Icons.Default.Email).stable,
             field = emailField,
-            autofillTypes = persistentListOf(AutofillType.EmailAddress),
+            contentType = ContentType.EmailAddress,
           )
 
           Spacer(Modifier.height(8.dp))
@@ -201,7 +199,7 @@ class LoginScreen(
         label = "Username",
         icon = rememberVectorPainter(Icons.Default.AlternateEmail).stable,
         field = usernameField,
-        autofillTypes = persistentListOf(AutofillType.Username),
+        contentType = if (mode == SIGN_UP) ContentType.NewUsername else ContentType.Username,
       )
 
       Spacer(Modifier.height(8.dp))
@@ -209,6 +207,7 @@ class LoginScreen(
       PasswordField(
         modifier = Modifier.fillMaxWidth(),
         password = passwordField,
+        contentType = if (mode == SIGN_UP) ContentType.NewPassword else ContentType.Password,
         onKeyboardAction = {
           if (allFieldsCompleted) {
             onLogin(Credentials(email, Handle(username), password, inviteCode))
@@ -270,13 +269,10 @@ private fun BasicInputField(
   label: String,
   icon: StablePainter,
   field: MutableState<String>,
-  autofillTypes: ReadOnlyList<AutofillType>,
+  contentType: ContentType,
 ) {
   OutlinedTextField(
-    modifier = modifier.autofill(
-      autofillTypes = autofillTypes,
-      onFill = { field.value = it },
-    ),
+    modifier = modifier.autofill(contentType),
     value = field.value,
     onValueChange = { field.value = it },
     leadingIcon = {
@@ -296,14 +292,12 @@ private fun BasicInputField(
 private fun PasswordField(
   modifier: Modifier = Modifier,
   password: MutableState<String>,
+  contentType: ContentType,
   onKeyboardAction: () -> Unit,
 ) {
   var showPassword by remember { mutableStateOf(false) }
   OutlinedTextField(
-    modifier = modifier.autofill(
-      autofillTypes = listOf(AutofillType.Password),
-      onFill = { password.value = it },
-    ),
+    modifier = modifier.autofill(contentType),
     value = password.value,
     onValueChange = { password.value = it },
     leadingIcon = {
