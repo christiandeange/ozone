@@ -3,13 +3,15 @@ package sh.christian.ozone.app
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlin.time.Clock
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
-import kotlin.time.Clock
 import me.tatarka.inject.annotations.Inject
 import sh.christian.ozone.api.ApiProvider
 import sh.christian.ozone.compose.ComposePostPresenter
@@ -31,6 +33,7 @@ import sh.christian.ozone.timeline.TimelineModel
 import sh.christian.ozone.timeline.TimelineRepository
 import sh.christian.ozone.ui.compose.OpenImageAction
 import sh.christian.ozone.user.MyProfileRepository
+import sh.christian.ozone.util.mapImmutable
 import software.ralf.app.platform.presenter.compose.ComposePresenter
 
 /** The root presenter owns the explicit in-app navigation stack. */
@@ -49,78 +52,97 @@ class OzonePresenter(
 ) : ComposePresenter<Unit, OzoneTemplate> {
   @Composable
   override fun present(input: Unit): OzoneTemplate {
-    var routes by remember { mutableStateOf(listOf<AppDestination>(AppDestination.Home)) }
-    var imageModal by remember { mutableStateOf<ImageModalModel?>(null) }
     val auth by loginRepository.authFlow().collectAsState(loginRepository.auth)
-    if (auth == null) {
-      return loginPresenter.present(
-        LoginPresenter.Input(
-          onLoggedIn = {
-            routes = listOf(AppDestination.Home)
-            loginRepository.auth = it
-          },
-          onCanceled = {},
-        )
+    val account = auth?.did ?: return loginPresenter.present(
+      LoginPresenter.Input(
+        onLoggedIn = { loginRepository.auth = it },
+        onCanceled = {},
       )
-    }
+    )
+    return key(account) { presentBackStack() }
+  }
 
+  @Composable
+  private fun presentBackStack(): OzoneTemplate {
+    var entries by remember { mutableStateOf(listOf(BackStackEntry(AppDestination.Home))) }
+    var imageModal by remember { mutableStateOf<ImageModalModel?>(null) }
     fun push(route: AppDestination) {
-      routes = routes + route
+      entries = entries + BackStackEntry(route)
     }
     fun pop() {
-      if (routes.size > 1) routes = routes.dropLast(1)
+      if (entries.size > 1) entries = entries.dropLast(1)
+    }
+    fun openImage(action: OpenImageAction) {
+      imageModal = ImageModalModel(action) { imageModal = null }
     }
 
-    var homeTab by remember { mutableStateOf(SelectedHomeScreenTab.TIMELINE) }
-    val template = when (val route = routes.last()) {
+    // Keep each presenter's loaded data and effects alive for as long as its entry exists.
+    val stack = entries
+    val current = stack.map { entry ->
+      key(entry.id) {
+        presentDestination(entry.destination, ::push, ::pop, ::openImage)
+      }
+    }.last()
+    val content = BackStackModel(
+      entryIds = remember(stack) { stack.mapImmutable { it.id } },
+      content = current.content,
+    )
+    val modal = imageModal ?: (current as? OzoneTemplate.Modal)?.modal
+    return if (modal == null) OzoneTemplate.FullScreen(content) else OzoneTemplate.Modal(content, modal)
+  }
+
+  @Composable
+  private fun presentDestination(
+    route: AppDestination,
+    push: (AppDestination) -> Unit,
+    pop: () -> Unit,
+    onOpenImage: (OpenImageAction) -> Unit,
+  ): OzoneTemplate {
+    return when (route) {
       AppDestination.Home -> presentHome(
-        tab = homeTab,
-        onChangeTab = { homeTab = it },
         onProfile = { push(AppDestination.Profile(it)) },
         onThread = { push(AppDestination.Thread(it)) },
         onCompose = { push(AppDestination.Compose(it)) },
-        onOpenImage = { action -> imageModal = ImageModalModel(action) { imageModal = null } },
+        onOpenImage = onOpenImage,
       )
       is AppDestination.Profile -> profilePresenter.present(
         ProfilePresenter.Input(
           props = route.props,
-          onExit = ::pop,
+          onExit = pop,
           onOpenPost = { push(AppDestination.Thread(it)) },
           onOpenUser = { push(AppDestination.Profile(ProfileProps(it))) },
-          onOpenImage = { action -> imageModal = ImageModalModel(action) { imageModal = null } },
+          onOpenImage = onOpenImage,
           onReplyToPost = { push(AppDestination.Compose(ComposePostProps(it))) },
         )
       )
       is AppDestination.Thread -> threadPresenter.present(
         ThreadPresenter.Input(
           props = route.props,
-          onExit = ::pop,
+          onExit = pop,
           onOpenPost = { push(AppDestination.Thread(it)) },
           onOpenUser = { push(AppDestination.Profile(ProfileProps(it))) },
-          onOpenImage = { action -> imageModal = ImageModalModel(action) { imageModal = null } },
+          onOpenImage = onOpenImage,
           onReplyToPost = { push(AppDestination.Compose(ComposePostProps(it))) },
         )
       )
       is AppDestination.Compose -> composePostPresenter.present(
         ComposePostPresenter.Input(
           props = route.props,
-          onExit = ::pop,
-          onCreated = ::pop,
+          onExit = pop,
+          onCreated = pop,
         )
       )
     }
-    return imageModal?.let { OzoneTemplate.Modal(template.content, it) } ?: template
   }
 
   @Composable
   private fun presentHome(
-    tab: SelectedHomeScreenTab,
-    onChangeTab: (SelectedHomeScreenTab) -> Unit,
     onProfile: (ProfileProps) -> Unit,
     onThread: (ThreadProps) -> Unit,
     onCompose: (ComposePostProps) -> Unit,
     onOpenImage: (OpenImageAction) -> Unit,
   ): OzoneTemplate {
+    var tab by remember { mutableStateOf(SelectedHomeScreenTab.TIMELINE) }
     val scope = rememberCoroutineScope()
     val profile by myProfileRepository.me().collectAsState()
     val timeline by timelineRepository.timeline.collectAsState()
@@ -163,11 +185,15 @@ class OzonePresenter(
         content = child,
         unreadCount = unread.takeIf { it > 0 }?.toString(),
         tab = tab,
-        onChangeTab = onChangeTab,
+        onChangeTab = { tab = it },
         onExit = {},
       )
     )
   }
+}
+
+private class BackStackEntry(val destination: AppDestination) {
+  val id = Uuid.random().toString()
 }
 
 private sealed interface AppDestination {

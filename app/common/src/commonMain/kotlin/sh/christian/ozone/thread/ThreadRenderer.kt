@@ -30,7 +30,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -88,7 +87,10 @@ class ThreadRenderer : ComposeRenderer<ThreadPresenter.Model>() {
           )
         },
       ) { contentPadding ->
-        val state = rememberLazyListState()
+        // Position a newly loaded thread at its post, but let restored scroll state take priority.
+        val state = key(model.parents.size) {
+          rememberLazyListState(initialFirstVisibleItemIndex = model.parents.size + 1)
+        }
 
         LazyColumn(
           modifier = Modifier.fillMaxSize().padding(contentPadding),
@@ -150,11 +152,6 @@ class ThreadRenderer : ComposeRenderer<ThreadPresenter.Model>() {
           item {
             Spacer(Modifier.height(48.dp))
           }
-        }
-
-        LaunchedEffect(model.parents.size) {
-          // Default scroll position to the highlighted post.
-          state.scrollToItem(model.parents.size + 1)
         }
       }
     }
