@@ -29,7 +29,7 @@ import me.tatarka.inject.annotations.Inject
 import sh.christian.ozone.api.ApiProvider
 import sh.christian.ozone.api.Nsid
 import sh.christian.ozone.api.response.AtpResponse
-import sh.christian.ozone.app.LoadingScreen
+import sh.christian.ozone.app.LoadingModel
 import sh.christian.ozone.app.OzoneTemplate
 import sh.christian.ozone.error.ErrorOutput
 import sh.christian.ozone.error.ErrorPresenter
@@ -60,7 +60,7 @@ class ComposePostPresenter(
     val scope = rememberCoroutineScope()
     var posting by remember(input.props) { mutableStateOf(false) }
     var error by remember(input.props) { mutableStateOf<ErrorProps?>(null) }
-    val myProfile = profile ?: return OzoneTemplate.FullScreen(LoadingScreen("Loading composer…"))
+    val myProfile = profile ?: return OzoneTemplate.FullScreen(LoadingModel("Loading composer…"))
     val screen = ComposePostScreen(
       profile = myProfile,
       replyingTo = input.props.replyTo?.parentAuthor,
@@ -90,7 +90,7 @@ class ComposePostPresenter(
           }
         }),
       )
-      posting -> OzoneTemplate.FullScreen(LoadingScreen("Posting…"))
+      posting -> OzoneTemplate.FullScreen(LoadingModel("Posting…"))
       else -> OzoneTemplate.FullScreen(screen)
     }
   }

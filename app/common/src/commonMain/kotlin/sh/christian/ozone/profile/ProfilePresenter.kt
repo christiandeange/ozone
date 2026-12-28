@@ -15,7 +15,7 @@ import kotlin.time.Clock
 import me.tatarka.inject.annotations.Inject
 import sh.christian.ozone.api.ApiProvider
 import sh.christian.ozone.api.response.AtpResponse
-import sh.christian.ozone.app.LoadingScreen
+import sh.christian.ozone.app.LoadingModel
 import sh.christian.ozone.app.OzoneTemplate
 import sh.christian.ozone.error.ErrorOutput
 import sh.christian.ozone.error.ErrorPresenter
@@ -71,7 +71,7 @@ class ProfilePresenter(
     }
 
     LaunchedEffect(input.props.user) { loadMore() }
-    val loadedProfile = profile ?: return OzoneTemplate.FullScreen(LoadingScreen("Loading profile…"))
+    val loadedProfile = profile ?: return OzoneTemplate.FullScreen(LoadingModel("Loading profile…"))
     val screen = ProfileScreen(
       now = Moment(clock.now()),
       profile = loadedProfile,

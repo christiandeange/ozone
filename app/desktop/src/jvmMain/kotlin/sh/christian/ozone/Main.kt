@@ -2,8 +2,6 @@ package sh.christian.ozone
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection.Companion.Next
 import androidx.compose.ui.focus.FocusDirection.Companion.Previous
@@ -20,7 +18,7 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import kotlinx.coroutines.runBlocking
-import sh.christian.ozone.app.OzoneTemplateRenderer
+import sh.christian.ozone.app.OzoneApp
 import sh.christian.ozone.app.initOzone
 import sh.christian.ozone.store.storage
 import sh.christian.ozone.ui.AppTheme
@@ -86,8 +84,7 @@ fun main() = runBlocking {
         }
       ) {
         AppTheme {
-          val template by ozone.templates.collectAsState()
-          OzoneTemplateRenderer().renderCompose(template)
+          OzoneApp(ozone)
         }
       }
     }

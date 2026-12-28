@@ -46,6 +46,7 @@ kotlin {
         api(compose.material3)
         api(compose.runtime)
 
+        api(libs.app.platform.scope)
         api(libs.kotlinx.immutable)
         api(libs.kotlinx.serialization.core)
 

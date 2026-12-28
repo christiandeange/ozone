@@ -3,13 +3,11 @@ package sh.christian.ozone
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.compose.setContent
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import dev.marcellogalhardo.retained.activity.retain
-import sh.christian.ozone.app.OzoneTemplateRenderer
+import sh.christian.ozone.app.OzoneApp
 import sh.christian.ozone.app.initOzone
 import sh.christian.ozone.store.storage
 import sh.christian.ozone.ui.AppTheme
@@ -26,8 +24,7 @@ class MainActivity : AppCompatActivity() {
     setContent {
       AppTheme {
         StatusBarTheme()
-        val template by ozone.templates.collectAsState()
-        OzoneTemplateRenderer().renderCompose(template)
+        OzoneApp(ozone)
       }
     }
   }

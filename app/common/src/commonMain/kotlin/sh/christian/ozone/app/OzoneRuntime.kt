@@ -1,11 +1,26 @@
 package sh.christian.ozone.app
 
 import app.cash.molecule.RecompositionMode
-import kotlinx.coroutines.CoroutineScope
+import kotlin.time.Clock
 import kotlinx.coroutines.CoroutineName
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import sh.christian.ozone.api.ApiProvider
+import sh.christian.ozone.api.ServerRepository
+import sh.christian.ozone.compose.ComposePostPresenter
+import sh.christian.ozone.di.createAppComponent
+import sh.christian.ozone.error.ErrorPresenter
+import sh.christian.ozone.login.LoginPresenter
+import sh.christian.ozone.login.LoginRepository
+import sh.christian.ozone.notifications.NotificationsRepository
+import sh.christian.ozone.profile.ProfilePresenter
+import sh.christian.ozone.store.PersistentStorage
+import sh.christian.ozone.thread.ThreadPresenter
+import sh.christian.ozone.timeline.TimelineRepository
+import sh.christian.ozone.user.MyProfileRepository
+import sh.christian.ozone.user.UserDatabase
 import software.ralf.app.platform.presenter.compose.launchComposePresenter
 import software.ralf.app.platform.scope.RootScopeProvider
 import software.ralf.app.platform.scope.Scope
@@ -13,20 +28,7 @@ import software.ralf.app.platform.scope.coroutine.CoroutineScopeScoped
 import software.ralf.app.platform.scope.coroutine.addCoroutineScopeScoped
 import software.ralf.app.platform.scope.coroutine.coroutineScope
 import software.ralf.app.platform.scope.coroutine.launch
-import kotlin.time.Clock
-import sh.christian.ozone.api.ApiProvider
-import sh.christian.ozone.api.ServerRepository
-import sh.christian.ozone.compose.ComposePostPresenter
-import sh.christian.ozone.error.ErrorPresenter
-import sh.christian.ozone.login.LoginPresenter
-import sh.christian.ozone.login.LoginRepository
-import sh.christian.ozone.notifications.NotificationsRepository
-import sh.christian.ozone.profile.ProfilePresenter
-import sh.christian.ozone.store.PersistentStorage
-import sh.christian.ozone.timeline.TimelineRepository
-import sh.christian.ozone.thread.ThreadPresenter
-import sh.christian.ozone.user.MyProfileRepository
-import sh.christian.ozone.user.UserDatabase
+import software.ralf.app.platform.scope.di.addKotlinInjectComponent
 
 /** Owns the root Presenter composition for one running Ozone application. */
 class OzoneRuntime internal constructor(
@@ -35,6 +37,7 @@ class OzoneRuntime internal constructor(
   supervisors: List<Supervisor>,
 ) : RootScopeProvider {
   override val rootScope: Scope = Scope.buildRootScope("ozone") {
+    addKotlinInjectComponent(createAppComponent())
     addCoroutineScopeScoped(
       CoroutineScopeScoped(
         coroutineScope.coroutineContext + SupervisorJob() + CoroutineName("Ozone"),
@@ -44,7 +47,7 @@ class OzoneRuntime internal constructor(
 
   private val presenterScope = rootScope.coroutineScope(CoroutineName("OzonePresenter"))
 
-  val templates: StateFlow<OzoneTemplate> = presenterScope.launchComposePresenter(
+  internal val templates: StateFlow<OzoneTemplate> = presenterScope.launchComposePresenter(
     presenter = OzoneTemplatePresenter(presenter),
     input = MutableStateFlow(Unit),
     // This runtime is host-owned rather than launched from a Compose coroutine context.

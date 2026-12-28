@@ -15,8 +15,6 @@ kotlin {
         implementation(project(":app:common"))
         implementation(project(":app:store"))
         implementation(project(":bluesky"))
-        implementation(libs.app.platform.renderer.compose)
-
       }
 
       resources.srcDir("../common/src/commonMain/composeResources")

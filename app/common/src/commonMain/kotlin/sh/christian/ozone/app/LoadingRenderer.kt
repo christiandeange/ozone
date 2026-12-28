@@ -8,20 +8,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import sh.christian.ozone.ui.renderer.ScreenModel
+import software.ralf.app.platform.inject.ContributesRenderer
+import software.ralf.app.platform.renderer.ComposeRenderer
 
-class LoadingScreen(
-  private val message: String,
-) : ScreenModel {
+@ContributesRenderer
+class LoadingRenderer : ComposeRenderer<LoadingModel>() {
   @Composable
-  override fun Content() {
+  override fun Compose(model: LoadingModel, modifier: Modifier) {
     Column(
-      modifier = Modifier.fillMaxSize(),
+      modifier = modifier.fillMaxSize(),
       verticalArrangement = Arrangement.Center,
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
       CircularProgressIndicator()
-      Text(message)
+      Text(model.message)
     }
   }
 }

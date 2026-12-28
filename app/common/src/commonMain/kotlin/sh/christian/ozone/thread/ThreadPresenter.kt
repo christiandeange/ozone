@@ -12,7 +12,7 @@ import kotlin.time.Clock
 import me.tatarka.inject.annotations.Inject
 import sh.christian.ozone.api.ApiProvider
 import sh.christian.ozone.api.response.AtpResponse
-import sh.christian.ozone.app.LoadingScreen
+import sh.christian.ozone.app.LoadingModel
 import sh.christian.ozone.app.OzoneTemplate
 import sh.christian.ozone.error.ErrorOutput
 import sh.christian.ozone.error.ErrorPresenter
@@ -50,7 +50,7 @@ class ThreadPresenter(
     }
 
     LaunchedEffect(input.props.uri, refreshVersion) { refresh() }
-    val loadedThread = thread ?: return OzoneTemplate.FullScreen(LoadingScreen("Loading thread…"))
+    val loadedThread = thread ?: return OzoneTemplate.FullScreen(LoadingModel("Loading thread…"))
     val screen = ThreadScreen(
       now = Moment(clock.now()),
       thread = loadedThread,

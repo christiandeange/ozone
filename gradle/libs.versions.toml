@@ -41,8 +41,8 @@ slf4j-simple = { module = "org.slf4j:slf4j-simple", version = "2.0.17" }
 
 kotlininject = { module = "me.tatarka.inject:kotlin-inject-runtime", version.ref = "kotlininject" }
 kotlininject-compiler = { module = "me.tatarka.inject:kotlin-inject-compiler-ksp", version.ref = "kotlininject" }
+app-platform-scope = { module = "software.ralf.app.platform:scope-public", version.ref = "app-platform" }
 app-platform-gradle-plugin = { module = "software.ralf.app.platform:gradle-plugin", version.ref = "app-platform" }
-app-platform-renderer-compose = { module = "software.ralf.app.platform:renderer-compose-multiplatform-public", version.ref = "app-platform" }
 
 kotlinpoet = { module = "com.squareup:kotlinpoet", version = "2.2.0" }
 moshi = { module = "com.squareup.moshi:moshi", version.ref = "moshi" }
