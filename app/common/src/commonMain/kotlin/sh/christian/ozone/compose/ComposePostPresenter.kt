@@ -1,11 +1,11 @@
 package sh.christian.ozone.compose
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import app.bsky.feed.Post
 import app.bsky.feed.PostReplyRef
@@ -19,11 +19,11 @@ import app.bsky.richtext.FacetMention
 import app.bsky.richtext.FacetTag
 import com.atproto.repo.CreateRecordRequest
 import com.atproto.repo.StrongRef
+import de.cketti.codepoints.codePointCount
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlin.time.Clock
 import me.tatarka.inject.annotations.Inject
 import sh.christian.ozone.api.ApiProvider
@@ -39,11 +39,13 @@ import sh.christian.ozone.model.LinkTarget.ExternalLink
 import sh.christian.ozone.model.LinkTarget.Hashtag
 import sh.christian.ozone.model.LinkTarget.UserDidMention
 import sh.christian.ozone.model.LinkTarget.UserHandleMention
+import sh.christian.ozone.model.Profile
 import sh.christian.ozone.model.TimelinePostLink
 import sh.christian.ozone.user.MyProfileRepository
 import sh.christian.ozone.user.UserDatabase
 import sh.christian.ozone.user.UserHandle
 import sh.christian.ozone.util.serialize
+import software.ralf.app.platform.presenter.BaseModel
 import software.ralf.app.platform.presenter.compose.ComposePresenter
 
 @Inject
@@ -57,42 +59,48 @@ class ComposePostPresenter(
   @Composable
   override fun present(input: Input): OzoneTemplate {
     val profile by myProfileRepository.me().collectAsState()
-    val scope = rememberCoroutineScope()
-    var posting by remember(input.props) { mutableStateOf(false) }
-    var error by remember(input.props) { mutableStateOf<ErrorProps?>(null) }
+    var text by remember(input.props) { mutableStateOf("") }
+    var submission by remember(input.props) { mutableStateOf<Submission?>(null) }
+    val current = submission
+    if (current != null && current.error == null) {
+      LaunchedEffect(current) {
+        when (val response = post(current.payload, input.props.replyTo)) {
+          is AtpResponse.Success -> input.onCreated()
+          is AtpResponse.Failure -> submission = current.copy(
+            error = response.toErrorProps(true)
+              ?: ErrorProps("Oops.", "Something bad happened.", false)
+          )
+        }
+      }
+      return OzoneTemplate.FullScreen(LoadingModel("Posting…"))
+    }
+
     val myProfile = profile ?: return OzoneTemplate.FullScreen(LoadingModel("Loading composer…"))
-    val screen = ComposePostScreen(
+    val model = Model(
       profile = myProfile,
       replyingTo = input.props.replyTo?.parentAuthor,
+      text = text,
+      characterCount = text.codePointCount(0, text.length),
+      characterLimit = 300,
+      canPost = text.isNotEmpty() && current == null,
+      onTextChange = { if (submission == null) text = it },
       onExit = input.onExit,
-      onPost = { payload ->
-        posting = true
-        scope.launch {
-          when (val response = post(payload, input.props.replyTo)) {
-            is AtpResponse.Success -> input.onCreated()
-            is AtpResponse.Failure -> {
-              posting = false
-              error = response.toErrorProps(true)
-                ?: ErrorProps("Oops.", "Something bad happened.", false)
-            }
-          }
+      onPost = {
+        if (text.isNotEmpty() && submission == null) {
+          submission = Submission(PostPayload(myProfile.did, text, text.postLinks()))
         }
       },
     )
-    val errorProps = error
-    return when {
-      errorProps != null -> OzoneTemplate.Modal(
-        content = screen,
-        modal = errorPresenter.present(ErrorPresenter.Input(errorProps) { output ->
-          when (output) {
-            ErrorOutput.Dismiss -> error = null
-            ErrorOutput.Retry -> error = null
-          }
-        }),
-      )
-      posting -> OzoneTemplate.FullScreen(LoadingModel("Posting…"))
-      else -> OzoneTemplate.FullScreen(screen)
-    }
+    val error = current?.error ?: return OzoneTemplate.FullScreen(model)
+    val modal = errorPresenter.present(
+      ErrorPresenter.Input(error) { output ->
+        submission = when (output) {
+          ErrorOutput.Dismiss -> null
+          ErrorOutput.Retry -> current.copy(error = null)
+        }
+      }
+    )
+    return OzoneTemplate.Modal(model, modal)
   }
 
   private suspend fun post(
@@ -141,9 +149,26 @@ class ComposePostPresenter(
     )
   }
 
+  private data class Submission(
+    val payload: PostPayload,
+    val error: ErrorProps? = null,
+  )
+
   data class Input(
     val props: ComposePostProps,
     val onExit: () -> Unit,
     val onCreated: () -> Unit,
   )
+
+  data class Model(
+    val profile: Profile,
+    val replyingTo: Profile?,
+    val text: String,
+    val characterCount: Int,
+    val characterLimit: Int,
+    val canPost: Boolean,
+    val onTextChange: (String) -> Unit,
+    val onExit: () -> Unit,
+    val onPost: () -> Unit,
+  ) : BaseModel
 }
