@@ -26,6 +26,7 @@ kotlin {
 compose.desktop {
   application {
     mainClass = "sh.christian.ozone.MainKt"
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
 
     nativeDistributions {
       targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
