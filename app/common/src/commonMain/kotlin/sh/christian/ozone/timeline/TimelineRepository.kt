@@ -5,8 +5,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filter
-import kotlinx.coroutines.flow.filterNotNull
 import me.tatarka.inject.annotations.Inject
 import sh.christian.ozone.api.ApiProvider
 import sh.christian.ozone.api.response.AtpResponse
@@ -27,7 +28,7 @@ class TimelineRepository(
   private val latest: MutableStateFlow<Timeline?> = MutableStateFlow(null)
   private val loadErrors: MutableSharedFlow<ErrorProps> = MutableSharedFlow()
 
-  val timeline: Flow<Timeline> = latest.filterNotNull()
+  val timeline: StateFlow<Timeline?> = latest.asStateFlow()
   val errors: Flow<ErrorProps> = loadErrors
 
   override suspend fun CoroutineScope.onStart() {
@@ -41,7 +42,9 @@ class TimelineRepository(
   }
 
   suspend fun loadMore() {
-    load(latest.value?.cursor)
+    val current = latest.value
+    if (current != null && current.cursor == null) return
+    load(current?.cursor)
   }
 
   private suspend fun load(cursor: String?) {

@@ -15,6 +15,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
@@ -31,6 +32,7 @@ import software.ralf.app.platform.renderer.Render
 class HomeRenderer : ComposeRenderer<HomeModel>() {
   @Composable
   override fun Compose(model: HomeModel, modifier: Modifier) {
+    val tabState = rememberSaveableStateHolder()
     Surface(modifier = modifier.onBackPressed(model.onExit)) {
       Scaffold(
         modifier = Modifier.padding(rememberSystemInsets()),
@@ -69,7 +71,9 @@ class HomeRenderer : ComposeRenderer<HomeModel>() {
           }
         },
       ) { contentPadding ->
-        Render(model.content, Modifier.padding(contentPadding))
+        tabState.SaveableStateProvider(model.tab.name) {
+          Render(model.content, Modifier.padding(contentPadding))
+        }
       }
     }
   }

@@ -18,7 +18,7 @@ fun InfiniteListHandler(
   LaunchedEffect(state, buffer) {
     snapshotFlow {
       val layoutInfo = state.layoutInfo
-      val lastVisibleItemIndex = layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+      val lastVisibleItemIndex = layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: return@snapshotFlow false
       lastVisibleItemIndex + 1 > layoutInfo.totalItemsCount - buffer
     }
       .filter { it }

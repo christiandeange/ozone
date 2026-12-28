@@ -20,7 +20,6 @@ import sh.christian.ozone.home.SelectedHomeScreenTab
 import sh.christian.ozone.login.LoginPresenter
 import sh.christian.ozone.login.LoginRepository
 import sh.christian.ozone.model.Moment
-import sh.christian.ozone.model.Notifications
 import sh.christian.ozone.notifications.NotificationsModel
 import sh.christian.ozone.notifications.NotificationsRepository
 import sh.christian.ozone.profile.ProfilePresenter
@@ -72,8 +71,11 @@ class OzonePresenter(
       if (routes.size > 1) routes = routes.dropLast(1)
     }
 
+    var homeTab by remember { mutableStateOf(SelectedHomeScreenTab.TIMELINE) }
     val template = when (val route = routes.last()) {
       AppDestination.Home -> presentHome(
+        tab = homeTab,
+        onChangeTab = { homeTab = it },
         onProfile = { push(AppDestination.Profile(it)) },
         onThread = { push(AppDestination.Thread(it)) },
         onCompose = { push(AppDestination.Compose(it)) },
@@ -112,18 +114,17 @@ class OzonePresenter(
 
   @Composable
   private fun presentHome(
+    tab: SelectedHomeScreenTab,
+    onChangeTab: (SelectedHomeScreenTab) -> Unit,
     onProfile: (ProfileProps) -> Unit,
     onThread: (ThreadProps) -> Unit,
     onCompose: (ComposePostProps) -> Unit,
     onOpenImage: (OpenImageAction) -> Unit,
   ): OzoneTemplate {
-    var tab by remember { mutableStateOf(SelectedHomeScreenTab.TIMELINE) }
     val scope = rememberCoroutineScope()
     val profile by myProfileRepository.me().collectAsState()
-    val timeline by timelineRepository.timeline.collectAsState(null)
-    val notifications by notificationsRepository.notifications.collectAsState(
-      Notifications(persistentListOf(), null)
-    )
+    val timeline by timelineRepository.timeline.collectAsState()
+    val notifications by notificationsRepository.notifications.collectAsState()
     val unread by notificationsRepository.unreadCount.collectAsState(0)
 
     val child = when (tab) {
@@ -162,7 +163,7 @@ class OzonePresenter(
         content = child,
         unreadCount = unread.takeIf { it > 0 }?.toString(),
         tab = tab,
-        onChangeTab = { tab = it },
+        onChangeTab = onChangeTab,
         onExit = {},
       )
     )

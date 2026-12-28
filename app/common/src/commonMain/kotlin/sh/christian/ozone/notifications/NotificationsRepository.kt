@@ -15,6 +15,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
@@ -51,7 +53,7 @@ class NotificationsRepository(
   private val onUpdateSeen: MutableSharedFlow<Unit> = MutableSharedFlow()
   private val doNotRefreshInstances = atomic(0)
 
-  val notifications: Flow<Notifications> = latest
+  val notifications: StateFlow<Notifications> = latest.asStateFlow()
   val errors: Flow<ErrorProps> = loadErrors
 
   val unreadCount: Flow<Int> = merge(
