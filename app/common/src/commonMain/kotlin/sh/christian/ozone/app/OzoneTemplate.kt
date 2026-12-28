@@ -5,10 +5,12 @@ import software.ralf.app.platform.presenter.template.Template
 import sh.christian.ozone.ui.compose.OpenImageAction
 
 sealed interface OzoneTemplate : Template {
-  data class FullScreen(val content: BaseModel) : OzoneTemplate
+  val content: BaseModel
+
+  data class FullScreen(override val content: BaseModel) : OzoneTemplate
 
   data class Modal(
-    val content: BaseModel,
+    override val content: BaseModel,
     val modal: OzoneModalModel,
   ) : OzoneTemplate
 }

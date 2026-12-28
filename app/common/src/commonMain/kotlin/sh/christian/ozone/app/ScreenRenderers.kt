@@ -3,7 +3,6 @@ package sh.christian.ozone.app
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import sh.christian.ozone.compose.ComposePostScreen
-import sh.christian.ozone.home.HomeScreen
 import sh.christian.ozone.login.LoginScreen
 import sh.christian.ozone.notifications.NotificationsScreen
 import sh.christian.ozone.profile.ProfileScreen
@@ -20,7 +19,6 @@ abstract class ScreenRenderer<ModelT : ScreenModel> : ComposeRenderer<ModelT>() 
 }
 
 @ContributesRenderer class LoginScreenRenderer : ScreenRenderer<LoginScreen>()
-@ContributesRenderer class HomeScreenRenderer : ScreenRenderer<HomeScreen>()
 @ContributesRenderer class TimelineScreenRenderer : ScreenRenderer<TimelineScreen>()
 @ContributesRenderer class NotificationsScreenRenderer : ScreenRenderer<NotificationsScreen>()
 @ContributesRenderer class SettingsScreenRenderer : ScreenRenderer<SettingsScreen>()

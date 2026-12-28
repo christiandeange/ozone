@@ -14,7 +14,7 @@ import me.tatarka.inject.annotations.Inject
 import sh.christian.ozone.api.ApiProvider
 import sh.christian.ozone.compose.ComposePostPresenter
 import sh.christian.ozone.compose.ComposePostProps
-import sh.christian.ozone.home.HomeScreen
+import sh.christian.ozone.home.HomeModel
 import sh.christian.ozone.home.SelectedHomeScreenTab
 import sh.christian.ozone.login.LoginPresenter
 import sh.christian.ozone.login.LoginRepository
@@ -106,11 +106,7 @@ class OzonePresenter(
         )
       )
     }
-    val content = when (template) {
-      is OzoneTemplate.FullScreen -> template.content
-      is OzoneTemplate.Modal -> template.content
-    }
-    return imageModal?.let { OzoneTemplate.Modal(content, it) } ?: template
+    return imageModal?.let { OzoneTemplate.Modal(template.content, it) } ?: template
   }
 
   @Composable
@@ -161,8 +157,8 @@ class OzonePresenter(
       )
     }
     return OzoneTemplate.FullScreen(
-      HomeScreen(
-        homeContent = persistentListOf(child),
+      HomeModel(
+        content = child,
         unreadCount = unread.takeIf { it > 0 }?.toString(),
         tab = tab,
         onChangeTab = { tab = it },
