@@ -32,47 +32,48 @@ import sh.christian.ozone.ui.compose.StablePainter
 import sh.christian.ozone.ui.compose.heroFont
 import sh.christian.ozone.ui.compose.onBackPressed
 import sh.christian.ozone.ui.compose.stable
-import sh.christian.ozone.ui.renderer.ScreenModel
-import sh.christian.ozone.ui.renderer.screen
+import software.ralf.app.platform.inject.ContributesRenderer
+import software.ralf.app.platform.renderer.ComposeRenderer
 
-class SettingsScreen(
-  private val onExit: () -> Unit,
-  private val onSignOut: () -> Unit,
-) : ScreenModel by screen({
-  Surface(modifier = Modifier.onBackPressed(onExit)) {
-    Scaffold(
-      contentWindowInsets = WindowInsets(0.dp),
-      topBar = {
-        CenterAlignedTopAppBar(
-          windowInsets = WindowInsets(0.dp),
-          title = {
-            Text(
-              text = "Settings",
-              style = MaterialTheme.typography.titleLarge.copy(fontFamily = heroFont()),
-            )
-          },
-        )
-      },
-    ) { contentPadding ->
-      Column(Modifier.padding(contentPadding).fillMaxSize()) {
-        SettingsRow(
-          icon = rememberVectorPainter(Icons.AutoMirrored.Filled.ExitToApp).stable,
-          text = "Sign Out",
-          onClick = onSignOut,
-        )
+@ContributesRenderer
+class SettingsRenderer : ComposeRenderer<SettingsModel>() {
+  @Composable
+  override fun Compose(model: SettingsModel, modifier: Modifier) {
+    Surface(modifier = modifier.onBackPressed(model.onExit)) {
+      Scaffold(
+        contentWindowInsets = WindowInsets(0.dp),
+        topBar = {
+          CenterAlignedTopAppBar(
+            windowInsets = WindowInsets(0.dp),
+            title = {
+              Text(
+                text = "Settings",
+                style = MaterialTheme.typography.titleLarge.copy(fontFamily = heroFont()),
+              )
+            },
+          )
+        },
+      ) { contentPadding ->
+        Column(Modifier.padding(contentPadding).fillMaxSize()) {
+          SettingsRow(
+            icon = rememberVectorPainter(Icons.AutoMirrored.Filled.ExitToApp).stable,
+            text = "Sign Out",
+            onClick = model.onSignOut,
+          )
 
-        Spacer(Modifier.weight(1f))
+          Spacer(Modifier.weight(1f))
 
-        Text(
-          modifier = Modifier.fillMaxWidth().padding(16.dp),
-          text = " Made with ♥️ in Toronto.",
-          textAlign = TextAlign.Center,
-          style = MaterialTheme.typography.bodySmall,
-        )
+          Text(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            text = " Made with ♥️ in Toronto.",
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodySmall,
+          )
+        }
       }
     }
   }
-})
+}
 
 @Composable
 private fun SettingsRow(

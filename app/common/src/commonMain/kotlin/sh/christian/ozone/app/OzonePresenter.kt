@@ -14,21 +14,22 @@ import me.tatarka.inject.annotations.Inject
 import sh.christian.ozone.api.ApiProvider
 import sh.christian.ozone.compose.ComposePostPresenter
 import sh.christian.ozone.compose.ComposePostProps
+import sh.christian.ozone.compose.asReplyInfo
 import sh.christian.ozone.home.HomeModel
 import sh.christian.ozone.home.SelectedHomeScreenTab
 import sh.christian.ozone.login.LoginPresenter
 import sh.christian.ozone.login.LoginRepository
 import sh.christian.ozone.model.Moment
 import sh.christian.ozone.model.Notifications
+import sh.christian.ozone.notifications.NotificationsModel
 import sh.christian.ozone.notifications.NotificationsRepository
-import sh.christian.ozone.notifications.NotificationsScreen
 import sh.christian.ozone.profile.ProfilePresenter
 import sh.christian.ozone.profile.ProfileProps
-import sh.christian.ozone.settings.SettingsScreen
+import sh.christian.ozone.settings.SettingsModel
 import sh.christian.ozone.thread.ThreadPresenter
 import sh.christian.ozone.thread.ThreadProps
+import sh.christian.ozone.timeline.TimelineModel
 import sh.christian.ozone.timeline.TimelineRepository
-import sh.christian.ozone.timeline.TimelineScreen
 import sh.christian.ozone.ui.compose.OpenImageAction
 import sh.christian.ozone.user.MyProfileRepository
 import software.ralf.app.platform.presenter.compose.ComposePresenter
@@ -126,7 +127,7 @@ class OzonePresenter(
     val unread by notificationsRepository.unreadCount.collectAsState(0)
 
     val child = when (tab) {
-      SelectedHomeScreenTab.TIMELINE -> TimelineScreen(
+      SelectedHomeScreenTab.TIMELINE -> TimelineModel(
         now = Moment(clock.now()),
         profile = profile,
         timeline = timeline?.posts ?: persistentListOf(),
@@ -138,10 +139,10 @@ class OzonePresenter(
         onOpenPost = onThread,
         onOpenUser = { user -> onProfile(ProfileProps(user, profile?.takeIf { myProfileRepository.isMe(user) })) },
         onOpenImage = onOpenImage,
-        onReplyToPost = { onCompose(ComposePostProps(it)) },
+        onReplyToPost = { onCompose(ComposePostProps(it.asReplyInfo())) },
         onExit = {},
       )
-      SelectedHomeScreenTab.NOTIFICATIONS -> NotificationsScreen(
+      SelectedHomeScreenTab.NOTIFICATIONS -> NotificationsModel(
         now = Moment(clock.now()),
         notifications = notifications.list,
         onLoadMore = { scope.launch { notificationsRepository.loadMore() } },
@@ -149,9 +150,9 @@ class OzonePresenter(
         onOpenPost = onThread,
         onOpenUser = { onProfile(ProfileProps(it)) },
         onOpenImage = onOpenImage,
-        onReplyToPost = { onCompose(ComposePostProps(it)) },
+        onReplyToPost = { onCompose(ComposePostProps(it.asReplyInfo())) },
       )
-      SelectedHomeScreenTab.SETTINGS -> SettingsScreen(
+      SelectedHomeScreenTab.SETTINGS -> SettingsModel(
         onExit = {},
         onSignOut = apiProvider::signOut,
       )

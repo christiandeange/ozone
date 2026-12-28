@@ -1,6 +1,5 @@
 package sh.christian.ozone.home
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -70,9 +69,7 @@ class HomeRenderer : ComposeRenderer<HomeModel>() {
           }
         },
       ) { contentPadding ->
-        Box(Modifier.padding(contentPadding)) {
-          Render(model.content)
-        }
+        Render(model.content, Modifier.padding(contentPadding))
       }
     }
   }
