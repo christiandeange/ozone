@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import sh.christian.ozone.model.Moment
 import sh.christian.ozone.model.Profile
 import sh.christian.ozone.model.TimelinePost
+import sh.christian.ozone.model.hasInteractions
 import sh.christian.ozone.thread.ThreadProps
 import sh.christian.ozone.ui.compose.AvatarImage
 import sh.christian.ozone.ui.compose.OpenImageAction
@@ -92,8 +93,4 @@ fun ThreadPostItem(
       HorizontalDivider(thickness = 1.dp)
     }
   }
-}
-
-fun TimelinePost.hasInteractions(): Boolean {
-  return replyCount > 0 || repostCount > 0 || likeCount > 0
 }

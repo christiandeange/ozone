@@ -33,6 +33,10 @@ data class TimelinePost(
   val tags: List<String>,
 )
 
+fun TimelinePost.hasInteractions(): Boolean {
+  return replyCount > 0 || repostCount > 0 || likeCount > 0
+}
+
 fun FeedViewPost.toPost(): TimelinePost {
   return post.toPost(
     reply = reply?.toReply(),
