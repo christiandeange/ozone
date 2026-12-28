@@ -4,6 +4,37 @@ import kotlinx.serialization.Serializable
 import sh.christian.ozone.api.runtime.AtIdentifierSerializer
 import kotlin.jvm.JvmInline
 
+// Reuse the same patterns standalone and inside AT URIs. Length limits and the dot-key
+// exclusion apply to a single segment, even when another segment or a fragment follows.
+private const val SEGMENT_END = "(?:[/#]|$)"
+private const val DID = "(?=[^/#]{1,2048}$SEGMENT_END)did:[a-z]+:[a-zA-Z0-9._:%-]*[a-zA-Z0-9._-]"
+private const val LABEL_TAIL = "([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?"
+private const val LABEL = "[a-zA-Z0-9]$LABEL_TAIL"
+private const val TLD = "[a-zA-Z]$LABEL_TAIL"
+private const val HANDLE = """(?=[^/#]{1,253}$SEGMENT_END)($LABEL\.)+$TLD"""
+private const val NSID = """(?=[^/#]{1,317}$SEGMENT_END)$TLD(\.$LABEL)+(\.[a-zA-Z]([a-zA-Z0-9]{1,62})?)"""
+private const val RKEY = """(?!\.{1,2}$SEGMENT_END)[a-zA-Z0-9._~:-]{1,512}"""
+
+// Strict syntax from https://github.com/bluesky-social/atproto/blob/main/packages/syntax/src/aturi_validation.ts
+private const val PUBLIC_URI = "at://(?:$DID|$HANDLE)(?:/$NSID(?:/$RKEY)?)?"
+private const val SPACE_REF = "at:space/($DID)/($NSID)/($RKEY)"
+private const val SPACE_URI = "$SPACE_REF(?:/$DID/$NSID/$RKEY)?"
+
+// Percent escapes in fragments must encode valid UTF-8 (RFC 3629, section 4).
+// Constraining the second byte excludes overly long sequences, surrogates and values above U+10FFFF.
+private const val HEX = "[0-9a-f]"
+private const val CONTINUATION = "%[89ab]$HEX"
+private const val UTF8_1 = "%[0-7]$HEX"
+private const val UTF8_2 = "%(?:c[2-9a-f]|d$HEX)$CONTINUATION"
+private const val UTF8_3 = "%e(?:0%[ab]$HEX|[1-9a-cef]$CONTINUATION|d%[89]$HEX)$CONTINUATION"
+private const val UTF8_4 = "%f(?:0%[9ab]$HEX|[1-3]$CONTINUATION|4%8$HEX)$CONTINUATION$CONTINUATION"
+private const val ENCODED_CHAR = "(?i:$UTF8_1|$UTF8_2|$UTF8_3|$UTF8_4)"
+
+// Possessive repeats avoid growing the regex stack on long runs of escapes.
+private const val FRAGMENT = """(?:#/(?:[a-zA-Z0-9._~:@!$&'()*+,;=\[\]/-]++|$ENCODED_CHAR)*+)?"""
+
+private fun atUriRegex(path: String) = Regex("^(?=.{1,8192}$)$path$FRAGMENT$")
+
 /**
  * Flexible to any URI schema, following the generic RFC-3986 on URIs. This includes, but isn’t limited to: `did`,
  * `https`, `wss`, `ipfs` (for [Cid]s), `dns`, and of course `at`. Maximum length in Lexicons is 8KB.
@@ -19,14 +50,25 @@ value class Uri(
 /**
  * The [AT URI scheme](https://atproto.com/specs/at-uri-scheme) (`at://`) makes it easy to reference individual records
  * in a specific repository, identified by either [Did] or [Handle]. AT URIs can also be used to reference a collection
- * within a repository, or an entire repository (aka, an identity).
+ * within a repository, an entire repository (aka, an identity), a [SpaceRef], or a record within a space.
+ * An optional fragment beginning with `#/` can reference a value within the resource.
  */
 @Serializable
 @JvmInline
 value class AtUri(
   val atUri: String,
 ): CharSequence by atUri {
+  init {
+    require(Regex.matches(atUri)) {
+      "'$atUri' is not a valid AT URI."
+    }
+  }
+
   override fun toString(): String = atUri
+
+  companion object {
+    val Regex = atUriRegex("(?:$PUBLIC_URI|$SPACE_URI)")
+  }
 }
 
 /**
@@ -48,7 +90,7 @@ value class Did(
   override fun toString(): String = did
 
   companion object {
-    val Regex = Regex("^did:[a-z]+:[a-zA-Z0-9._:%-]*[a-zA-Z0-9._-]$")
+    val Regex = Regex("^$DID$")
   }
 }
 
@@ -73,7 +115,7 @@ value class Handle(
   override fun toString(): String = handle
 
   companion object {
-    val Regex = Regex("^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$")
+    val Regex = Regex("^$HANDLE$")
   }
 }
 
@@ -111,10 +153,7 @@ value class Nsid(
   override fun toString(): String = nsid
 
   companion object {
-    val Regex = Regex(
-      "^[a-zA-Z]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+" +
-          "(\\.[a-zA-Z]([a-zA-Z]{0,61}[a-zA-Z])?)$"
-    )
+    val Regex = Regex("^$NSID$")
   }
 }
 
@@ -178,13 +217,13 @@ value class RKey(
   override fun toString(): String = rkey
 
   companion object {
-    val Regex = Regex("^(?!\\.{1,2}$)[A-Za-z0-9._~:-]{1,512}$")
+    val Regex = Regex("^$RKEY$")
   }
 }
 
 /**
- * Space record URIs are constructed slightly differently from public records. They begin with at:space/ and include
- * the space authority and space type:
+ * A reference to a space in the form `at:space/<DID>/<NSID>/<key>`, with an optional `#/` fragment.
+ * Use [AtUri] for a record within a space.
  */
 @Serializable
 @JvmInline
@@ -204,14 +243,11 @@ value class SpaceRef(
     get() = Nsid(Regex.matchEntire(spaceRef)!!.groups[2]!!.value)
 
   val skey: RKey
-    get() = RKey(spaceRef.substringAfterLast('/'))
+    get() = RKey(spaceRef.substringBefore('#').substringAfterLast('/'))
 
   override fun toString(): String = spaceRef
 
   companion object {
-    val Regex = Regex("^at:space" +
-        "/(${Did.Regex.pattern.trim('^', '$')})" +
-        "/(${Nsid.Regex.pattern.trim('^', '$')})" +
-        "/(${RKey.Regex.pattern.trim('^', '$')})$")
+    val Regex = atUriRegex(SPACE_REF)
   }
 }

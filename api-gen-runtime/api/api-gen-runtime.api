@@ -30,6 +30,7 @@ public final class sh/christian/ozone/api/AtUri : java/lang/CharSequence {
 }
 
 public final class sh/christian/ozone/api/AtUri$Companion {
+	public final fun getRegex ()Lkotlin/text/Regex;
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
