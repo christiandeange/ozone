@@ -224,6 +224,20 @@ data class LexiconPermissionSet(
 
 // endregion
 
+// region Spaces
+
+@JsonClass(generateAdapter = true)
+data class LexiconSpace(
+  override val description: String?,
+  val key: String?,
+  val title: String?,
+  @param:Json(name = "title:lang")
+  val titleLang: Map<String, String> = emptyMap(),
+  val collections: List<String> = emptyList(),
+) : LexiconUserType
+
+// endregion
+
 // region XRPC
 
 @JsonClass(generateAdapter = true)
@@ -329,11 +343,12 @@ data class LexiconDocument(
     defs.forEach { (key, value) ->
       when (value) {
         is LexiconRecord,
+        is LexiconSpace,
         is LexiconXrpcProcedure,
         is LexiconXrpcQuery,
         is LexiconXrpcSubscription -> {
           require(key == "main") {
-            "Records, procedures, queries, and subscriptions must be the main definition."
+            "Records, spaces, procedures, queries, and subscriptions must be the main definition."
           }
         }
         else -> Unit
