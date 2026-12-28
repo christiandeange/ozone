@@ -2,17 +2,19 @@ package sh.christian.ozone.login
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import app.bsky.feed.GetTimelineQueryParams
 import com.atproto.server.CreateAccountRequest
 import com.atproto.server.CreateSessionRequest
 import kotlinx.coroutines.launch
 import me.tatarka.inject.annotations.Inject
 import sh.christian.ozone.api.ApiProvider
+import sh.christian.ozone.api.Handle
+import sh.christian.ozone.api.ServerRepository
 import sh.christian.ozone.api.response.AtpResponse
 import sh.christian.ozone.app.OzoneTemplate
 import sh.christian.ozone.error.ErrorOutput
@@ -24,22 +26,26 @@ import sh.christian.ozone.login.auth.Credentials
 import sh.christian.ozone.login.auth.Server
 import sh.christian.ozone.login.auth.ServerInfo
 import sh.christian.ozone.util.toReadOnlyList
+import software.ralf.app.platform.presenter.BaseModel
 import software.ralf.app.platform.presenter.compose.ComposePresenter
 
-/** Login state and side effects expressed as a ComposePresenter. */
 @Inject
 class LoginPresenter(
-  private val serverRepository: sh.christian.ozone.api.ServerRepository,
+  private val serverRepository: ServerRepository,
   private val apiProvider: ApiProvider,
   private val errorPresenter: ErrorPresenter,
 ) : ComposePresenter<LoginPresenter.Input, OzoneTemplate> {
   @Composable
   override fun present(input: Input): OzoneTemplate {
-    var mode by remember { mutableStateOf(LoginScreenMode.SIGN_IN) }
-    var serverInfo by remember { mutableStateOf<ServerInfo?>(null) }
+    var mode by remember { mutableStateOf(LoginMode.SIGN_IN) }
+    var email by remember(mode) { mutableStateOf("") }
+    var username by remember(mode) { mutableStateOf("") }
+    var password by remember(mode) { mutableStateOf("") }
+    var inviteCode by remember(mode) { mutableStateOf("") }
     var error by remember { mutableStateOf<ErrorProps?>(null) }
     val scope = rememberCoroutineScope()
-    val server = serverRepository.server
+    val server by serverRepository.serverFlow().collectAsState(remember { serverRepository.server })
+    var serverInfo by remember(server) { mutableStateOf<ServerInfo?>(null) }
 
     LaunchedEffect(server) {
       serverInfo = apiProvider.api.describeServer().maybeResponse()?.let { response ->
@@ -52,48 +58,61 @@ class LoginPresenter(
       }
     }
 
-    val login = LoginScreen(
+    val showInviteCode = mode == LoginMode.SIGN_UP && serverInfo?.inviteCodeRequired == true
+    fun canLogin() = Handle.Regex.matches(username) && password.isNotEmpty() && when (mode) {
+      LoginMode.SIGN_UP -> email.isNotEmpty() && (!showInviteCode || inviteCode.isNotEmpty())
+      LoginMode.SIGN_IN -> true
+    }
+
+    fun login() {
+      if (!canLogin()) return
+      val credentials = Credentials(email, Handle(username), password, inviteCode)
+      val loginMode = mode
+      scope.launch {
+        when (val result = signIn(loginMode, credentials)) {
+          is AtpResponse.Success -> input.onLoggedIn(result.response)
+          is AtpResponse.Failure -> error = result.toErrorProps(true)
+            ?: ErrorProps("Oops.", "Something bad happened.", false)
+        }
+      }
+    }
+
+    val model = Model(
       mode = mode,
-      onChangeMode = { mode = it },
-      server = server,
-      serverInfo = serverInfo,
-      onChangeServer = { serverRepository.server = it },
-      onExit = input.onCanceled,
-      onLogin = { credentials ->
-        scope.launch {
-          when (val result = signIn(mode, credentials)) {
-            is AtpResponse.Success -> input.onLoggedIn(result.response)
-            is AtpResponse.Failure -> error = result.toErrorProps(true)
-              ?: ErrorProps("Oops.", "Something bad happened.", false)
-          }
+      onToggleMode = {
+        mode = when (mode) {
+          LoginMode.SIGN_UP -> LoginMode.SIGN_IN
+          LoginMode.SIGN_IN -> LoginMode.SIGN_UP
         }
       },
+      server = server,
+      onChangeServer = { serverRepository.server = it },
+      email = email,
+      onEmailChange = { email = it },
+      username = username,
+      onUsernameChange = { username = it },
+      password = password,
+      onPasswordChange = { password = it },
+      showInviteCode = showInviteCode,
+      inviteCode = inviteCode,
+      onInviteCodeChange = { inviteCode = it },
+      canLogin = canLogin(),
+      onLogin = ::login,
+      onExit = input.onCanceled,
     )
-
-    val errorProps = error
-    return if (errorProps == null) {
-      OzoneTemplate.FullScreen(login)
-    } else {
-      val modal = errorPresenter.present(
-        ErrorPresenter.Input(errorProps) { output ->
-          when (output) {
-            ErrorOutput.Dismiss -> error = null
-            ErrorOutput.Retry -> error = null
-          }
-        }
-      )
-      OzoneTemplate.Modal(login, modal)
-    }
+    val errorProps = error ?: return OzoneTemplate.FullScreen(model)
+    val modal = errorPresenter.present(
+      ErrorPresenter.Input(errorProps) { output ->
+        error = null
+        if (output == ErrorOutput.Retry) login()
+      }
+    )
+    return OzoneTemplate.Modal(model, modal)
   }
 
-  data class Input(
-    val onLoggedIn: (AuthInfo) -> Unit,
-    val onCanceled: () -> Unit,
-  )
-
-  private suspend fun signIn(mode: LoginScreenMode, credentials: Credentials): AtpResponse<AuthInfo> {
+  private suspend fun signIn(mode: LoginMode, credentials: Credentials): AtpResponse<AuthInfo> {
     return when (mode) {
-      LoginScreenMode.SIGN_UP -> apiProvider.api.createAccount(
+      LoginMode.SIGN_UP -> apiProvider.api.createAccount(
         CreateAccountRequest(
           email = credentials.email!!,
           handle = credentials.username,
@@ -102,9 +121,40 @@ class LoginPresenter(
           recoveryKey = null,
         )
       ).map { AuthInfo(it.accessJwt, it.refreshJwt, it.handle, it.did) }
-      LoginScreenMode.SIGN_IN -> apiProvider.api.createSession(
+      LoginMode.SIGN_IN -> apiProvider.api.createSession(
         CreateSessionRequest(credentials.username.handle, credentials.password)
       ).map { AuthInfo(it.accessJwt, it.refreshJwt, it.handle, it.did) }
     }
   }
+
+  data class Input(
+    val onLoggedIn: (AuthInfo) -> Unit,
+    val onCanceled: () -> Unit,
+  )
+
+  data class Model(
+    val mode: LoginMode,
+    val onToggleMode: () -> Unit,
+    val server: Server,
+    val onChangeServer: (Server) -> Unit,
+    val email: String,
+    val onEmailChange: (String) -> Unit,
+    val username: String,
+    val onUsernameChange: (String) -> Unit,
+    val password: String,
+    val onPasswordChange: (String) -> Unit,
+    val showInviteCode: Boolean,
+    val inviteCode: String,
+    val onInviteCodeChange: (String) -> Unit,
+    val canLogin: Boolean,
+    val onLogin: () -> Unit,
+    val onExit: () -> Unit,
+  ) : BaseModel {
+    override fun toString(): String = "LoginPresenter.Model(mode=$mode, canLogin=$canLogin)"
+  }
+}
+
+enum class LoginMode {
+  SIGN_UP,
+  SIGN_IN,
 }

@@ -13,6 +13,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -41,7 +42,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,14 +58,11 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation.Companion.None
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import sh.christian.ozone.api.Handle
-import sh.christian.ozone.login.LoginScreenMode.SIGN_IN
-import sh.christian.ozone.login.LoginScreenMode.SIGN_UP
-import sh.christian.ozone.login.auth.Credentials
+import sh.christian.ozone.login.LoginMode.SIGN_IN
+import sh.christian.ozone.login.LoginMode.SIGN_UP
 import sh.christian.ozone.login.auth.Server
 import sh.christian.ozone.login.auth.Server.BlueskySocial
 import sh.christian.ozone.login.auth.Server.CustomServer
-import sh.christian.ozone.login.auth.ServerInfo
 import sh.christian.ozone.ui.compose.Overlay
 import sh.christian.ozone.ui.compose.StablePainter
 import sh.christian.ozone.ui.compose.SystemInsets
@@ -78,178 +75,153 @@ import sh.christian.ozone.ui.icons.AlternateEmail
 import sh.christian.ozone.ui.icons.LocalActivity
 import sh.christian.ozone.ui.icons.Visibility
 import sh.christian.ozone.ui.icons.VisibilityOff
-import sh.christian.ozone.ui.renderer.ScreenModel
-import sh.christian.ozone.ui.renderer.screen
+import software.ralf.app.platform.inject.ContributesRenderer
+import software.ralf.app.platform.renderer.ComposeRenderer
 
-class LoginScreen(
-  private val mode: LoginScreenMode,
-  private val onChangeMode: (LoginScreenMode) -> Unit,
-  private val server: Server,
-  private val serverInfo: ServerInfo?,
-  private val onChangeServer: (Server) -> Unit,
-  private val onExit: () -> Unit,
-  private val onLogin: (Credentials) -> Unit,
-) : ScreenModel by screen({
-  val expandBottomSheet = remember { MutableTransitionState(false) }
-
-  Column(
-    Modifier
-      .fillMaxSize()
-      .background(rememberLoginGradientBrush())
-      .padding(rememberSystemInsets())
-      .onBackPressed(onExit)
-  ) {
-    val emailField = remember(mode) { mutableStateOf("") }
-    val usernameField = remember(mode) { mutableStateOf("") }
-    val passwordField = remember(mode) { mutableStateOf("") }
-    val inviteCodeField = remember(mode) { mutableStateOf("") }
-
-    val email by emailField
-    val username by usernameField
-    val password by passwordField
-    val inviteCode by inviteCodeField
-
-    LargeTopAppBar(
-      title = {
-        Text(
-          text = "Welcome to Ozone.",
-          style = MaterialTheme.typography.titleLarge.copy(fontFamily = heroFont()),
+@ContributesRenderer
+class LoginRenderer : ComposeRenderer<LoginPresenter.Model>() {
+  @Composable
+  override fun Compose(model: LoginPresenter.Model, modifier: Modifier) {
+    val expandBottomSheet = remember { MutableTransitionState(false) }
+    val mode = model.mode
+    Box(modifier.fillMaxSize()) {
+      Column(
+        Modifier
+          .fillMaxSize()
+          .background(rememberLoginGradientBrush())
+          .padding(rememberSystemInsets())
+          .onBackPressed(model.onExit)
+      ) {
+        LargeTopAppBar(
+          title = {
+            Text(
+              text = "Welcome to Ozone.",
+              style = MaterialTheme.typography.titleLarge.copy(fontFamily = heroFont()),
+            )
+          },
+          actions = {
+            TextButton(onClick = model.onToggleMode) {
+              Text(
+                when (mode) {
+                  SIGN_UP -> "Have an account?"
+                  SIGN_IN -> "Need an account?"
+                }
+              )
+            }
+          },
+          colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = Color.Transparent,
+            scrolledContainerColor = Color.Transparent,
+          ),
+          windowInsets = WindowInsets(0.dp),
         )
-      },
-      actions = {
-        TextButton(onClick = {
-          onChangeMode(
-            when (mode) {
-              SIGN_UP -> SIGN_IN
-              SIGN_IN -> SIGN_UP
+
+        Spacer(Modifier.weight(1f))
+
+        Column(
+          modifier = Modifier
+            .padding(32.dp)
+            .fillMaxWidth(),
+          horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+          val animationDistance = with(LocalDensity.current) { 32.dp.roundToPx() }
+
+          val fadeSpec1 = tween<Float>(delayMillis = 0)
+          val slideSpec1 = tween<IntOffset>(delayMillis = 0)
+          AnimatedVisibility(
+            visible = model.showInviteCode,
+            enter = fadeIn(fadeSpec1) + slideInHorizontally(slideSpec1) { -animationDistance },
+            exit = fadeOut(fadeSpec1) + slideOutHorizontally(slideSpec1) { animationDistance },
+          ) {
+            Column {
+              InviteCodeField(
+                modifier = Modifier.fillMaxWidth(),
+                value = model.inviteCode,
+                onValueChange = model.onInviteCodeChange,
+              )
+
+              Spacer(Modifier.height(8.dp))
             }
-          )
-        }) {
-          Text(
-            when (mode) {
-              SIGN_UP -> "Have an account?"
-              SIGN_IN -> "Need an account?"
+          }
+
+          val fadeSpec2 = tween<Float>(delayMillis = DefaultDurationMillis / 3)
+          val slideSpec2 = tween<IntOffset>(delayMillis = DefaultDurationMillis / 3)
+          AnimatedVisibility(
+            visible = mode == SIGN_UP,
+            enter = fadeIn(fadeSpec2) + slideInHorizontally(slideSpec2) { -animationDistance },
+            exit = fadeOut(fadeSpec2) + slideOutHorizontally(slideSpec2) { animationDistance },
+          ) {
+            Column {
+              BasicInputField(
+                modifier = Modifier.fillMaxWidth(),
+                label = "Email Address",
+                icon = rememberVectorPainter(Icons.Default.Email).stable,
+                value = model.email,
+                onValueChange = model.onEmailChange,
+                contentType = ContentType.EmailAddress,
+              )
+
+              Spacer(Modifier.height(8.dp))
             }
-          )
-        }
-      },
-      colors = TopAppBarDefaults.topAppBarColors(
-        containerColor = Color.Transparent,
-        scrolledContainerColor = Color.Transparent,
-      ),
-      windowInsets = WindowInsets(0.dp),
-    )
+          }
 
-    Spacer(Modifier.weight(1f))
-
-    Column(
-      modifier = Modifier
-        .padding(32.dp)
-        .fillMaxWidth(),
-      horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-      val showInviteCodeField = mode == SIGN_UP && serverInfo?.inviteCodeRequired == true
-
-      val allFieldsCompleted = username.isNotEmpty() && password.isNotEmpty() && when (mode) {
-        SIGN_UP -> email.isNotEmpty() && (!showInviteCodeField || inviteCode.isNotEmpty())
-        SIGN_IN -> true
-      }
-
-      val animationDistance = with(LocalDensity.current) { 32.dp.roundToPx() }
-
-      val fadeSpec1 = tween<Float>(delayMillis = 0)
-      val slideSpec1 = tween<IntOffset>(delayMillis = 0)
-      AnimatedVisibility(
-        visible = showInviteCodeField,
-        enter = fadeIn(fadeSpec1) + slideInHorizontally(slideSpec1) { -animationDistance },
-        exit = fadeOut(fadeSpec1) + slideOutHorizontally(slideSpec1) { animationDistance },
-      ) {
-        Column {
-          InviteCodeField(
-            modifier = Modifier.fillMaxWidth(),
-            inviteCode = inviteCodeField,
-          )
-
-          Spacer(Modifier.height(8.dp))
-        }
-      }
-
-      val fadeSpec2 = tween<Float>(delayMillis = DefaultDurationMillis / 3)
-      val slideSpec2 = tween<IntOffset>(delayMillis = DefaultDurationMillis / 3)
-      AnimatedVisibility(
-        visible = mode == SIGN_UP,
-        enter = fadeIn(fadeSpec2) + slideInHorizontally(slideSpec2) { -animationDistance },
-        exit = fadeOut(fadeSpec2) + slideOutHorizontally(slideSpec2) { animationDistance },
-      ) {
-        Column {
           BasicInputField(
             modifier = Modifier.fillMaxWidth(),
-            label = "Email Address",
-            icon = rememberVectorPainter(Icons.Default.Email).stable,
-            field = emailField,
-            contentType = ContentType.EmailAddress,
+            label = "Username",
+            icon = rememberVectorPainter(Icons.Default.AlternateEmail).stable,
+            value = model.username,
+            onValueChange = model.onUsernameChange,
+            contentType = if (mode == SIGN_UP) ContentType.NewUsername else ContentType.Username,
           )
 
           Spacer(Modifier.height(8.dp))
+
+          PasswordField(
+            modifier = Modifier.fillMaxWidth(),
+            value = model.password,
+            onValueChange = model.onPasswordChange,
+            contentType = if (mode == SIGN_UP) ContentType.NewPassword else ContentType.Password,
+            onKeyboardAction = model.onLogin,
+          )
+
+          Spacer(Modifier.height(8.dp))
+
+          ServerSelector(
+            modifier = Modifier.align(Alignment.End),
+            server = model.server,
+            onClick = { expandBottomSheet.targetState = true },
+          )
+
+          Spacer(Modifier.height(32.dp))
+
+          SubmitButton(
+            modifier = Modifier.fillMaxWidth(),
+            mode = mode,
+            enabled = model.canLogin,
+            onClick = model.onLogin,
+          )
         }
       }
 
-      BasicInputField(
-        modifier = Modifier.fillMaxWidth(),
-        label = "Username",
-        icon = rememberVectorPainter(Icons.Default.AlternateEmail).stable,
-        field = usernameField,
-        contentType = if (mode == SIGN_UP) ContentType.NewUsername else ContentType.Username,
-      )
-
-      Spacer(Modifier.height(8.dp))
-
-      PasswordField(
-        modifier = Modifier.fillMaxWidth(),
-        password = passwordField,
-        contentType = if (mode == SIGN_UP) ContentType.NewPassword else ContentType.Password,
-        onKeyboardAction = {
-          if (allFieldsCompleted) {
-            onLogin(Credentials(email, Handle(username), password, inviteCode))
-          }
-        },
-      )
-
-      Spacer(Modifier.height(8.dp))
-
-      ServerSelector(
-        modifier = Modifier.align(Alignment.End),
-        server = server,
-        onClick = { expandBottomSheet.targetState = true },
-      )
-
-      Spacer(Modifier.height(32.dp))
-
-      SubmitButton(
-        modifier = Modifier.fillMaxWidth(),
-        mode = mode,
-        enabled = allFieldsCompleted,
-        onClick = { onLogin(Credentials(email, Handle(username), password, inviteCode)) },
+      ServerSelectorOverlay(
+        visibility = expandBottomSheet,
+        server = model.server,
+        onChangeServer = model.onChangeServer,
       )
     }
   }
-
-  ServerSelectorOverlay(
-    visibility = expandBottomSheet,
-    server = server,
-    onChangeServer = onChangeServer,
-  )
-})
+}
 
 @Composable
 private fun InviteCodeField(
   modifier: Modifier = Modifier,
-  inviteCode: MutableState<String>,
+  value: String,
+  onValueChange: (String) -> Unit,
 ) {
   OutlinedTextField(
     modifier = modifier,
-    value = inviteCode.value,
-    onValueChange = { inviteCode.value = it },
+    value = value,
+    onValueChange = onValueChange,
     leadingIcon = {
       Icon(
         painter = rememberVectorPainter(Icons.Default.LocalActivity),
@@ -268,13 +240,14 @@ private fun BasicInputField(
   modifier: Modifier = Modifier,
   label: String,
   icon: StablePainter,
-  field: MutableState<String>,
+  value: String,
+  onValueChange: (String) -> Unit,
   contentType: ContentType,
 ) {
   OutlinedTextField(
     modifier = modifier.autofill(contentType),
-    value = field.value,
-    onValueChange = { field.value = it },
+    value = value,
+    onValueChange = onValueChange,
     leadingIcon = {
       Icon(
         painter = icon.painter,
@@ -291,15 +264,16 @@ private fun BasicInputField(
 @Composable
 private fun PasswordField(
   modifier: Modifier = Modifier,
-  password: MutableState<String>,
+  value: String,
+  onValueChange: (String) -> Unit,
   contentType: ContentType,
   onKeyboardAction: () -> Unit,
 ) {
   var showPassword by remember { mutableStateOf(false) }
   OutlinedTextField(
     modifier = modifier.autofill(contentType),
-    value = password.value,
-    onValueChange = { password.value = it },
+    value = value,
+    onValueChange = onValueChange,
     leadingIcon = {
       Icon(
         painter = rememberVectorPainter(Icons.Default.Lock),
@@ -333,7 +307,7 @@ private fun PasswordField(
 @Composable
 private fun SubmitButton(
   modifier: Modifier = Modifier,
-  mode: LoginScreenMode,
+  mode: LoginMode,
   enabled: Boolean,
   onClick: () -> Unit,
 ) {
@@ -452,9 +426,4 @@ private fun ServerSelectorOverlay(
       }
     }
   }
-}
-
-enum class LoginScreenMode {
-  SIGN_UP,
-  SIGN_IN,
 }
