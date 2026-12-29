@@ -54,6 +54,7 @@ private class LexiconCodegenAdapterFactory : JsonAdapter.Factory {
     LexiconObject::class -> LexiconObjectJsonAdapter(moshi)
     LexiconPermission::class -> LexiconPermissionJsonAdapter(moshi)
     LexiconPermissionSet::class -> LexiconPermissionSetJsonAdapter(moshi)
+    LexiconSpace::class -> LexiconSpaceJsonAdapter(moshi)
     LexiconXrpcParameters::class -> LexiconXrpcParametersJsonAdapter(moshi)
     LexiconXrpcBody::class -> LexiconXrpcBodyJsonAdapter(moshi)
     LexiconXrpcSubscriptionMessage::class -> LexiconXrpcSubscriptionMessageJsonAdapter(moshi)
@@ -185,6 +186,7 @@ private fun JsonReader.maybeReadLexiconUserType() =
       "procedure" to LexiconXrpcProcedure::class,
       "subscription" to LexiconXrpcSubscription::class,
       "record" to LexiconRecord::class,
+      "space" to LexiconSpace::class,
       "token" to LexiconToken::class,
     )
 

@@ -32,6 +32,7 @@ import sh.christian.ozone.api.lexicon.LexiconObject
 import sh.christian.ozone.api.lexicon.LexiconPermissionSet
 import sh.christian.ozone.api.lexicon.LexiconPrimitive
 import sh.christian.ozone.api.lexicon.LexiconRecord
+import sh.christian.ozone.api.lexicon.LexiconSpace
 import sh.christian.ozone.api.lexicon.LexiconToken
 import sh.christian.ozone.api.lexicon.LexiconXrpcBody
 import sh.christian.ozone.api.lexicon.LexiconXrpcParameters
@@ -58,7 +59,8 @@ class LexiconApiGenerator(
       is LexiconPrimitive,
       is LexiconRecord,
       is LexiconToken,
-      is LexiconPermissionSet -> return
+      is LexiconPermissionSet,
+      is LexiconSpace -> return
       is LexiconXrpcQuery -> processQuery(environment.defaults.binaryDataType, context, mainDefinition)
       is LexiconXrpcProcedure -> processProcedure(environment.defaults.binaryDataType, context, mainDefinition)
       is LexiconXrpcSubscription -> processSubscription(context, mainDefinition)

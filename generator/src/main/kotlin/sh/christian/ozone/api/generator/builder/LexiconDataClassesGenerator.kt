@@ -20,6 +20,7 @@ import sh.christian.ozone.api.lexicon.LexiconPermissionSet
 import sh.christian.ozone.api.lexicon.LexiconPrimitive
 import sh.christian.ozone.api.lexicon.LexiconRecord
 import sh.christian.ozone.api.lexicon.LexiconSingleReference
+import sh.christian.ozone.api.lexicon.LexiconSpace
 import sh.christian.ozone.api.lexicon.LexiconString
 import sh.christian.ozone.api.lexicon.LexiconToken
 import sh.christian.ozone.api.lexicon.LexiconUnionReference
@@ -48,6 +49,7 @@ class LexiconDataClassesGenerator(
       is LexiconObject -> generateTypes(context, userType)
       is LexiconPrimitive -> generateTypes(context, userType)
       is LexiconRecord -> generateTypes(context, userType)
+      is LexiconSpace -> return
       is LexiconToken -> generateTypes(context, userType)
       is LexiconXrpcProcedure -> generateTypes(context, userType)
       is LexiconXrpcQuery -> generateTypes(context, userType)
