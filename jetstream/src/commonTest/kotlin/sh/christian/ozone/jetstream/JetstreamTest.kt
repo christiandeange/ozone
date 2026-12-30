@@ -3,6 +3,7 @@ package sh.christian.ozone.jetstream
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import io.ktor.client.plugins.websocket.WebSocketException
 import io.ktor.client.request.HttpResponseData
 import io.ktor.http.Headers
 import io.ktor.http.HttpHeaders
@@ -22,7 +23,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.retry
 import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
@@ -44,6 +47,7 @@ import sh.christian.ozone.api.response.AtpException
 import kotlin.coroutines.CoroutineContext
 import kotlin.io.encoding.Base64
 import kotlin.test.Test
+import kotlin.test.assertContains
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -402,6 +406,96 @@ class JetstreamTest {
   }
 
   @Test
+  fun flowReportsServerErrorAfterDeliveringBufferedEvents() = runTest {
+    val socket = TestSocket(coroutineContext)
+    socket.incoming.send(Frame.Text(event))
+    socket.incoming.close()
+    socket.closeReason.complete(CloseReason(CloseReason.Codes.INTERNAL_ERROR, "upstream unavailable"))
+    HttpClient(websocketEngine(socket)).use { client ->
+      val received = mutableListOf<SubscribeMessage>()
+      val error = assertFailsWith<WebSocketException> {
+        JetstreamApi(client).subscribe(SubscribeQueryParams()).toList(received)
+      }
+      assertEquals(BlueskyJson.decodeFromString<SubscribeMessage>(event), received.single())
+      assertContains(error.message.orEmpty(), "1011")
+      assertContains(error.message.orEmpty(), "upstream unavailable")
+    }
+  }
+
+  @Test
+  fun blockReportsPolicyViolationEvenWhenCloseReasonArrivesLate() = runTest {
+    val socket = TestSocket(coroutineContext)
+    HttpClient(websocketEngine(socket)).use { client ->
+      JetstreamApi(client).subscribe(SubscribeQueryParams()) {
+        socket.incoming.close()
+        launch {
+          socket.closeReason.complete(CloseReason(CloseReason.Codes.VIOLATED_POLICY, "invalid filter"))
+        }
+        val error = assertFailsWith<WebSocketException> { messages.toList() }
+        assertContains(error.message.orEmpty(), "1008")
+        assertContains(error.message.orEmpty(), "invalid filter")
+      }
+    }
+  }
+
+  @Test
+  fun flowReportsErrorFromExplicitCloseFrame() = runTest {
+    val socket = TestSocket(coroutineContext)
+    socket.incoming.send(Frame.Close(CloseReason(4001, "custom failure")))
+    socket.incoming.close()
+    HttpClient(websocketEngine(socket)).use { client ->
+      val error = assertFailsWith<WebSocketException> {
+        JetstreamApi(client).subscribe(SubscribeQueryParams()).toList()
+      }
+      assertContains(error.message.orEmpty(), "4001")
+      assertContains(error.message.orEmpty(), "custom failure")
+    }
+  }
+
+  @Test
+  fun flowCanRetryAfterConnectionLossWithoutACloseReason() = runTest {
+    val disconnected = TestSocket(coroutineContext)
+    disconnected.incoming.close()
+    disconnected.closeReason.complete(null)
+    val reconnected = TestSocket(coroutineContext)
+    reconnected.incoming.send(Frame.Text(event))
+    val engine = websocketEngine(disconnected, reconnected)
+    HttpClient(engine).use { client ->
+      val message = JetstreamApi(client).subscribe(SubscribeQueryParams())
+        .retry(1) { it is WebSocketException }
+        .first()
+      assertEquals(BlueskyJson.decodeFromString<SubscribeMessage>(event), message)
+      assertEquals(2, engine.requestHistory.size)
+    }
+  }
+
+  @Test
+  fun gracefulCloseCompletesNormally() = runTest {
+    for (code in listOf(CloseReason.Codes.NORMAL, CloseReason.Codes.GOING_AWAY)) {
+      val socket = TestSocket(coroutineContext)
+      socket.incoming.send(Frame.Text(event))
+      socket.incoming.close()
+      socket.closeReason.complete(CloseReason(code, "goodbye"))
+      HttpClient(websocketEngine(socket)).use { client ->
+        val messages = JetstreamApi(client).subscribe(SubscribeQueryParams()).toList()
+        assertEquals(BlueskyJson.decodeFromString<SubscribeMessage>(event), messages.single())
+      }
+    }
+  }
+
+  @Test
+  fun firstDoesNotReportAnErrorAfterTheRequestedEvent() = runTest {
+    val socket = TestSocket(coroutineContext)
+    socket.incoming.send(Frame.Text(event))
+    socket.incoming.close()
+    socket.closeReason.complete(CloseReason(CloseReason.Codes.INTERNAL_ERROR, "server error"))
+    HttpClient(websocketEngine(socket)).use { client ->
+      val first = JetstreamApi(client).subscribe(SubscribeQueryParams()).first()
+      assertEquals(BlueskyJson.decodeFromString<SubscribeMessage>(event), first)
+    }
+  }
+
+  @Test
   fun malformedStreamEventIsReportedToCollector() = runTest {
     val socket = TestSocket(coroutineContext)
     socket.incoming.send(Frame.Text("""{"kind":"sync"}"""))
@@ -489,14 +583,15 @@ class JetstreamTest {
     assertIs<T>(decoded.content)
   }
 
-  private fun websocketEngine(socket: TestSocket): MockEngine {
+  private fun websocketEngine(vararg sockets: TestSocket): MockEngine {
+    val sessions = sockets.iterator()
     return MockEngine {
       HttpResponseData(
         statusCode = HttpStatusCode.SwitchingProtocols,
         requestTime = GMTDate(),
         headers = Headers.Empty,
         version = HttpProtocolVersion.HTTP_1_1,
-        body = socket,
+        body = sessions.next(),
         callContext = currentCoroutineContext() + Job(),
       )
     }

@@ -1,5 +1,6 @@
 package sh.christian.ozone.jetstream
 
+import io.ktor.client.plugins.websocket.WebSocketException
 import kotlinx.coroutines.flow.Flow
 import network.bsky.jetstream.GetBlockQueryParams
 import network.bsky.jetstream.GetSegmentQueryParams
@@ -15,6 +16,7 @@ interface JetstreamInterface {
   /**
    * Subscribe to a Jetstream firehose. When [SubscribeQueryParams.requireHello] is true,
    * the client sends the filters from [params] each time you collect the flow.
+   * The Flow is closed when the underlying message stream is closed.
    */
   suspend fun subscribe(
     params: SubscribeQueryParams,
@@ -56,7 +58,11 @@ interface JetstreamInterface {
 }
 
 interface SubscriptionContext {
-  /** Messages received from a Jetstream instance. */
+  /**
+   * Messages received from a Jetstream instance. A normal close or a server going away completes
+   * the flow. Other unexpected termination reasons cause collection to throw [WebSocketException]
+   * after delivering any remaining buffered messages.
+   */
   val messages: Flow<SubscribeMessage>
 
   /** Update the filter options for the current [messages] subscription. */

@@ -2,6 +2,7 @@ package sh.christian.ozone.jetstream
 
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.DefaultRequest
+import io.ktor.client.plugins.websocket.WebSocketException
 import io.ktor.client.plugins.websocket.wss
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
@@ -9,15 +10,14 @@ import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
+import io.ktor.websocket.CloseReason
+import io.ktor.websocket.DefaultWebSocketSession
 import io.ktor.websocket.Frame
-import kotlinx.coroutines.channels.ReceiveChannel
+import io.ktor.websocket.readReason
 import kotlinx.coroutines.channels.SendChannel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.mapNotNull
-import kotlinx.coroutines.flow.receiveAsFlow
 import network.bsky.jetstream.GetBlockQueryParams
 import network.bsky.jetstream.GetSegmentQueryParams
 import network.bsky.jetstream.ListSegmentsQueryParams
@@ -81,7 +81,7 @@ class JetstreamApi(httpClient: HttpClient) : JetstreamInterface {
       path = "/subscribe",
       request = { params.asList().forEach { (key, value) -> parameter(key, value) } },
     ) {
-      DefaultSubscriptionContext(outgoing, incoming.messages()).block()
+      DefaultSubscriptionContext(outgoing, messages()).block()
     }
   }
 
@@ -106,27 +106,52 @@ class JetstreamApi(httpClient: HttpClient) : JetstreamInterface {
       params.asList().forEach { (key, value) -> parameter(key, value) }
     }.toAtpModel<ByteArray>()
 
-  private fun ReceiveChannel<Frame>.messages(): Flow<SubscribeMessage> {
-    return receiveAsFlow()
-      .mapNotNull { frame ->
-        when (frame) {
-          // zstd-compressed json
-          is Frame.Binary -> decompressZstd(frame.data)
-          // raw json
-          is Frame.Text -> frame.data
-          // ignored
-          is Frame.Close,
-          is Frame.Ping,
-          is Frame.Pong -> null
-          else -> null
+  private fun DefaultWebSocketSession.messages(): Flow<SubscribeMessage> = flow {
+    for (frame in incoming) {
+      val data = when (frame) {
+        is Frame.Binary -> {
+          // Zstd-compressed JSON
+          decompressZstd(frame.data) ?: continue
+        }
+        is Frame.Text -> {
+          // Raw JSON
+          frame.data
+        }
+        is Frame.Close -> {
+          // Closing frame with termination cause.
+          checkCloseReason(frame.readReason())
+          return@flow
+        }
+        is Frame.Ping,
+        is Frame.Pong -> {
+          // Ignored
+          continue
+        }
+        else -> {
+          // Ignored
+          continue
         }
       }
-      .map { data ->
-        BlueskyJson.decodeFromString(
-          deserializer = SubscribeMessage.serializer(),
-          string = data.decodeToString(),
-        )
+      emit(BlueskyJson.decodeFromString(SubscribeMessage.serializer(), data.decodeToString()))
+    }
+
+    // Some Ktor engines consume the close frame and publish its reason after incoming closes.
+    checkCloseReason(closeReason.await())
+  }
+
+  private fun checkCloseReason(reason: CloseReason?) {
+    if (reason == null) {
+      throw WebSocketException("Jetstream WebSocket closed without a reason.")
+    }
+
+    when (reason.knownReason) {
+      CloseReason.Codes.NORMAL,
+      CloseReason.Codes.GOING_AWAY -> return
+      else -> {
+        val detail = if (reason.message.isEmpty()) "." else ": ${reason.message}"
+        throw WebSocketException("Jetstream WebSocket closed with code ${reason.code}$detail")
       }
+    }
   }
 
   private class DefaultSubscriptionContext(
