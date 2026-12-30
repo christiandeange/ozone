@@ -12,7 +12,10 @@ import network.bsky.jetstream.SubscribeOptionsUpdate
 import network.bsky.jetstream.SubscribeQueryParams
 
 interface JetstreamInterface {
-  /** Subscribe to a Jetstream firehose. */
+  /**
+   * Subscribe to a Jetstream firehose. When [SubscribeQueryParams.requireHello] is true,
+   * the client sends the filters from [params] each time you collect the flow.
+   */
   suspend fun subscribe(
     params: SubscribeQueryParams,
   ): Flow<SubscribeMessage>
@@ -23,6 +26,8 @@ interface JetstreamInterface {
    * Messages will be emitted as they are received via [messages][SubscriptionContext.messages].
    * Options that affect the messages being received can be updated via
    * [updateSubscription()][SubscriptionContext.updateSubscription].
+   * When [SubscribeQueryParams.requireHello] is set, call
+   * [updateSubscription][SubscriptionContext.updateSubscription] to start receiving events.
    */
   suspend fun subscribe(
     params: SubscribeQueryParams,

@@ -18,6 +18,7 @@ import io.ktor.websocket.WebSocketExtension
 import io.ktor.websocket.readText
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.first
@@ -46,6 +47,7 @@ import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.time.Duration.Companion.seconds
@@ -286,17 +288,90 @@ class JetstreamTest {
   }
 
   @Test
+  fun flowSendsInitialFiltersBeforeWaitingForEvents() = runTest {
+    val socket = TestSocket(coroutineContext)
+    val engine = websocketEngine(socket)
+    HttpClient(engine).use { client ->
+      val messages = JetstreamApi(client).subscribe(
+        SubscribeQueryParams(
+          wantedCollections = listOf("app.bsky.feed.post", "app.bsky.graph.*"),
+          wantedDids = listOf(Did("did:plc:one"), Did("did:plc:two")),
+          cursor = 4294967297L,
+          maxMessageSizeBytes = 4096,
+          requireHello = true,
+        )
+      )
+      val firstEvent = async { messages.first() }
+
+      // Like the server, withhold events until the client sends its hello.
+      val hello = assertIs<Frame.Text>(socket.outgoing.receive())
+      val query = engine.requestHistory.single().url.parameters
+      assertEquals("true", query["requireHello"])
+      assertEquals("4294967297", query["cursor"])
+      assertEquals(
+        BlueskyJson.parseToJsonElement(
+          """
+          {
+            "type": "options_update",
+            "payload": {
+              "wantedCollections": ["app.bsky.feed.post", "app.bsky.graph.*"],
+              "wantedDids": ["did:plc:one", "did:plc:two"],
+              "maxMessageSizeBytes": 4096
+            }
+          }
+          """.trimIndent()
+        ),
+        BlueskyJson.parseToJsonElement(hello.readText()),
+      )
+      socket.incoming.send(Frame.Text(event))
+      assertEquals(BlueskyJson.decodeFromString<SubscribeMessage>(event), firstEvent.await())
+      assertFalse(socket.outgoing.tryReceive().getOrNull() is Frame.Text)
+    }
+  }
+
+  @Test
+  fun flowSendsHelloEvenWithoutFilters() = runTest {
+    val socket = TestSocket(coroutineContext)
+    socket.incoming.send(Frame.Text(event))
+    HttpClient(websocketEngine(socket)).use { client ->
+      JetstreamApi(client).subscribe(SubscribeQueryParams(requireHello = true)).first()
+      val hello = assertIs<Frame.Text>(socket.outgoing.tryReceive().getOrNull())
+      assertEquals(
+        BlueskyJson.parseToJsonElement("""{"type":"options_update","payload":{}}"""),
+        BlueskyJson.parseToJsonElement(hello.readText()),
+      )
+    }
+  }
+
+  @Test
+  fun flowSkipsHelloUnlessRequested() = runTest {
+    for (requireHello in listOf(false, null)) {
+      val socket = TestSocket(coroutineContext)
+      socket.incoming.send(Frame.Text(event))
+      HttpClient(websocketEngine(socket)).use { client ->
+        JetstreamApi(client).subscribe(
+          SubscribeQueryParams(
+            wantedCollections = listOf("app.bsky.feed.post"),
+            requireHello = requireHello,
+          )
+        ).first()
+
+        assertFalse(socket.outgoing.tryReceive().getOrNull() is Frame.Text)
+      }
+    }
+  }
+
+  @Test
   fun requireHelloDeliversImmediateOptionsUpdate() = runTest {
     val socket = TestSocket(coroutineContext)
     HttpClient(websocketEngine(socket)).use { client ->
       JetstreamApi(client).subscribe(SubscribeQueryParams(requireHello = true)) {
         // This must work before collecting messages: the server is waiting for this hello.
         updateSubscription(SubscribeOptionsUpdate(wantedCollections = listOf("app.bsky.feed.post")))
+
         val frame = withTimeoutOrNull(1.seconds) { socket.outgoing.receive() }
-        assertNotNull(
-          frame,
-          "The first options_update was dropped; requireHello leaves the server waiting forever"
-        )
+        assertNotNull(frame, "The first options_update was dropped")
+
         val envelope = BlueskyJson.parseToJsonElement((frame as Frame.Text).readText()).jsonObject
         assertEquals(JsonPrimitive("options_update"), envelope["type"])
         assertEquals(
@@ -308,11 +383,12 @@ class JetstreamTest {
   }
 
   @Test
-  fun optionsUpdateIsDeliveredOnceSenderHasStarted() = runTest {
+  fun blockWaitsForExplicitHello() = runTest {
     val socket = TestSocket(coroutineContext)
     HttpClient(websocketEngine(socket)).use { client ->
       JetstreamApi(client).subscribe(SubscribeQueryParams(requireHello = true)) {
         yield()
+        assertFalse(socket.outgoing.tryReceive().getOrNull() is Frame.Text)
         updateSubscription(SubscribeOptionsUpdate(wantedCollections = listOf("app.bsky.feed.post")))
         val frame = withTimeout(1.seconds) { socket.outgoing.receive() }
         val envelope = BlueskyJson.parseToJsonElement((frame as Frame.Text).readText()).jsonObject

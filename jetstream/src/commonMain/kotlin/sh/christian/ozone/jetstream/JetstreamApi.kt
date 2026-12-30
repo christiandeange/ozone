@@ -2,7 +2,6 @@ package sh.christian.ozone.jetstream
 
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.DefaultRequest
-import io.ktor.client.plugins.websocket.DefaultClientWebSocketSession
 import io.ktor.client.plugins.websocket.wss
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
@@ -11,17 +10,14 @@ import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.websocket.Frame
-import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.ReceiveChannel
+import kotlinx.coroutines.channels.SendChannel
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.launch
 import network.bsky.jetstream.GetBlockQueryParams
 import network.bsky.jetstream.GetSegmentQueryParams
 import network.bsky.jetstream.ListSegmentsQueryParams
@@ -60,8 +56,20 @@ class JetstreamApi(httpClient: HttpClient) : JetstreamInterface {
   private val client: HttpClient = httpClient.withXrpcConfiguration(XrpcSerializersModule)
 
   override suspend fun subscribe(params: SubscribeQueryParams): Flow<SubscribeMessage> = flow {
-    withSubscribe(params) {
-      emitAll(incoming.messages())
+    subscribe(params) {
+      if (params.requireHello == true) {
+        // Send the filters immediately for this overload, since otherwise there's no way to send
+        // them over the websocket later and start receiving messages.
+        updateSubscription(
+          SubscribeOptionsUpdate(
+            wantedCollections = params.wantedCollections,
+            wantedDids = params.wantedDids,
+            maxMessageSizeBytes = params.maxMessageSizeBytes,
+          )
+        )
+      }
+
+      emitAll(messages)
     }
   }
 
@@ -69,21 +77,11 @@ class JetstreamApi(httpClient: HttpClient) : JetstreamInterface {
     params: SubscribeQueryParams,
     block: suspend SubscriptionContext.() -> Unit,
   ) {
-    withSubscribe(params) {
-      val incomingMessages = incoming.messages()
-      val outgoingMessages = MutableSharedFlow<SubscribeSourcedMessage>()
-
-      val outgoingJob = launch(start = CoroutineStart.UNDISPATCHED) {
-        outgoingMessages.collect { sourcedMessage ->
-          outgoing.send(Frame.Text(BlueskyJson.encodeToString(sourcedMessage)))
-        }
-      }
-
-      try {
-        DefaultSubscriptionContext(outgoingMessages, incomingMessages).block()
-      } finally {
-        outgoingJob.cancelAndJoin()
-      }
+    client.wss(
+      path = "/subscribe",
+      request = { params.asList().forEach { (key, value) -> parameter(key, value) } },
+    ) {
+      DefaultSubscriptionContext(outgoing, incoming.messages()).block()
     }
   }
 
@@ -107,17 +105,6 @@ class JetstreamApi(httpClient: HttpClient) : JetstreamInterface {
     client.get("/xrpc/network.bsky.jetstream.getBlock") {
       params.asList().forEach { (key, value) -> parameter(key, value) }
     }.toAtpModel<ByteArray>()
-
-  private suspend fun withSubscribe(
-    params: SubscribeQueryParams,
-    block: suspend DefaultClientWebSocketSession.() -> Unit,
-  ) {
-    client.wss(
-      path = "/subscribe",
-      request = { params.asList().forEach { (key, value) -> parameter(key, value) } },
-      block = block,
-    )
-  }
 
   private fun ReceiveChannel<Frame>.messages(): Flow<SubscribeMessage> {
     return receiveAsFlow()
@@ -143,16 +130,15 @@ class JetstreamApi(httpClient: HttpClient) : JetstreamInterface {
   }
 
   private class DefaultSubscriptionContext(
-    private val sourcedMessages: MutableSharedFlow<SubscribeSourcedMessage>,
+    private val outgoing: SendChannel<Frame>,
     override val messages: Flow<SubscribeMessage>,
   ) : SubscriptionContext {
     override suspend fun updateSubscription(message: SubscribeOptionsUpdate) {
-      sourcedMessages.emit(
-        SubscribeSourcedMessage(
-          type = "options_update",
-          payload = BlueskyJson.encodeAsJsonContent(message),
-        )
+      val update = SubscribeSourcedMessage(
+        type = "options_update",
+        payload = BlueskyJson.encodeAsJsonContent(message),
       )
+      outgoing.send(Frame.Text(BlueskyJson.encodeToString(update)))
     }
   }
 }
