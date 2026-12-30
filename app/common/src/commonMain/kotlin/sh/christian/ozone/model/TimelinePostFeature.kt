@@ -49,6 +49,7 @@ data class EmbedImage(
   val thumb: String,
   val fullsize: String,
   val alt: String,
+  val aspectRatio: Float?,
 )
 
 sealed interface EmbedPost {
@@ -112,6 +113,9 @@ private fun ImagesView.toImagesFeature(): ImagesFeature {
         thumb = it.thumb.uri,
         fullsize = it.fullsize.uri,
         alt = it.alt,
+        aspectRatio = it.aspectRatio?.let { ratio ->
+          ratio.width.toFloat() / ratio.height.toFloat()
+        },
       )
     }
   )

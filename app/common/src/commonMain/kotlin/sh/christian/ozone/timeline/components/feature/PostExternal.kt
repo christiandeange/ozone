@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight.Companion.Bold
 import androidx.compose.ui.text.style.TextOverflow
@@ -29,6 +30,7 @@ fun PostExternal(
         PostImage(
           modifier = Modifier.requiredSizeIn(maxWidth = 96.dp, maxHeight = 96.dp),
           imageUrl = feature.thumb,
+          contentScale = ContentScale.Crop,
           contentDescription = feature.title,
           onClick = { uriHandler.openUri(feature.uri.uri) },
           fallbackColor = MaterialTheme.colorScheme.outline,

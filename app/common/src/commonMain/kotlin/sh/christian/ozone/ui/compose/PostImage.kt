@@ -16,6 +16,7 @@ import io.kamel.core.Resource
 fun PostImage(
   modifier: Modifier = Modifier,
   imageUrl: String?,
+  contentScale: ContentScale,
   contentDescription: String?,
   onClick: () -> Unit,
   fallbackColor: Color = Color.Transparent,
@@ -24,7 +25,7 @@ fun PostImage(
     when (val resource = urlImagePainter(imageUrl)) {
       is Resource.Failure,
       is Resource.Loading -> {
-        EmptyPostImage(fallbackColor)
+        EmptyPostImage(fallbackColor, modifier)
       }
       is Resource.Success -> {
         Image(
@@ -33,7 +34,7 @@ fun PostImage(
             .clickable { onClick() },
           painter = resource.value,
           contentDescription = contentDescription,
-          contentScale = ContentScale.Crop,
+          contentScale = contentScale,
         )
       }
     }
