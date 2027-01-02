@@ -155,7 +155,7 @@ fun createDataClass(
                   if (nullable) {
                     add("%N == null || ", name)
                   }
-                  add("%N%L $operator %L", name, accessor, value)
+                  add("%N%L $operator %L", name, accessor, numericLiteral(value))
 
                   beginControlFlow(")")
                   val args = arrayOf(name.simpleName, value, name)

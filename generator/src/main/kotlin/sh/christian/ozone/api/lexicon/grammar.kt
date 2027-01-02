@@ -25,11 +25,11 @@ data class LexiconFloat(
 @JsonClass(generateAdapter = true)
 data class LexiconInteger(
   override val description: String?,
-  val default: Int?,
-  val minimum: Int?,
-  val maximum: Int?,
-  val enum: List<Int> = emptyList(),
-  val const: Int?,
+  val default: Long?,
+  val minimum: Long?,
+  val maximum: Long?,
+  val enum: List<Long> = emptyList(),
+  val const: Long?,
 ) : LexiconPrimitive
 
 enum class LexiconStringFormat {

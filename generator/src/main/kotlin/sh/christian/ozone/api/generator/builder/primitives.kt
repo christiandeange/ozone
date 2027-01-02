@@ -21,7 +21,7 @@ fun GeneratorContext.primitiveDefaultValue(
 ): CodeBlock? = when (primitive) {
   is LexiconBoolean -> primitive.default?.let { CodeBlock.of("%L", it) }
   is LexiconFloat -> primitive.default?.let { CodeBlock.of("%Lf", it) }
-  is LexiconInteger -> primitive.default?.let { CodeBlock.of("%L", it) }
+  is LexiconInteger -> primitive.default?.let(::numericLiteral)
   is LexiconString -> {
     primitive.default?.let { default ->
       if (primitive.isEnumValues()) {
@@ -47,6 +47,12 @@ fun GeneratorContext.primitiveDefaultValue(
     }
   }
   is LexiconUnknown -> null
+}
+
+fun numericLiteral(value: Comparable<*>): CodeBlock = when (value) {
+  // Kotlin parses the minus sign separately, so the magnitude would overflow Long.
+  Long.MIN_VALUE -> CodeBlock.of("%T.MIN_VALUE", LONG)
+  else -> CodeBlock.of("%L", value)
 }
 
 fun GeneratorContext.primitiveTypeName(
