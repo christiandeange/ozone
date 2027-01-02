@@ -52,6 +52,13 @@ kotlin {
   }
 
   sourceSets {
+    val commonJvmMain = create("commonJvmMain") {
+      dependsOn(commonMain.get())
+    }
+    val commonJvmTest = create("commonJvmTest") {
+      dependsOn(commonTest.get())
+    }
+
     commonMain.configure {
       dependencies {
         api(libs.bluesky)
@@ -64,19 +71,25 @@ kotlin {
       }
     }
     androidMain.configure {
+      dependsOn(commonJvmMain)
       dependencies {
         implementation(dependencies.variantOf(libs.zstd) { artifactType("aar") })
       }
     }
     named("androidHostTest") {
+      dependsOn(commonJvmTest)
       dependencies {
         runtimeOnly(libs.zstd)
       }
     }
     jvmMain.configure {
+      dependsOn(commonJvmMain)
       dependencies {
         implementation(libs.zstd)
       }
+    }
+    jvmTest.configure {
+      dependsOn(commonJvmTest)
     }
     wasmJsMain.configure {
       kotlin.srcDir(generateWasmZstdDictionary)
