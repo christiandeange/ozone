@@ -33,6 +33,10 @@ abstract class LexiconGeneratorTask : DefaultTask() {
   @get:PathSensitive(RELATIVE)
   abstract val schemasClasspath: ConfigurableFileCollection
 
+  @get:InputFiles
+  @get:PathSensitive(RELATIVE)
+  abstract val referenceSchemasClasspath: ConfigurableFileCollection
+
   @get:Input
   abstract val namespace: Property<String>
 
@@ -53,9 +57,8 @@ abstract class LexiconGeneratorTask : DefaultTask() {
     outputDir.mkdirs()
 
     val processingEnvironment = LexiconProcessingEnvironment(
-      allLexiconSchemaJsons = schemasClasspath.flatMap { inputFile ->
-        inputFile.toPath().findJsonFiles()
-      },
+      allLexiconSchemaJsons = schemasClasspath.flatMap { it.toPath().findJsonFiles() },
+      referenceSchemaJsons = referenceSchemasClasspath.flatMap { it.toPath().findJsonFiles() },
       defaults = defaults.get(),
       outputDirectory = outputDir,
     )
@@ -73,7 +76,9 @@ abstract class LexiconGeneratorTask : DefaultTask() {
       }
     }
 
-    lexiconClassFileCreator.generateSealedRelationshipMapping()
+    if (configurations.isNotEmpty()) {
+      lexiconClassFileCreator.generateSealedRelationshipMapping()
+    }
     lexiconClassFileCreator.generateSerializerModule(namespace.get())
     lexiconApiGenerator.generateApis(
       withSerializersModule = lexiconClassFileCreator.unionTypes.isNotEmpty(),

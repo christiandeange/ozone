@@ -4,11 +4,10 @@
   "defs": {
     "main": {
       "type": "query",
+      "description": "Download a sealed segment file by name.",
       "parameters": {
         "type": "params",
-        "required": [
-          "name"
-        ],
+        "required": ["name"],
         "properties": {
           "name": {
             "type": "string",
@@ -20,9 +19,7 @@
         "encoding": "application/octet-stream"
       },
       "errors": [
-        {
-          "name": "SegmentNotFound"
-        }
+        { "name": "SegmentNotFound" }
       ]
     }
   }

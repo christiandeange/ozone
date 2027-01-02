@@ -17,15 +17,17 @@ class ZstdAllocationTest {
 
     val threadId = Thread.currentThread().id
     val original = ByteArray(16 * 1024)
-    for (includeSize in listOf(true, false)) {
-      val frame = compressZstd(original, includeSize)
-      assertContentEquals(original, decompressZstd(frame))
-      repeat(3) { decompressZstd(frame) }
+    ZstdDecompressor(testDictionary).use { decompressor ->
+      for (includeSize in listOf(true, false)) {
+        val frame = compressZstd(original, includeSize)
+        assertContentEquals(original, decompressor.decompress(frame))
+        repeat(3) { decompressor.decompress(frame) }
 
-      val before = bean.getThreadAllocatedBytes(threadId)
-      repeat(8) { decompressZstd(frame) }
-      val bytesPerFrame = (bean.getThreadAllocatedBytes(threadId) - before) / 8
-      assertTrue(bytesPerFrame < 1024 * 1024, "Allocated $bytesPerFrame bytes per 16 KiB frame")
+        val before = bean.getThreadAllocatedBytes(threadId)
+        repeat(8) { decompressor.decompress(frame) }
+        val bytesPerFrame = (bean.getThreadAllocatedBytes(threadId) - before) / 8
+        assertTrue(bytesPerFrame < 1024 * 1024, "Allocated $bytesPerFrame bytes per 16 KiB frame")
+      }
     }
   }
 }

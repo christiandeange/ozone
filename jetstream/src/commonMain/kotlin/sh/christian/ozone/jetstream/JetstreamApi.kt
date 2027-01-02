@@ -4,6 +4,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.plugins.websocket.WebSocketException
 import io.ktor.client.plugins.websocket.wss
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
@@ -12,26 +13,20 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.util.AttributeKey
 import io.ktor.websocket.CloseReason
-import io.ktor.websocket.DefaultWebSocketSession
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readReason
-import kotlinx.coroutines.channels.SendChannel
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.job
 import network.bsky.jetstream.GetBlockQueryParams
 import network.bsky.jetstream.GetSegmentQueryParams
+import network.bsky.jetstream.GetZstdDictionaryQueryParams
 import network.bsky.jetstream.ListSegmentsQueryParams
 import network.bsky.jetstream.ListSegmentsResponse
 import network.bsky.jetstream.PlanSnapshotRequest
 import network.bsky.jetstream.PlanSnapshotResponse
-import network.bsky.jetstream.SubscribeMessage
-import network.bsky.jetstream.SubscribeOptionsUpdate
-import network.bsky.jetstream.SubscribeQueryParams
-import network.bsky.jetstream.SubscribeSourcedMessage
-import sh.christian.ozone.BlueskyJson
-import sh.christian.ozone.api.model.JsonContent.Companion.encodeAsJsonContent
+import network.bsky.jetstream.SubscribeEventsMessage
+import network.bsky.jetstream.SubscribeEventsQueryParams
 import sh.christian.ozone.api.xrpc.XrpcSerializersModule
 import sh.christian.ozone.api.xrpc.defaultHttpClient
 import sh.christian.ozone.api.xrpc.toAtpModel
@@ -70,36 +65,66 @@ class JetstreamApi private constructor(
     }
   }
 
-  override suspend fun subscribe(params: SubscribeQueryParams): Flow<SubscribeMessage> = flow {
-    subscribe(params) {
-      if (params.requireHello == true) {
-        // Send the filters immediately for this overload, since otherwise there's no way to send
-        // them over the websocket later and start receiving messages.
-        updateSubscription(
-          SubscribeOptionsUpdate(
-            wantedCollections = params.wantedCollections,
-            wantedDids = params.wantedDids,
-            maxMessageSizeBytes = params.maxMessageSizeBytes,
-          )
-        )
+  override suspend fun subscribeEvents(
+    params: SubscribeEventsQueryParams,
+  ): Flow<SubscribeEventsMessage> = flow {
+    val zstdDictionaryOrNull: ByteArray? = params.zstdDictionary
+      ?.let { getZstdDictionary(GetZstdDictionaryQueryParams(id = it)) }
+
+    val zstdDecompressorOrNull = zstdDictionaryOrNull?.let(::ZstdDecompressor)
+    zstdDecompressorOrNull.use { decompressor ->
+      client.wss(
+        host = hostName,
+        path = "/xrpc/network.bsky.jetstream.subscribeEvents",
+        request = {
+          header(HttpHeaders.SecWebSocketProtocol, "xrpc.v1.json")
+          params.asList().forEach { (key, value) -> parameter(key, value) }
+        },
+      ) {
+        for (frame in incoming) {
+          val data = when (frame) {
+            is Frame.Text -> {
+              // Raw JSON data
+              frame.data
+            }
+            is Frame.Binary -> {
+              // Zstd-compressed JSON data
+              if (decompressor == null) {
+                throw WebSocketException("Unexpected compressed Jetstream v2 frame.")
+              }
+              decompressor.decompress(frame.data)
+                ?: throw WebSocketException("Could not decompress Jetstream v2 frame.")
+            }
+            is Frame.Close -> {
+              // Closing frame with termination cause.
+              checkCloseReason(frame.readReason())
+              return@wss
+            }
+            is Frame.Ping,
+            is Frame.Pong -> {
+              // Ignored
+              continue
+            }
+            else -> {
+              // Ignored
+              continue
+            }
+          }
+
+          emit(decodeEvent(data.decodeToString()))
+        }
+
+        // Some Ktor engines consume the close frame and publish its reason after incoming closes.
+        checkCloseReason(closeReason.await())
       }
-
-      emitAll(messages)
     }
   }
 
-  override suspend fun subscribe(
-    params: SubscribeQueryParams,
-    block: suspend SubscriptionContext.() -> Unit,
-  ) {
-    client.wss(
-      host = hostName,
-      path = "/subscribe",
-      request = { params.asList().forEach { (key, value) -> parameter(key, value) } },
-    ) {
-      DefaultSubscriptionContext(outgoing, messages()).block()
-    }
-  }
+  override suspend fun getZstdDictionary(params: GetZstdDictionaryQueryParams): ByteArray =
+    client.get {
+      url(host = hostName, path = "/xrpc/network.bsky.jetstream.getZstdDictionary")
+      params.asList().forEach { (key, value) -> parameter(key, value) }
+    }.toAtpModel()
 
   override suspend fun listSegments(params: ListSegmentsQueryParams): ListSegmentsResponse =
     client.get {
@@ -111,7 +136,7 @@ class JetstreamApi private constructor(
     client.post {
       url(host = hostName, path = "/xrpc/network.bsky.jetstream.planSnapshot")
       headers.append(HttpHeaders.ContentType, ContentType.Application.Json.toString())
-      setBody(BlueskyJson.encodeToString(request))
+      setBody(JetstreamJson.encodeToString(request))
     }.toAtpModel()
 
   override suspend fun getSegment(params: GetSegmentQueryParams): ByteArray =
@@ -125,39 +150,6 @@ class JetstreamApi private constructor(
       url(host = hostName, path = "/xrpc/network.bsky.jetstream.getBlock")
       params.asList().forEach { (key, value) -> parameter(key, value) }
     }.toAtpModel<ByteArray>()
-
-  private fun DefaultWebSocketSession.messages(): Flow<SubscribeMessage> = flow {
-    for (frame in incoming) {
-      val data = when (frame) {
-        is Frame.Binary -> {
-          // Zstd-compressed JSON
-          decompressZstd(frame.data) ?: continue
-        }
-        is Frame.Text -> {
-          // Raw JSON
-          frame.data
-        }
-        is Frame.Close -> {
-          // Closing frame with termination cause.
-          checkCloseReason(frame.readReason())
-          return@flow
-        }
-        is Frame.Ping,
-        is Frame.Pong -> {
-          // Ignored
-          continue
-        }
-        else -> {
-          // Ignored
-          continue
-        }
-      }
-      emit(BlueskyJson.decodeFromString(SubscribeMessage.serializer(), data.decodeToString()))
-    }
-
-    // Some Ktor engines consume the close frame and publish its reason after incoming closes.
-    checkCloseReason(closeReason.await())
-  }
 
   private fun checkCloseReason(reason: CloseReason?) {
     if (reason == null) {
@@ -174,16 +166,13 @@ class JetstreamApi private constructor(
     }
   }
 
-  private class DefaultSubscriptionContext(
-    private val outgoing: SendChannel<Frame>,
-    override val messages: Flow<SubscribeMessage>,
-  ) : SubscriptionContext {
-    override suspend fun updateSubscription(message: SubscribeOptionsUpdate) {
-      val update = SubscribeSourcedMessage(
-        type = "options_update",
-        payload = BlueskyJson.encodeAsJsonContent(message),
-      )
-      outgoing.send(Frame.Text(BlueskyJson.encodeToString(update)))
+  private fun decodeEvent(json: String): SubscribeEventsMessage {
+    return when (val frame = JetstreamJson.decodeFromString<EventFrame>(json)) {
+      is EventFrame.Message -> frame.payload
+      is EventFrame.Error -> {
+        val detail = frame.message?.let { ": $it" }.orEmpty()
+        throw WebSocketException("Jetstream error ${frame.error}$detail")
+      }
     }
   }
 

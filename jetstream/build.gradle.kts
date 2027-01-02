@@ -2,21 +2,12 @@
 
 import org.jetbrains.dokka.gradle.tasks.DokkaBaseTask
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-import sh.christian.task.GenerateWasmZstdDictionary
 
 plugins {
   id("ozone-dokka")
   id("ozone-multiplatform")
   id("ozone-publish")
   id("sh.christian.ozone.generator")
-}
-
-// A consuming Wasm executable does not copy binary resources from dependency KLIBs.
-val generateWasmZstdDictionary = tasks.register<GenerateWasmZstdDictionary>("generateWasmZstdDictionary") {
-  description = "Generate zstd dictionary for decompressing jetstream firehose."
-
-  dictionaryFile.set(layout.projectDirectory.file("src/wasmJsMain/zstd_dictionary.bin"))
-  outputDirectory.set(layout.buildDirectory.dir("generated/wasmZstdDictionary"))
 }
 
 ozone {
@@ -32,6 +23,9 @@ dependencies {
   lexicons(fileTree("schemas") {
     include("**/*.json")
   })
+
+  // Add the lexicons for the `:bluesky` module as a linked reference.
+  referenceLexicons(project(":lexicons"))
 }
 
 lexicons {
@@ -92,7 +86,6 @@ kotlin {
       dependsOn(commonJvmTest)
     }
     wasmJsMain.configure {
-      kotlin.srcDir(generateWasmZstdDictionary)
       dependencies {
         implementation(npm("zstd-codec", "0.1.5"))
       }

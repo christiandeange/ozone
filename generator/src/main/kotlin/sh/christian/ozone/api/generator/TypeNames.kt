@@ -10,6 +10,7 @@ object TypeNames {
   val AtpResponse by classOfPackage("sh.christian.ozone.api.response")
   val Blob by classOfPackage("sh.christian.ozone.api.model")
   val Cid by classOfPackage("sh.christian.ozone.api")
+  val Contextual by classOfPackage("kotlinx.serialization")
   val Deprecated by classOfPackage("kotlin")
   val Did by classOfPackage("sh.christian.ozone.api")
   val Flow by classOfPackage("kotlinx.coroutines.flow")

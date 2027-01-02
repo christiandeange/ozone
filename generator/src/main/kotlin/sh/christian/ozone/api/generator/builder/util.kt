@@ -30,6 +30,7 @@ import sh.christian.ozone.api.generator.stringEnumSerializer
 import sh.christian.ozone.api.lexicon.LexiconArray
 import sh.christian.ozone.api.lexicon.LexiconArrayItem
 import sh.christian.ozone.api.lexicon.LexiconBlob
+import sh.christian.ozone.api.lexicon.LexiconBytes
 import sh.christian.ozone.api.lexicon.LexiconDocument
 import sh.christian.ozone.api.lexicon.LexiconIpldType
 import sh.christian.ozone.api.lexicon.LexiconObject
@@ -460,7 +461,15 @@ fun typeName(
     TypeNames.Blob
   }
   is LexiconIpldType -> {
-    environment.defaults.binaryDataType.className()
+    val binaryType = environment.defaults.binaryDataType
+    if (userType is LexiconBytes && binaryType == BinaryDataType.ByteArray) {
+      // A JSON transport can supply a $bytes codec. CBOR retains the built-in ByteArray serializer.
+      binaryType.className().copy(
+        annotations = listOf(AnnotationSpec.builder(TypeNames.Contextual).build()),
+      )
+    } else {
+      binaryType.className()
+    }
   }
   is LexiconObject -> {
     val sourceId = context.document.id

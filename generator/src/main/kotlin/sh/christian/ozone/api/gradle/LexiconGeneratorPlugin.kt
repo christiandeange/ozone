@@ -23,9 +23,11 @@ class LexiconGeneratorPlugin : Plugin<Project> {
 private fun Project.applyPlugin() {
   val extension = extensions.create<LexiconGeneratorExtension>("lexicons")
   val configuration = configurations.create("lexicons")
+  val referenceConfiguration = configurations.create("referenceLexicons")
 
   val generateLexicons = tasks.register<LexiconGeneratorTask>("generateLexicons") {
     schemasClasspath.from(configuration)
+    referenceSchemasClasspath.from(referenceConfiguration)
     namespace.set(extension.namespace)
     defaults.set(extension.defaults.buildDefaultsConfiguration())
     apiConfigurations.set(extension.apiConfigurations)

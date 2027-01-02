@@ -12,8 +12,10 @@ class LexiconProcessingEnvironment(
   allLexiconSchemaJsons: List<String>,
   val defaults: DefaultsConfiguration,
   val outputDirectory: File,
+  referenceSchemaJsons: List<String> = emptyList(),
 ) : Iterable<String> {
   private val schemasById: Map<String, String>
+  private val referenceSchemasById: Map<String, String>
   private val schemaCache = mutableMapOf<String, LexiconDocument>()
 
   internal var recordNames: RecordNames = RecordNames()
@@ -21,12 +23,16 @@ class LexiconProcessingEnvironment(
 
   init {
     schemasById = allLexiconSchemaJsons.associateBy { parseDocumentMetadata(it).id }
+    referenceSchemasById = referenceSchemaJsons.associateBy { parseDocumentMetadata(it).id }
     recordNames = resolveRecordNames(this)
   }
 
   fun loadDocument(schemaId: String): LexiconDocument {
     return schemaCache.getOrPut(schemaId) {
-      parseDocument(schemasById[schemaId]!!)
+      val schema = requireNotNull(schemasById[schemaId] ?: referenceSchemasById[schemaId]) {
+        "Failed to locate schema '${schemaId}'"
+      }
+      parseDocument(schema)
     }
   }
 

@@ -34,6 +34,25 @@ public final class network/bsky/jetstream/GetSegmentQueryParams$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class network/bsky/jetstream/GetZstdDictionaryQueryParams {
+	public static final field Companion Lnetwork/bsky/jetstream/GetZstdDictionaryQueryParams$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun asList ()Ljava/util/List;
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/Long;)Lnetwork/bsky/jetstream/GetZstdDictionaryQueryParams;
+	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/GetZstdDictionaryQueryParams;Ljava/lang/Long;ILjava/lang/Object;)Lnetwork/bsky/jetstream/GetZstdDictionaryQueryParams;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class network/bsky/jetstream/GetZstdDictionaryQueryParams$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class network/bsky/jetstream/ListSegmentsQueryParams {
 	public static final field Companion Lnetwork/bsky/jetstream/ListSegmentsQueryParams$Companion;
 	public fun <init> ()V
@@ -127,19 +146,21 @@ public final class network/bsky/jetstream/PlanSnapshotBlockRange$Companion {
 public final class network/bsky/jetstream/PlanSnapshotRequest {
 	public static final field Companion Lnetwork/bsky/jetstream/PlanSnapshotRequest$Companion;
 	public fun <init> ()V
-	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;)V
-	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/List;
 	public final fun component2 ()Ljava/util/List;
-	public final fun component3 ()Ljava/lang/Long;
+	public final fun component3 ()Ljava/util/List;
 	public final fun component4 ()Ljava/lang/Long;
-	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;)Lnetwork/bsky/jetstream/PlanSnapshotRequest;
-	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/PlanSnapshotRequest;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Lnetwork/bsky/jetstream/PlanSnapshotRequest;
+	public final fun component5 ()Ljava/lang/Long;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;)Lnetwork/bsky/jetstream/PlanSnapshotRequest;
+	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/PlanSnapshotRequest;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Lnetwork/bsky/jetstream/PlanSnapshotRequest;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAfterSeq ()Ljava/lang/Long;
 	public final fun getBeforeSeq ()Ljava/lang/Long;
 	public final fun getCollections ()Ljava/util/List;
 	public final fun getDids ()Ljava/util/List;
+	public final fun getKinds ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -266,348 +287,361 @@ public final class network/bsky/jetstream/PlanSnapshotStats$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class network/bsky/jetstream/SubscribeAccount {
-	public static final field Companion Lnetwork/bsky/jetstream/SubscribeAccount$Companion;
-	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;ZLnetwork/bsky/jetstream/SubscribeAccountStatus;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;ZLnetwork/bsky/jetstream/SubscribeAccountStatus;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+public final class network/bsky/jetstream/SubscribeEventsAccount {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsAccount$Companion;
+	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposAccount;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposAccount;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()J
 	public final fun component2-715Ygxc ()Ljava/lang/String;
 	public final fun component3 ()Lkotlin/time/Instant;
-	public final fun component4 ()Z
-	public final fun component5 ()Lnetwork/bsky/jetstream/SubscribeAccountStatus;
-	public final fun copy-HTZSsLY (JLjava/lang/String;Lkotlin/time/Instant;ZLnetwork/bsky/jetstream/SubscribeAccountStatus;)Lnetwork/bsky/jetstream/SubscribeAccount;
-	public static synthetic fun copy-HTZSsLY$default (Lnetwork/bsky/jetstream/SubscribeAccount;JLjava/lang/String;Lkotlin/time/Instant;ZLnetwork/bsky/jetstream/SubscribeAccountStatus;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeAccount;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun component5 ()Lcom/atproto/sync/SubscribeReposAccount;
+	public final fun copy-HTZSsLY (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposAccount;)Lnetwork/bsky/jetstream/SubscribeEventsAccount;
+	public static synthetic fun copy-HTZSsLY$default (Lnetwork/bsky/jetstream/SubscribeEventsAccount;JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposAccount;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeEventsAccount;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getActive ()Z
+	public final fun getAccount ()Lcom/atproto/sync/SubscribeReposAccount;
 	public final fun getDid-715Ygxc ()Ljava/lang/String;
 	public final fun getSeq ()J
-	public final fun getStatus ()Lnetwork/bsky/jetstream/SubscribeAccountStatus;
 	public final fun getTime ()Lkotlin/time/Instant;
+	public final fun getWitnessedAt ()Lkotlin/time/Instant;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeAccount$Companion {
+public final class network/bsky/jetstream/SubscribeEventsAccount$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public abstract class network/bsky/jetstream/SubscribeAccountStatus : sh/christian/ozone/api/model/AtpEnum {
-	public static final field Companion Lnetwork/bsky/jetstream/SubscribeAccountStatus$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public fun getValue ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeAccountStatus$Companion {
-	public final fun safeValueOf (Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeAccountStatus;
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class network/bsky/jetstream/SubscribeAccountStatus$Deactivated : network/bsky/jetstream/SubscribeAccountStatus {
-	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeAccountStatus$Deactivated;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeAccountStatus$Deleted : network/bsky/jetstream/SubscribeAccountStatus {
-	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeAccountStatus$Deleted;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeAccountStatus$Suspended : network/bsky/jetstream/SubscribeAccountStatus {
-	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeAccountStatus$Suspended;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeAccountStatus$Takendown : network/bsky/jetstream/SubscribeAccountStatus {
-	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeAccountStatus$Takendown;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeAccountStatus$Unknown : network/bsky/jetstream/SubscribeAccountStatus {
-	public fun <init> (Ljava/lang/String;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeAccountStatus$Unknown;
-	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/SubscribeAccountStatus$Unknown;Ljava/lang/String;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeAccountStatus$Unknown;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getRawValue ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeAccountStatusSerializer : kotlinx/serialization/KSerializer {
-	public fun <init> ()V
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lnetwork/bsky/jetstream/SubscribeAccountStatus;
-	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lnetwork/bsky/jetstream/SubscribeAccountStatus;)V
-}
-
-public final class network/bsky/jetstream/SubscribeCommit {
-	public static final field Companion Lnetwork/bsky/jetstream/SubscribeCommit$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Lnetwork/bsky/jetstream/SubscribeCommitOperation;Ljava/lang/String;Ljava/lang/String;Lsh/christian/ozone/api/model/JsonContent;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Lnetwork/bsky/jetstream/SubscribeCommitOperation;Ljava/lang/String;Ljava/lang/String;Lsh/christian/ozone/api/model/JsonContent;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun component2 ()Lnetwork/bsky/jetstream/SubscribeCommitOperation;
-	public final fun component3-Ley70Jo ()Ljava/lang/String;
-	public final fun component4-I04nEKc ()Ljava/lang/String;
-	public final fun component5 ()Lsh/christian/ozone/api/model/JsonContent;
-	public final fun component6-OC6CE0s ()Ljava/lang/String;
-	public final fun copy-gGKcm70 (Ljava/lang/String;Lnetwork/bsky/jetstream/SubscribeCommitOperation;Ljava/lang/String;Ljava/lang/String;Lsh/christian/ozone/api/model/JsonContent;Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeCommit;
-	public static synthetic fun copy-gGKcm70$default (Lnetwork/bsky/jetstream/SubscribeCommit;Ljava/lang/String;Lnetwork/bsky/jetstream/SubscribeCommitOperation;Ljava/lang/String;Ljava/lang/String;Lsh/christian/ozone/api/model/JsonContent;Ljava/lang/String;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeCommit;
+public final class network/bsky/jetstream/SubscribeEventsCommit {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsCommit$Companion;
+	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation;Ljava/lang/String;Ljava/lang/String;Lsh/christian/ozone/api/model/JsonContent;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation;Ljava/lang/String;Ljava/lang/String;Lsh/christian/ozone/api/model/JsonContent;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component10-OC6CE0s ()Ljava/lang/String;
+	public final fun component2-715Ygxc ()Ljava/lang/String;
+	public final fun component3 ()Lkotlin/time/Instant;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun component5-m01Zjwg ()Ljava/lang/String;
+	public final fun component6 ()Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation;
+	public final fun component7-Ley70Jo ()Ljava/lang/String;
+	public final fun component8-I04nEKc ()Ljava/lang/String;
+	public final fun component9 ()Lsh/christian/ozone/api/model/JsonContent;
+	public final fun copy-ck8PR-A (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation;Ljava/lang/String;Ljava/lang/String;Lsh/christian/ozone/api/model/JsonContent;Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeEventsCommit;
+	public static synthetic fun copy-ck8PR-A$default (Lnetwork/bsky/jetstream/SubscribeEventsCommit;JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation;Ljava/lang/String;Ljava/lang/String;Lsh/christian/ozone/api/model/JsonContent;Ljava/lang/String;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeEventsCommit;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCid-OC6CE0s ()Ljava/lang/String;
 	public final fun getCollection-Ley70Jo ()Ljava/lang/String;
-	public final fun getOperation ()Lnetwork/bsky/jetstream/SubscribeCommitOperation;
-	public final fun getRecord ()Lsh/christian/ozone/api/model/JsonContent;
-	public final fun getRev ()Ljava/lang/String;
-	public final fun getRkey-I04nEKc ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeCommit$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public abstract class network/bsky/jetstream/SubscribeCommitOperation : sh/christian/ozone/api/model/AtpEnum {
-	public static final field Companion Lnetwork/bsky/jetstream/SubscribeCommitOperation$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public fun getValue ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeCommitOperation$Companion {
-	public final fun safeValueOf (Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeCommitOperation;
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class network/bsky/jetstream/SubscribeCommitOperation$Create : network/bsky/jetstream/SubscribeCommitOperation {
-	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeCommitOperation$Create;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeCommitOperation$Delete : network/bsky/jetstream/SubscribeCommitOperation {
-	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeCommitOperation$Delete;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeCommitOperation$Unknown : network/bsky/jetstream/SubscribeCommitOperation {
-	public fun <init> (Ljava/lang/String;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeCommitOperation$Unknown;
-	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/SubscribeCommitOperation$Unknown;Ljava/lang/String;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeCommitOperation$Unknown;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getRawValue ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeCommitOperation$Update : network/bsky/jetstream/SubscribeCommitOperation {
-	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeCommitOperation$Update;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeCommitOperationSerializer : kotlinx/serialization/KSerializer {
-	public fun <init> ()V
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lnetwork/bsky/jetstream/SubscribeCommitOperation;
-	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lnetwork/bsky/jetstream/SubscribeCommitOperation;)V
-}
-
-public final class network/bsky/jetstream/SubscribeEvent {
-	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEvent$Companion;
-	public synthetic fun <init> (Ljava/lang/String;JJLnetwork/bsky/jetstream/SubscribeEventKind;Lnetwork/bsky/jetstream/SubscribeCommit;Lnetwork/bsky/jetstream/SubscribeIdentity;Lnetwork/bsky/jetstream/SubscribeAccount;Lsh/christian/ozone/api/model/JsonContent;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;JJLnetwork/bsky/jetstream/SubscribeEventKind;Lnetwork/bsky/jetstream/SubscribeCommit;Lnetwork/bsky/jetstream/SubscribeIdentity;Lnetwork/bsky/jetstream/SubscribeAccount;Lsh/christian/ozone/api/model/JsonContent;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1-715Ygxc ()Ljava/lang/String;
-	public final fun component2 ()J
-	public final fun component3 ()J
-	public final fun component4 ()Lnetwork/bsky/jetstream/SubscribeEventKind;
-	public final fun component5 ()Lnetwork/bsky/jetstream/SubscribeCommit;
-	public final fun component6 ()Lnetwork/bsky/jetstream/SubscribeIdentity;
-	public final fun component7 ()Lnetwork/bsky/jetstream/SubscribeAccount;
-	public final fun component8 ()Lsh/christian/ozone/api/model/JsonContent;
-	public final fun copy-DlEzXAk (Ljava/lang/String;JJLnetwork/bsky/jetstream/SubscribeEventKind;Lnetwork/bsky/jetstream/SubscribeCommit;Lnetwork/bsky/jetstream/SubscribeIdentity;Lnetwork/bsky/jetstream/SubscribeAccount;Lsh/christian/ozone/api/model/JsonContent;)Lnetwork/bsky/jetstream/SubscribeEvent;
-	public static synthetic fun copy-DlEzXAk$default (Lnetwork/bsky/jetstream/SubscribeEvent;Ljava/lang/String;JJLnetwork/bsky/jetstream/SubscribeEventKind;Lnetwork/bsky/jetstream/SubscribeCommit;Lnetwork/bsky/jetstream/SubscribeIdentity;Lnetwork/bsky/jetstream/SubscribeAccount;Lsh/christian/ozone/api/model/JsonContent;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeEvent;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAccount ()Lnetwork/bsky/jetstream/SubscribeAccount;
-	public final fun getCommit ()Lnetwork/bsky/jetstream/SubscribeCommit;
-	public final fun getCursor ()J
 	public final fun getDid-715Ygxc ()Ljava/lang/String;
-	public final fun getIdentity ()Lnetwork/bsky/jetstream/SubscribeIdentity;
-	public final fun getKind ()Lnetwork/bsky/jetstream/SubscribeEventKind;
-	public final fun getSync ()Lsh/christian/ozone/api/model/JsonContent;
-	public final fun getTime_us ()J
+	public final fun getOperation ()Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation;
+	public final fun getRecord ()Lsh/christian/ozone/api/model/JsonContent;
+	public final fun getRev-m01Zjwg ()Ljava/lang/String;
+	public final fun getRkey-I04nEKc ()Ljava/lang/String;
+	public final fun getSeq ()J
+	public final fun getTime ()Lkotlin/time/Instant;
+	public final fun getWitnessedAt ()Lkotlin/time/Instant;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeEvent$Companion {
+public final class network/bsky/jetstream/SubscribeEventsCommit$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public abstract class network/bsky/jetstream/SubscribeEventKind : sh/christian/ozone/api/model/AtpEnum {
-	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventKind$Companion;
+public abstract class network/bsky/jetstream/SubscribeEventsCommitOperation : sh/christian/ozone/api/model/AtpEnum {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation$Companion;
 	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun getValue ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeEventKind$Account : network/bsky/jetstream/SubscribeEventKind {
-	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeEventKind$Account;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeEventKind$Commit : network/bsky/jetstream/SubscribeEventKind {
-	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeEventKind$Commit;
-	public fun equals (Ljava/lang/Object;)Z
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class network/bsky/jetstream/SubscribeEventKind$Companion {
-	public final fun safeValueOf (Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeEventKind;
+public final class network/bsky/jetstream/SubscribeEventsCommitOperation$Companion {
+	public final fun safeValueOf (Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation;
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class network/bsky/jetstream/SubscribeEventKind$Identity : network/bsky/jetstream/SubscribeEventKind {
-	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeEventKind$Identity;
+public final class network/bsky/jetstream/SubscribeEventsCommitOperation$Create : network/bsky/jetstream/SubscribeEventsCommitOperation {
+	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation$Create;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeEventKind$Sync : network/bsky/jetstream/SubscribeEventKind {
-	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeEventKind$Sync;
+public final class network/bsky/jetstream/SubscribeEventsCommitOperation$Delete : network/bsky/jetstream/SubscribeEventsCommitOperation {
+	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation$Delete;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeEventKind$Unknown : network/bsky/jetstream/SubscribeEventKind {
+public final class network/bsky/jetstream/SubscribeEventsCommitOperation$Unknown : network/bsky/jetstream/SubscribeEventsCommitOperation {
 	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeEventKind$Unknown;
-	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/SubscribeEventKind$Unknown;Ljava/lang/String;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeEventKind$Unknown;
+	public final fun copy (Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation$Unknown;
+	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation$Unknown;Ljava/lang/String;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation$Unknown;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getRawValue ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeEventKindSerializer : kotlinx/serialization/KSerializer {
-	public fun <init> ()V
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lnetwork/bsky/jetstream/SubscribeEventKind;
-	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lnetwork/bsky/jetstream/SubscribeEventKind;)V
+public final class network/bsky/jetstream/SubscribeEventsCommitOperation$Update : network/bsky/jetstream/SubscribeEventsCommitOperation {
+	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation$Update;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeIdentity {
-	public static final field Companion Lnetwork/bsky/jetstream/SubscribeIdentity$Companion;
-	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+public final class network/bsky/jetstream/SubscribeEventsCommitOperationSerializer : kotlinx/serialization/KSerializer {
+	public fun <init> ()V
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lnetwork/bsky/jetstream/SubscribeEventsCommitOperation;)V
+}
+
+public final class network/bsky/jetstream/SubscribeEventsIdentity {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsIdentity$Companion;
+	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposIdentity;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposIdentity;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()J
 	public final fun component2-715Ygxc ()Ljava/lang/String;
 	public final fun component3 ()Lkotlin/time/Instant;
-	public final fun component4-367xRBg ()Ljava/lang/String;
-	public final fun copy-DUhffl4 (JLjava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeIdentity;
-	public static synthetic fun copy-DUhffl4$default (Lnetwork/bsky/jetstream/SubscribeIdentity;JLjava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeIdentity;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun component5 ()Lcom/atproto/sync/SubscribeReposIdentity;
+	public final fun copy-HTZSsLY (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposIdentity;)Lnetwork/bsky/jetstream/SubscribeEventsIdentity;
+	public static synthetic fun copy-HTZSsLY$default (Lnetwork/bsky/jetstream/SubscribeEventsIdentity;JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposIdentity;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeEventsIdentity;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDid-715Ygxc ()Ljava/lang/String;
-	public final fun getHandle-367xRBg ()Ljava/lang/String;
+	public final fun getIdentity ()Lcom/atproto/sync/SubscribeReposIdentity;
 	public final fun getSeq ()J
 	public final fun getTime ()Lkotlin/time/Instant;
+	public final fun getWitnessedAt ()Lkotlin/time/Instant;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeIdentity$Companion {
+public final class network/bsky/jetstream/SubscribeEventsIdentity$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class network/bsky/jetstream/SubscribeOptionsUpdate {
-	public static final field Companion Lnetwork/bsky/jetstream/SubscribeOptionsUpdate$Companion;
-	public fun <init> ()V
-	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Long;)V
-	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Ljava/util/List;
-	public final fun component2 ()Ljava/util/List;
-	public final fun component3 ()Ljava/lang/Long;
-	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/lang/Long;)Lnetwork/bsky/jetstream/SubscribeOptionsUpdate;
-	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/SubscribeOptionsUpdate;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeOptionsUpdate;
+public final class network/bsky/jetstream/SubscribeEventsInfo {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsInfo$Companion;
+	public fun <init> (Lnetwork/bsky/jetstream/SubscribeEventsInfoName;Ljava/lang/String;)V
+	public synthetic fun <init> (Lnetwork/bsky/jetstream/SubscribeEventsInfoName;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lnetwork/bsky/jetstream/SubscribeEventsInfoName;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lnetwork/bsky/jetstream/SubscribeEventsInfoName;Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeEventsInfo;
+	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/SubscribeEventsInfo;Lnetwork/bsky/jetstream/SubscribeEventsInfoName;Ljava/lang/String;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeEventsInfo;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getMaxMessageSizeBytes ()Ljava/lang/Long;
-	public final fun getWantedCollections ()Ljava/util/List;
-	public final fun getWantedDids ()Ljava/util/List;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getName ()Lnetwork/bsky/jetstream/SubscribeEventsInfoName;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeOptionsUpdate$Companion {
+public final class network/bsky/jetstream/SubscribeEventsInfo$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class network/bsky/jetstream/SubscribeQueryParams {
-	public static final field Companion Lnetwork/bsky/jetstream/SubscribeQueryParams$Companion;
-	public fun <init> ()V
-	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
-	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun asList ()Ljava/util/List;
-	public final fun component1 ()Ljava/util/List;
-	public final fun component2 ()Ljava/util/List;
-	public final fun component3 ()Ljava/lang/Long;
-	public final fun component4 ()Ljava/lang/Long;
-	public final fun component5 ()Ljava/lang/Boolean;
-	public final fun component6 ()Ljava/lang/Boolean;
-	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Boolean;Ljava/lang/Boolean;)Lnetwork/bsky/jetstream/SubscribeQueryParams;
-	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/SubscribeQueryParams;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Boolean;Ljava/lang/Boolean;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeQueryParams;
+public abstract class network/bsky/jetstream/SubscribeEventsInfoName : sh/christian/ozone/api/model/AtpEnum {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsInfoName$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getValue ()Ljava/lang/String;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsInfoName$Companion {
+	public final fun safeValueOf (Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeEventsInfoName;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsInfoName$FutureCursor : network/bsky/jetstream/SubscribeEventsInfoName {
+	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeEventsInfoName$FutureCursor;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getCompress ()Ljava/lang/Boolean;
-	public final fun getCursor ()Ljava/lang/Long;
-	public final fun getMaxMessageSizeBytes ()Ljava/lang/Long;
-	public final fun getRequireHello ()Ljava/lang/Boolean;
-	public final fun getWantedCollections ()Ljava/util/List;
-	public final fun getWantedDids ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeQueryParams$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+public final class network/bsky/jetstream/SubscribeEventsInfoName$OutdatedCursor : network/bsky/jetstream/SubscribeEventsInfoName {
+	public static final field INSTANCE Lnetwork/bsky/jetstream/SubscribeEventsInfoName$OutdatedCursor;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeSourcedMessage {
-	public static final field Companion Lnetwork/bsky/jetstream/SubscribeSourcedMessage$Companion;
-	public fun <init> (Ljava/lang/String;Lsh/christian/ozone/api/model/JsonContent;)V
+public final class network/bsky/jetstream/SubscribeEventsInfoName$Unknown : network/bsky/jetstream/SubscribeEventsInfoName {
+	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component2 ()Lsh/christian/ozone/api/model/JsonContent;
-	public final fun copy (Ljava/lang/String;Lsh/christian/ozone/api/model/JsonContent;)Lnetwork/bsky/jetstream/SubscribeSourcedMessage;
-	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/SubscribeSourcedMessage;Ljava/lang/String;Lsh/christian/ozone/api/model/JsonContent;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeSourcedMessage;
+	public final fun copy (Ljava/lang/String;)Lnetwork/bsky/jetstream/SubscribeEventsInfoName$Unknown;
+	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/SubscribeEventsInfoName$Unknown;Ljava/lang/String;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeEventsInfoName$Unknown;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getPayload ()Lsh/christian/ozone/api/model/JsonContent;
-	public final fun getType ()Ljava/lang/String;
+	public final fun getRawValue ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class network/bsky/jetstream/SubscribeSourcedMessage$Companion {
+public final class network/bsky/jetstream/SubscribeEventsInfoNameSerializer : kotlinx/serialization/KSerializer {
+	public fun <init> ()V
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lnetwork/bsky/jetstream/SubscribeEventsInfoName;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lnetwork/bsky/jetstream/SubscribeEventsInfoName;)V
+}
+
+public abstract interface class network/bsky/jetstream/SubscribeEventsMessageUnion {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsMessageUnion$Companion;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsMessageUnion$Account : network/bsky/jetstream/SubscribeEventsMessageUnion {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsMessageUnion$Account$Companion;
+	public static final synthetic fun box-impl (Lnetwork/bsky/jetstream/SubscribeEventsAccount;)Lnetwork/bsky/jetstream/SubscribeEventsMessageUnion$Account;
+	public static fun constructor-impl (Lnetwork/bsky/jetstream/SubscribeEventsAccount;)Lnetwork/bsky/jetstream/SubscribeEventsAccount;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lnetwork/bsky/jetstream/SubscribeEventsAccount;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lnetwork/bsky/jetstream/SubscribeEventsAccount;Lnetwork/bsky/jetstream/SubscribeEventsAccount;)Z
+	public final fun getValue ()Lnetwork/bsky/jetstream/SubscribeEventsAccount;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lnetwork/bsky/jetstream/SubscribeEventsAccount;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lnetwork/bsky/jetstream/SubscribeEventsAccount;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lnetwork/bsky/jetstream/SubscribeEventsAccount;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsMessageUnion$Account$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsMessageUnion$Commit : network/bsky/jetstream/SubscribeEventsMessageUnion {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsMessageUnion$Commit$Companion;
+	public static final synthetic fun box-impl (Lnetwork/bsky/jetstream/SubscribeEventsCommit;)Lnetwork/bsky/jetstream/SubscribeEventsMessageUnion$Commit;
+	public static fun constructor-impl (Lnetwork/bsky/jetstream/SubscribeEventsCommit;)Lnetwork/bsky/jetstream/SubscribeEventsCommit;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lnetwork/bsky/jetstream/SubscribeEventsCommit;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lnetwork/bsky/jetstream/SubscribeEventsCommit;Lnetwork/bsky/jetstream/SubscribeEventsCommit;)Z
+	public final fun getValue ()Lnetwork/bsky/jetstream/SubscribeEventsCommit;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lnetwork/bsky/jetstream/SubscribeEventsCommit;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lnetwork/bsky/jetstream/SubscribeEventsCommit;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lnetwork/bsky/jetstream/SubscribeEventsCommit;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsMessageUnion$Commit$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsMessageUnion$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsMessageUnion$Identity : network/bsky/jetstream/SubscribeEventsMessageUnion {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsMessageUnion$Identity$Companion;
+	public static final synthetic fun box-impl (Lnetwork/bsky/jetstream/SubscribeEventsIdentity;)Lnetwork/bsky/jetstream/SubscribeEventsMessageUnion$Identity;
+	public static fun constructor-impl (Lnetwork/bsky/jetstream/SubscribeEventsIdentity;)Lnetwork/bsky/jetstream/SubscribeEventsIdentity;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lnetwork/bsky/jetstream/SubscribeEventsIdentity;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lnetwork/bsky/jetstream/SubscribeEventsIdentity;Lnetwork/bsky/jetstream/SubscribeEventsIdentity;)Z
+	public final fun getValue ()Lnetwork/bsky/jetstream/SubscribeEventsIdentity;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lnetwork/bsky/jetstream/SubscribeEventsIdentity;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lnetwork/bsky/jetstream/SubscribeEventsIdentity;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lnetwork/bsky/jetstream/SubscribeEventsIdentity;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsMessageUnion$Identity$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsMessageUnion$Info : network/bsky/jetstream/SubscribeEventsMessageUnion {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsMessageUnion$Info$Companion;
+	public static final synthetic fun box-impl (Lnetwork/bsky/jetstream/SubscribeEventsInfo;)Lnetwork/bsky/jetstream/SubscribeEventsMessageUnion$Info;
+	public static fun constructor-impl (Lnetwork/bsky/jetstream/SubscribeEventsInfo;)Lnetwork/bsky/jetstream/SubscribeEventsInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lnetwork/bsky/jetstream/SubscribeEventsInfo;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lnetwork/bsky/jetstream/SubscribeEventsInfo;Lnetwork/bsky/jetstream/SubscribeEventsInfo;)Z
+	public final fun getValue ()Lnetwork/bsky/jetstream/SubscribeEventsInfo;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lnetwork/bsky/jetstream/SubscribeEventsInfo;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lnetwork/bsky/jetstream/SubscribeEventsInfo;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lnetwork/bsky/jetstream/SubscribeEventsInfo;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsMessageUnion$Info$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsMessageUnion$Sync : network/bsky/jetstream/SubscribeEventsMessageUnion {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsMessageUnion$Sync$Companion;
+	public static final synthetic fun box-impl (Lnetwork/bsky/jetstream/SubscribeEventsSync;)Lnetwork/bsky/jetstream/SubscribeEventsMessageUnion$Sync;
+	public static fun constructor-impl (Lnetwork/bsky/jetstream/SubscribeEventsSync;)Lnetwork/bsky/jetstream/SubscribeEventsSync;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lnetwork/bsky/jetstream/SubscribeEventsSync;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lnetwork/bsky/jetstream/SubscribeEventsSync;Lnetwork/bsky/jetstream/SubscribeEventsSync;)Z
+	public final fun getValue ()Lnetwork/bsky/jetstream/SubscribeEventsSync;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lnetwork/bsky/jetstream/SubscribeEventsSync;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lnetwork/bsky/jetstream/SubscribeEventsSync;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lnetwork/bsky/jetstream/SubscribeEventsSync;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsMessageUnion$Sync$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsQueryParams {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsQueryParams$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/Long;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun asList ()Ljava/util/List;
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/Long;
+	public final fun component6 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/Long;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;)Lnetwork/bsky/jetstream/SubscribeEventsQueryParams;
+	public static synthetic fun copy$default (Lnetwork/bsky/jetstream/SubscribeEventsQueryParams;Ljava/lang/Long;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeEventsQueryParams;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCollections ()Ljava/util/List;
+	public final fun getCursor ()Ljava/lang/Long;
+	public final fun getDids ()Ljava/util/List;
+	public final fun getKinds ()Ljava/util/List;
+	public final fun getMaxMessageSizeBytes ()Ljava/lang/Long;
+	public final fun getZstdDictionary ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsQueryParams$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsSync {
+	public static final field Companion Lnetwork/bsky/jetstream/SubscribeEventsSync$Companion;
+	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposSync;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposSync;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2-715Ygxc ()Ljava/lang/String;
+	public final fun component3 ()Lkotlin/time/Instant;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun component5 ()Lcom/atproto/sync/SubscribeReposSync;
+	public final fun copy-HTZSsLY (JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposSync;)Lnetwork/bsky/jetstream/SubscribeEventsSync;
+	public static synthetic fun copy-HTZSsLY$default (Lnetwork/bsky/jetstream/SubscribeEventsSync;JLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lcom/atproto/sync/SubscribeReposSync;ILjava/lang/Object;)Lnetwork/bsky/jetstream/SubscribeEventsSync;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDid-715Ygxc ()Ljava/lang/String;
+	public final fun getSeq ()J
+	public final fun getSync ()Lcom/atproto/sync/SubscribeReposSync;
+	public final fun getTime ()Lkotlin/time/Instant;
+	public final fun getWitnessedAt ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class network/bsky/jetstream/SubscribeEventsSync$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -618,10 +652,10 @@ public final class sh/christian/ozone/jetstream/JetstreamApi : sh/christian/ozon
 	public fun <init> (Lsh/christian/ozone/jetstream/JetstreamHost;)V
 	public fun getBlock (Lnetwork/bsky/jetstream/GetBlockQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getSegment (Lnetwork/bsky/jetstream/GetSegmentQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getZstdDictionary (Lnetwork/bsky/jetstream/GetZstdDictionaryQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun listSegments (Lnetwork/bsky/jetstream/ListSegmentsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun planSnapshot (Lnetwork/bsky/jetstream/PlanSnapshotRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun subscribe (Lnetwork/bsky/jetstream/SubscribeQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun subscribe (Lnetwork/bsky/jetstream/SubscribeQueryParams;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun subscribeEvents (Lnetwork/bsky/jetstream/SubscribeEventsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class sh/christian/ozone/jetstream/JetstreamHost : java/lang/Enum {
@@ -636,72 +670,20 @@ public final class sh/christian/ozone/jetstream/JetstreamHost : java/lang/Enum {
 public abstract interface class sh/christian/ozone/jetstream/JetstreamInterface {
 	public abstract fun getBlock (Lnetwork/bsky/jetstream/GetBlockQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getSegment (Lnetwork/bsky/jetstream/GetSegmentQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getZstdDictionary (Lnetwork/bsky/jetstream/GetZstdDictionaryQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getZstdDictionary$default (Lsh/christian/ozone/jetstream/JetstreamInterface;Lnetwork/bsky/jetstream/GetZstdDictionaryQueryParams;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun listSegments (Lnetwork/bsky/jetstream/ListSegmentsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun listSegments$default (Lsh/christian/ozone/jetstream/JetstreamInterface;Lnetwork/bsky/jetstream/ListSegmentsQueryParams;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun planSnapshot (Lnetwork/bsky/jetstream/PlanSnapshotRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun planSnapshot$default (Lsh/christian/ozone/jetstream/JetstreamInterface;Lnetwork/bsky/jetstream/PlanSnapshotRequest;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
-	public abstract fun subscribe (Lnetwork/bsky/jetstream/SubscribeQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public abstract fun subscribe (Lnetwork/bsky/jetstream/SubscribeQueryParams;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun subscribeEvents (Lnetwork/bsky/jetstream/SubscribeEventsQueryParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun subscribeEvents$default (Lsh/christian/ozone/jetstream/JetstreamInterface;Lnetwork/bsky/jetstream/SubscribeEventsQueryParams;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
 public final class sh/christian/ozone/jetstream/JetstreamInterface$DefaultImpls {
+	public static synthetic fun getZstdDictionary$default (Lsh/christian/ozone/jetstream/JetstreamInterface;Lnetwork/bsky/jetstream/GetZstdDictionaryQueryParams;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static synthetic fun listSegments$default (Lsh/christian/ozone/jetstream/JetstreamInterface;Lnetwork/bsky/jetstream/ListSegmentsQueryParams;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static synthetic fun planSnapshot$default (Lsh/christian/ozone/jetstream/JetstreamInterface;Lnetwork/bsky/jetstream/PlanSnapshotRequest;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
-}
-
-public abstract interface class sh/christian/ozone/jetstream/SubscribeEventContent {
-}
-
-public final class sh/christian/ozone/jetstream/SubscribeEventContent$Account : sh/christian/ozone/jetstream/SubscribeEventContent {
-	public fun <init> (Lnetwork/bsky/jetstream/SubscribeAccount;)V
-	public final fun component1 ()Lnetwork/bsky/jetstream/SubscribeAccount;
-	public final fun copy (Lnetwork/bsky/jetstream/SubscribeAccount;)Lsh/christian/ozone/jetstream/SubscribeEventContent$Account;
-	public static synthetic fun copy$default (Lsh/christian/ozone/jetstream/SubscribeEventContent$Account;Lnetwork/bsky/jetstream/SubscribeAccount;ILjava/lang/Object;)Lsh/christian/ozone/jetstream/SubscribeEventContent$Account;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAccount ()Lnetwork/bsky/jetstream/SubscribeAccount;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class sh/christian/ozone/jetstream/SubscribeEventContent$Commit : sh/christian/ozone/jetstream/SubscribeEventContent {
-	public fun <init> (Lnetwork/bsky/jetstream/SubscribeCommit;)V
-	public final fun component1 ()Lnetwork/bsky/jetstream/SubscribeCommit;
-	public final fun copy (Lnetwork/bsky/jetstream/SubscribeCommit;)Lsh/christian/ozone/jetstream/SubscribeEventContent$Commit;
-	public static synthetic fun copy$default (Lsh/christian/ozone/jetstream/SubscribeEventContent$Commit;Lnetwork/bsky/jetstream/SubscribeCommit;ILjava/lang/Object;)Lsh/christian/ozone/jetstream/SubscribeEventContent$Commit;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getCommit ()Lnetwork/bsky/jetstream/SubscribeCommit;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class sh/christian/ozone/jetstream/SubscribeEventContent$Identity : sh/christian/ozone/jetstream/SubscribeEventContent {
-	public fun <init> (Lnetwork/bsky/jetstream/SubscribeIdentity;)V
-	public final fun component1 ()Lnetwork/bsky/jetstream/SubscribeIdentity;
-	public final fun copy (Lnetwork/bsky/jetstream/SubscribeIdentity;)Lsh/christian/ozone/jetstream/SubscribeEventContent$Identity;
-	public static synthetic fun copy$default (Lsh/christian/ozone/jetstream/SubscribeEventContent$Identity;Lnetwork/bsky/jetstream/SubscribeIdentity;ILjava/lang/Object;)Lsh/christian/ozone/jetstream/SubscribeEventContent$Identity;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getIdentity ()Lnetwork/bsky/jetstream/SubscribeIdentity;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class sh/christian/ozone/jetstream/SubscribeEventContent$Sync : sh/christian/ozone/jetstream/SubscribeEventContent {
-	public fun <init> (Lsh/christian/ozone/api/model/JsonContent;)V
-	public final fun component1 ()Lsh/christian/ozone/api/model/JsonContent;
-	public final fun copy (Lsh/christian/ozone/api/model/JsonContent;)Lsh/christian/ozone/jetstream/SubscribeEventContent$Sync;
-	public static synthetic fun copy$default (Lsh/christian/ozone/jetstream/SubscribeEventContent$Sync;Lsh/christian/ozone/api/model/JsonContent;ILjava/lang/Object;)Lsh/christian/ozone/jetstream/SubscribeEventContent$Sync;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getSync ()Lsh/christian/ozone/api/model/JsonContent;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class sh/christian/ozone/jetstream/SubscribeEventContentKt {
-	public static final fun getContent (Lnetwork/bsky/jetstream/SubscribeEvent;)Lsh/christian/ozone/jetstream/SubscribeEventContent;
-}
-
-public abstract interface class sh/christian/ozone/jetstream/SubscriptionContext {
-	public abstract fun getMessages ()Lkotlinx/coroutines/flow/Flow;
-	public abstract fun updateSubscription (Lnetwork/bsky/jetstream/SubscribeOptionsUpdate;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun subscribeEvents$default (Lsh/christian/ozone/jetstream/JetstreamInterface;Lnetwork/bsky/jetstream/SubscribeEventsQueryParams;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 

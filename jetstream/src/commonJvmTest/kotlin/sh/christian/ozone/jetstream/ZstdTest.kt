@@ -10,40 +10,44 @@ import kotlin.test.assertFailsWith
 
 class ZstdTest {
   @Test
-  fun decodesDictionaryFramesWithoutAContentSize() = runTest {
+  fun decodesDictionaryFramesWithoutAContentSize() = withDecompressor { decompressor ->
     val original = ByteArray(64 * 1024) { it.toByte() }
     val compressed = compressZstd(original, includeSize = false)
     assertEquals(-1L, Zstd.getFrameContentSize(compressed))
-    assertContentEquals(original, decompressZstd(compressed))
+    assertContentEquals(original, decompressor.decompress(compressed))
   }
 
   @Test
-  fun decodesConcatenatedFrames() = runTest {
+  fun decodesConcatenatedFrames() = withDecompressor { decompressor ->
     val first = "first".encodeToByteArray()
     val second = "second".encodeToByteArray()
-    assertContentEquals(first + second, decompressZstd(compressZstd(first) + compressZstd(second)))
+    assertContentEquals(first + second, decompressor.decompress(compressZstd(first) + compressZstd(second)))
   }
 
   @Test
-  fun rejectsOversizedOutputWithOrWithoutAContentSize() = runTest {
+  fun rejectsOversizedOutputWithOrWithoutAContentSize() = withDecompressor { decompressor ->
     val oversized = ByteArray(10 * 1024 * 1024 + 1)
     for (includeSize in listOf(true, false)) {
       val compressed = compressZstd(oversized, includeSize)
-      val error = assertFailsWith<ZstdException> { decompressZstd(compressed) }
+      val error = assertFailsWith<ZstdException> { decompressor.decompress(compressed) }
       assertEquals(Zstd.errDstSizeTooSmall(), error.errorCode)
     }
   }
 
   @Test
-  fun rejectsInvalidFrames() = runTest {
-    assertFailsWith<ZstdException> { decompressZstd(byteArrayOf(1, 2, 3)) }
+  fun rejectsInvalidFrames() = withDecompressor { decompressor ->
+    assertFailsWith<ZstdException> { decompressor.decompress(byteArrayOf(1, 2, 3)) }
     val frame = compressZstd("truncated".encodeToByteArray())
-    assertFailsWith<ZstdException> { decompressZstd(frame.copyOf(frame.size - 1)) }
+    assertFailsWith<ZstdException> { decompressor.decompress(frame.copyOf(frame.size - 1)) }
   }
 
   @Test
-  fun decodesEmptyContent() = runTest {
-    assertContentEquals(byteArrayOf(), decompressZstd(byteArrayOf()))
-    assertContentEquals(byteArrayOf(), decompressZstd(compressZstd(byteArrayOf())))
+  fun decodesEmptyContent() = withDecompressor { decompressor ->
+    assertContentEquals(byteArrayOf(), decompressor.decompress(byteArrayOf()))
+    assertContentEquals(byteArrayOf(), decompressor.decompress(compressZstd(byteArrayOf())))
+  }
+
+  private fun withDecompressor(block: suspend (ZstdDecompressor) -> Unit) = runTest {
+    ZstdDecompressor(testDictionary).use { block(it) }
   }
 }

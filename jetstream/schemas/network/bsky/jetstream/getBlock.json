@@ -4,12 +4,10 @@
   "defs": {
     "main": {
       "type": "query",
+      "description": "Download a single block within a sealed segment file by index. Returns the raw zstd-compressed block frame exactly as stored on disk.",
       "parameters": {
         "type": "params",
-        "required": [
-          "segment",
-          "blockIndex"
-        ],
+        "required": ["segment", "blockIndex"],
         "properties": {
           "segment": {
             "type": "string",
@@ -22,16 +20,10 @@
           }
         }
       },
-      "output": {
-        "encoding": "application/octet-stream"
-      },
+      "output": { "encoding": "application/octet-stream" },
       "errors": [
-        {
-          "name": "SegmentNotFound"
-        },
-        {
-          "name": "BlockNotFound"
-        }
+        { "name": "SegmentNotFound", "description": "No sealed segment exists for the given name." },
+        { "name": "BlockNotFound", "description": "blockIndex is >= the segment's block_count." }
       ]
     }
   }
